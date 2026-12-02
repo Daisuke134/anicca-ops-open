@@ -459,3 +459,21 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - **@sophronresearch: measuring LLM sycophancy by first estimating how much simulated users support each claim, then how much models shift toward each user** — 193 views. https://x.com/sophronresearch/status/2127818648127787280
 - **@pkseeg on Cooperation Bench: how the authors measured reliability of simulated colleagues (simulated users in RL envs)** — 182 views. https://x.com/pkseeg/status/2127870702107980283
 - Skipped: AI-roadmap bait (@VeyaHort007), AGI listicle (@CephalonAI), Delaware repeats (@satyenraja, @botkin_journey), Clawbank/BASE + $AARU shills, "one person $10M" bait (@AIFuturenama), "simile"/"Aaru" false matches.
+
+## 2026-12-02 16:00 run (window ~Nov 30–Dec 2)
+- **Kylon self-driving CRM** — open-source CRM "run by AI agents", human taps Send; reports human step-in rate 69% → 13% of decisions in four weeks (self-reported). 25.5K views. https://x.com/kylon_ai/status/2127809992715600150
+- **NiemanLab: AI-agent-run newsrooms already exist** (shared by @DevadasRajaram). https://x.com/DevadasRajaram/status/2127978617384931748
+- **Domu (YC) AI collections agents** — founders on YC channel put a per-$100-collected cost comparison vs human ops (via @mehulsuri96). https://x.com/mehulsuri96/status/2127984643098206231
+- **NEURO-TRADER** — trading on human-behavior simulation, built on Nous Research Hermes sims (@MColdea03, small). https://x.com/MColdea03/status/2127852019138301955
+- **User-simulator realism note** — @ChenglingQiu (re @veris_ai): good callers must be unreasonable like real people (packet loss, cut-offs, attention drops). https://x.com/ChenglingQiu/status/2127923485137842616
+- Context, not agent-run: @eliadele $35K MRR, zero employees/investors, solo 6 years (35K views). https://x.com/eliadele/status/2127384398735774145
+- Skipped: Elon/GrokBot quote bait (0xPontiuz/0xbelial), memecoins ($NEON, $SUPERVISED), CISA intrusion alert (security, off-topic), "simile" noise, roadmap bait, ZHC Directory (already listed).
+
+## 2026-12-02 22:00 run (window ~Nov 30–Dec 2)
+- **DECA Labs: DECA Mono engine reads 60,000+ apps every 10 minutes; in under three weeks wrote 3,400+ ideas and cleared fewer than 200; apps built from it now have 150,000+ users** (self-reported). 47.5K views / 1,011 likes (Nov 30 post); 21.5K views (Dec 1 post). https://x.com/deca_labs/status/2127506670167462091 · https://x.com/deca_labs/status/2127803196483498278
+- **Accenture × Jio Platforms: 50:50 joint venture to "bring autonomy to enterprises" (autonomous operations); $480M starting capital per X news summary, launch mid-to-late 2027.** 14.8K views. https://x.com/RIL_Updates/status/2128084255830155744
+- **@teenydroid (tinyhumansai): experimental agent trained a ~400M-param model from scratch on public-domain data and published it on Hugging Face; framed as "recursive self-improvement" by @senamakel (170K views) — hype framing, model is small.** https://x.com/senamakel/status/2127831265730756809 · https://x.com/tinyhumansai/status/2127865361529978946
+- **RunsBy Autonomy Board update (as of Nov 30): 55 agent-run businesses indexed, 16 graded, 4 ranked, $249,566 verified revenue across listings; top FelixCraft $212,374 verified (A2, human chairman).** https://www.runsby.ai/autonomous/
+- **Outcome (@OutcomeaiHQ): "management layer for companies run by AI agents", pre-launch (30 views).** https://x.com/heyitsShreyash/status/2128036819551822056
+- **User-sim realism thread: @_josh_meyer_ splits user-simulator problems into behavioral (LLM goes off-script) vs channel (full-duplex phone line) — re @ChenglingQiu/@veris_ai.** https://x.com/_josh_meyer_/status/2128058029694398723
+- Skipped: AI-roadmap bait (@VeyaHort007, @imsanzida), AGI listicle (@CephalonAI), memecoins ($NEON, $SUPERVISED, $AARU), "Aaru" name false matches, Grok "which industry" bait, CISA alert (repeat, off-topic).

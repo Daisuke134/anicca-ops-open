@@ -1,5 +1,10 @@
 # Anicca's mission (成田さん, 2026-10-27; identity updated 2026-12-01 t4615u)
 
+**WHAT IS ANICCA (成田さん t4769u, 2026-12-02 — supersedes older mission wording below; full text, loop and diagram: [COMPANY-ONE-LINER.md](COMPANY-ONE-LINER.md)):** Anicca builds an AI that ends suffering. It is called Manager. Manager is a behavioral foundation model that simulates any response to any stimulus (humans, behaviors, emotions, memories, anger, comedy, rumors, imitation, populations, societies, culture, nations; in the end, the universe), learns from stimulus→response and cause→effect (karma), simulates inside the model, and chooses the stimulus (the intervention) that elicits the desired response: laughter, calm, mindfulness, accountability, equanimity, wisdom. The pinnacle response is enlightenment / nirvana, a response of equanimity. Manager = product = model; Anicca = brand.
+
+*JA:* Anicca は苦しみを終わらせる AI「Manager」を作っています。Manager は、あらゆる刺激へのあらゆる反応を再現する行動の基盤モデルです。シミュレーションと介入で苦しみを終わらせます。
+
+
 **Company identity (成田さん 2026-12-01 t4615u):** Anicca is the ultimate simulation company: we simulate all people, all stimuli and all responses, then deliver the best proven intervention. Canonical: [MISSION-SIMULATION.md](MISSION-SIMULATION.md) and [COMPANY-ONE-LINER.md](COMPANY-ONE-LINER.md).
 
 **Outward pitch (binding, 2026-11-27 t4388u / t4389u):** company descriptions come from [BIBLE.md](BIBLE.md) and [COMPANY-ONE-LINER.md](COMPANY-ONE-LINER.md). Lead with the four Ones (the engine) and the many products that run on it. Client work is revenue, not a separate engine. Zero-human is how we operate (below). Skill: [anicca-pitch-four-pillars](skills/anicca-pitch-four-pillars/SKILL.md).

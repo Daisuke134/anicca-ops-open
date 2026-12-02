@@ -272,3 +272,8 @@ Read from https://github.com/xai-org/x-algorithm/blob/main/home-mixer/params/par
 - Max 1 quote per hourly run, 30+ min from any of our own posts (quote-to-quote included); paired quotes got 27-90 views vs 483-529 standalone (O22/O23).
 - Volume target stays 400 replies/day (R72, R80, R84). Pacing changes the spacing, not the count.
 
+
+## 2026-12-02 evening rule update (mirror of x-growth-playbook / x-persuasion; sources R89, R90, J34, H19, A7, O25 in marketing/X-GROWTH-SOURCES.md)
+- Milestone connect: real follower count + gap to the next round number + "If you're building something, drop it below. I'll check out every one." (JA: 「作っているものがある人、リプで教えてください。全部見に行きます」). Follow through on every reply within 60 min. Follows: @brianoliveri https://x.com/brianoliveri/status/2127970423228780566 (11,741 views / 196 replies).
+- Every run: 17+ outbound replies first (tier parents first), reply-backs after. Follows: @benmathew https://x.com/benmathew/status/2127432639917506604, @hitorimi_sauna https://x.com/hitorimi_sauna/status/2127931252691054725.
+- No rant/complaint framing (x-algorithm 134239e negative_sentiment label). Closing questions answerable in one line from the reader's own day.

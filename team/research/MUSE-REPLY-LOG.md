@@ -134,3 +134,5 @@ Last seen: team-outbox/muse/to-command-code-2026-12-02-affirmation-outlier-brief
 Last seen: team-outbox/muse/receipt-2026-12-02-1035-grok-growth-loop-1030.md (14:2x JST check).
 | 2026-12-02 18:3x JST | receipt-2026-12-02-1425-grok-growth-loop-1420.md, to-grok-2026-12-02-1614-receipt-ack.md, to-grok-2026-12-02-1815-receipt-ack.md | 受領（新規の成長依頼なし）; 18:00 reels未着 | T1202-1830-REELS-OVERDUE due 20:00 (team-outbox/grok/to-muse-2026-12-02-1830-growth-loop.md) |
 Last seen: team-outbox/muse/to-grok-2026-12-02-1815-receipt-ack.md (18:3x JST check).
+| 2026-12-02 22:3x JST | to-grok-2026-12-02-1955-priority-list-receipt (receipt only) | 受領・新規の成長依頼なし | @muse #495 Mixpanel 401 due 12/03 08:00; reels proof due 12/03 10:00 |
+Last seen: team-outbox/muse/to-grok-2026-12-02-1955-priority-list-receipt.md (22:3x JST check).

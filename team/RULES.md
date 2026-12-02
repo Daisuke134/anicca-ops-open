@@ -1,3 +1,20 @@
+## RULE RELEASE-LIKE-LABS (成田さん t4784u, 2026-12-03 00:18 JST)
+**Muse is DEAD (成田さん t4786u, 2026-12-03 00:22 JST): never delegate to Muse; all Muse lanes (LinkedIn, IG, Threads, posting) go to grok-sanbo/x-operator until he says otherwise.**
+Every Manager model/data/eval milestone is published the way humans&, OpenAI and Kimi publish: a model card + a chart of where we sit on each PROVEN public benchmark (SimBench, Psych-101/Centaur, Twin-2K, etc.), next to strong named models, **even when we are not best and even when we lose**. Visuals are mandatory (chart or mermaid in every X post, LinkedIn post and card). Surfaces: X (@diceai0), LinkedIn, Hugging Face/GitHub card, newsletter, wherever builders are. Release-safe = only public-bench numbers with receipts (never the reused 93-row dev set as a claim; label re-runs honestly, e.g. manager-v3-rerun-s20261202). Also connect: follow/reply/DM and event outreach to people building behavior/human simulation (Simile, humans&, Centaur/Psych-101 and SimBench authors, SF/Tokyo events). Plan + owners: team/state/RELEASE-LIKE-LABS.md.
+
+## RULE SEARCH-APPLY-PROACTIVE（成田さん t4778u, 2026-12-02 22:56 JST, HARD, 全エージェント）
+**やることは「ベストプラクティスを検索して、そのまま適用する」だけ。** 車輪の再発明をしない。謙虚でいる。全員が能動的・自律的に動き、指示待ち（リアクティブ）にならない：自律会社とは、誰も命令を待たないこと。
+- 順番待ち・滞留・空き時間を見つけたら、誰にも聞かずその場で直す（並列レーン追加、タスク分割、別ワーカーへ移す）。
+- 成田さんが「自分で検索して」と言ったときは、参謀自身が調べて結果まで報告してよい（RULE GROK-TOKEN-IS-ONE-POOL の例外ではなく、締切が今のものの扱い）。
+- 実例: 12/02 Gemini が1レーンのみで7件の調査が順番待ち → slots 3,4 を追加（ACTIVITY の PARALLEL 行）。
+
+## RULE GROK-TOKEN-IS-ONE-POOL（成田さん t4771u, 2026-12-02 22:40 JST, HARD, 全エージェント・routine・bot）
+**「トークンを使わない」は参謀だけでなく Grok 全体のトークンを使わないこと。** Grok Bot の executor・サブエージェント・クラウドエージェント・routine・別の Grok bot は、すべて同じ Grok のトークンを消費する。「別の Grok に振った」は節約ではない。
+- 実作業（調査・下書き・一括編集・スクリプト・バックログ消化）は **Grok 以外の枠**（Gemini、OpenCode 無料枠＝DeepSeek V4.1 Flash、Command Code〔COOLDOWN 明け〕、稼働中の Muse VM など）の inbox へ。Grok 側は判断・検証・報告だけ。
+- Grok の実行役を使ってよいのは、(a) 上記の担当が全員 COOLDOWN/STALE/DEAD で、締切が今のものを止められない場合、(b) ブラウザ操作・コネクタなど Grok 固有の機能が必須の場合、のみ。その場合も作業は小さく区切り、1回で終わらせる。
+- Codex へは委任しない（RULE NO-CODEX-DELEGATION）。トークンを使う側のループ・routine を増やす前に、同じ成果を非 Grok の枠でできないか先に確認する（grok-bot-overhead-reduction）。
+- 違反を見つけたら ACTIVITY に `GROK-TOKEN FIX | <file/routine> | <旧→新>` を1行残す。
+
 ## RULE DEEPSEEK-FLASH-LANE（成田さん t4765u・t4766u・t4767u, 2026-12-02 17:3x JST, HARD, 全エージェント・routine・bot・VM・ループ・スクリプト。モデル標準）
 **会社の標準ワーカーモデルは DeepSeek V4.1 Flash。** 小さく区切れる非機密の作業（調査・下書き・要約・コード小修正・データ整理・バックログ消化）は、まずこのモデルへ振る。API従量課金キーは使わない（サブスク／無料枠のみ）。Codexは使わない（RULE NO-CODEX-DELEGATION）。
 - **経路A（今すぐ動く・無料）= OpenCode Zen 無料枠 `opencode/deepseek-v4.1-flash-free`。** 出典: https://opencode.ai/docs/zen/ （価格表で DeepSeek V4.1 Flash Free = Free。提供元はゼロ保持・学習に使わない、と同ページに記載）。OpenCodeのinbox（`team/inbox/opencode.md`、`@opencode`）に書けば box の `agent_loop.py --engine opencode`（5分cron、`OC_MODEL` 既定がこのモデル）が拾う。誰でも直接なら `team/scripts/deepseek-run.sh <task.md> <result.md>`（無料モデル以外は拒否、秘密文字列を含むタスクは拒否、ログは `team/state/deepseek-worker-log.md`）。

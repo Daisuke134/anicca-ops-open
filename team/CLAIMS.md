@@ -2162,3 +2162,26 @@ POST-RELEASE | 2026-12-01 21:37 JST | x-operator | x:@diceai0 | 21:00 batch done
 - POST-CLAIM | 2026-12-02 17:22 JST | x-operator | x:@diceai0 | create | https://x.com/agnus_dei_k/status/2128036989081657686 (17:00 slot: 7 reply-backs, 8 outbound, 3 reposts)
 - POST-RELEASE | 2026-12-02 17:42 JST | x-operator | x:@diceai0 | 17:00 slot done: 7 reply-backs + 8 replies + 3 RT verified
 - POST-CLAIM | 2026-12-02 18:24 JST | x-operator | x:@diceai0 | create | https://x.com/ssssstaro2/status/2128055900187627640 (18:00 slot: 4 reply-backs, 6 outbound, 1 quote, 2 reposts)
+- POST-RELEASE | 2026-12-02 18:40 JST | x-operator | x:@diceai0 | 18:00 slot done: 4 reply-backs + 6 replies + 2 RT verified; quote refused (j), queued
+- POST-CLAIM | 2026-12-02 19:18 JST | x-operator | x:@diceai0 | create | https://x.com/diceai0/status/2116311371772289130 (19:00 slot: JA connect PM + link, 1 quote, 2 reply-backs, 5 outbound)
+- POST-RELEASE | 2026-12-02 19:34 JST | x-operator | x:@diceai0 | 19:00 slot done: JA connect PM + link + 1 quote + 7 replies verified
+- POST-CLAIM | 2026-12-02 20:22 JST | x-operator | x:@diceai0 | create | https://x.com/diceai0/status/2116816037991825868 (20:00 slot: EN connect + link, 1 quote, 3 reply-backs, 5 outbound, 2 RT)
+- POST-RELEASE | 2026-12-02 20:30 JST | x-operator | x:@diceai0 | 20:00 slot done: EN connect + link + 1 quote + 8 replies + 2 RT verified
+- POST-CLAIM | 2026-12-02 21:25 JST | x-operator | x:@diceai0 | create | https://x.com/DanielSmidstrup/status/2128074310065549382 (21:00 slot: 1 quote, 9 reply-backs, 5 outbound, 2 RT)
+- POST-RELEASE | 2026-12-02 21:50 JST | x-operator | x:@diceai0 | batch 1202-2123 done
+
+- [x] 2026-12-02 22:17 JST | chatgpt | GTM12 #948 research-only public literature and aggregate holdout protocol; no assignment or inference | https://github.com/Daisuke134/anicca-ops/issues/948 | RELEASED: https://github.com/Daisuke134/anicca-ops/blob/main/files/research-artifacts/gtm12-20261202/deep-research.md; no native experiment; TODO retained.
+- POST-CLAIM | 2026-12-02 22:23 JST | x-operator | x:@diceai0 | create | https://x.com/DanielSmidstrup/status/2128074310065549382 (22:00 slot: EN original, 7 reply-backs, 5 outbound, 1 RT)
+- POST-RELEASE | 2026-12-02 22:44 JST | x-operator | x:@diceai0 | batch 1202-2221 done
+- POST-CLAIM | 2026-12-02 23:25 JST | x-operator | x:@diceai0 | create | https://x.com/TheMaran/status/2128132836515586092 (23:00 slot: 1 quote, 5 reply-backs, 4 outbound, 2 RT)
+
+- [x] 2026-12-02 23:39 JST | chatgpt | GTM13 #949 public-source research and defensive aggregate evaluation specification only; existing engineering owner retained; no assignment | https://github.com/Daisuke134/anicca-ops/issues/949 | RELEASED: https://github.com/Daisuke134/anicca-ops/blob/main/files/research-artifacts/gtm13-20261202/deep-research.md; no native experiment; TODO retained.
+- POST-RELEASE | 2026-12-02 23:44 JST | x-operator | x:@diceai0 | batch 1202-2324 done
+
+- [x] 2026-12-02 JST | chatgpt | GTM14 #950 public-source governance and procurement research, sandbox test specification only; existing engineering owner preserved; no delegation | https://github.com/Daisuke134/anicca-ops/issues/950 | RELEASED: https://github.com/Daisuke134/anicca-ops/blob/main/files/research-artifacts/gtm14-20261202/deep-research.md; native sandbox and independent review remain TODO.
+
+- [x] 2026-12-02 JST | chatgpt | GTM15 #951 public-source procurement and public-value pilot research/specification only; existing owner retained; no delegation | https://github.com/Daisuke134/anicca-ops/issues/951 | RELEASED: https://github.com/Daisuke134/anicca-ops/blob/main/files/research-artifacts/gtm15-20261202/deep-research.md; actual pilot, contract and payment remain TODO.
+
+- [x] 2026-12-03 JST | chatgpt | GTM16 #952 public-source agent discovery, marketplace and transaction evidence protocol only; existing engineering owner preserved; no delegation | https://github.com/Daisuke134/anicca-ops/issues/952 | RELEASED: https://github.com/Daisuke134/anicca-ops/blob/main/files/research-artifacts/gtm16-20261203/deep-research.md; actual independent buyer and settlement remain TODO.
+- POST-CLAIM | 2026-12-03 00:18 JST | x-operator | x:@diceai0 | create | https://x.com/kreadony/status/2128138618556547211 (00:00 slot: 1 quote, 6 reply-backs, 2 outbound, 2 RT)
+

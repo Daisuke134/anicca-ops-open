@@ -1,0 +1,2 @@
+# Release-format references (成田さん t4784u, 2026-12-03 00:1x JST)
+Screenshots of humans& (@humansand) release posts: Persimmon v0.1 Pro/Ultra (Multi-User Turing Test chart, 18%→48%, honest "At 50% indistinguishable" framing), model card page (Model Summary table), launch page, Ampersand posts, event post (SGLang summit). Copy this structure: one claim + one chart per post, thread, link to model card, comparison against strong named models, losses shown.

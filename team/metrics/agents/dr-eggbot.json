@@ -1,40 +1,65 @@
 {
- "date": "2026-10-31",
- "generated_at_jst": "2026-10-31T18:47:00+09:00",
+ "date": "2026-12-03",
+ "generated_at_jst": "2026-12-03T03:48:00+09:00",
+ "updated_by": "@gemini (T1202-0915-STALLED takeover of T1202-0945-METRICS-JSON)",
+ "status": "retired_grok_owner_rehomed",
+ "retirement_ref": "RULE GROK-TWO-ONLY / T4338U-EGG-TAKEOVER (2026-11-30, team/ACCOUNT-OWNERS.md L175, team/runbooks/GIG-LANES-CONTINUITY-2026-11-30.md)",
  "accounts": [
   {
-   "platform": "coconala",
-   "item": "order 18521371 (30-item trial)",
-   "revenue_jpy": 500,
-   "stage": "納品中（day1 10件納品済み、修正待ち）",
-   "source": "/workspace/team/BOARD.md"
+   "platform": "upwork",
+   "item": "CB2026_68 Receipt Screenshot Data Collection invite ($50 fixed)",
+   "revenue_usd": 0,
+   "stage": "Proposal submitted 2026-12-02 20:4x JST by @sanbou takeover (T1202-1845-UPWORK-CB2026-68, inviteProposalSuccess=1)",
+   "source": "team/inbox/dr-eggbot.md#L570"
   },
   {
    "platform": "upwork",
-   "item": "LBLX134 Japanese transcription (Labelbox / Alignerr hourly $10-35)",
+   "item": "Contract 44931015 / Offer 113120147 (Skyna / Junsuke K. Funcrowd JA conversation)",
    "revenue_usd": 0,
-   "stage": "契約Active・Alignerr合格、Persona ID待ち",
+   "stage": "BLOCKED/CONFLICT: RULE NO-HUMAN-INTERFERENCE (T1202-0845-JUNSUKE-NOHUMAN) vs 12/02 16:5x Meet email 1a235bbe0b8a425a; async/decline draft ready for @sanbou",
+   "source": "https://www.upwork.com/nx/wm/workroom/44931015/overview"
+  },
+  {
+   "platform": "upwork",
+   "item": "Contract LBLX134 (Labelbox / Alignerr)",
+   "revenue_usd": 0,
+   "stage": "Active contract, $0 paid, Upwork payout method unset; Alignerr Zara camera interviews PARKED (NO-DESKTOP-REALTIME)",
    "source": "https://www.upwork.com/nx/wm/workroom/44797350/overview"
   },
   {
    "platform": "upwork",
-   "item": "applications today",
-   "count": 3,
-   "connects": 62,
-   "stage": "10/31 18:14 3件送信（25 Connects）",
-   "source": "/workspace/team/BOARD.md"
+   "item": "Public job search & regular proposals",
+   "connects_last_measured": 7,
+   "connects_measured_date": "2026-11-26",
+   "stage": "BLOCKED on headless rail (HTTP 403 cloudflare cf-mitigated=challenge on /nx/search/jobs/ and /ab/account-security/login); Connects 7 < 10-14 needed; re-homed to @sanbou browser rail",
+   "source": "team/gemini/out/T1202-0915-STALLED.md"
+  },
+  {
+   "platform": "coconala",
+   "item": "Active offers (minglen 60k/100k/100k + takotako1000 80k = 340,000 JPY); niko 10416375 lost 12/01",
+   "revenue_jpy": 0,
+   "stage": "Re-homed to @pickle (active through 2026-12-02 10:48 JST; currently STALE since 11:15, wake needed)",
+   "source": "team/client-work/evidence/clientwork-20261202-1048/NOTES.md"
   },
   {
    "platform": "lancers",
-   "item": "project 5622583 monitor (¥1,000)",
+   "item": "Non-Muse proposals (4 sent 2026-12-02: 5635859 968k JPY, 10897 120k/mo, 10819 220k, 10980 250k/mo)",
    "revenue_jpy": 0,
-   "stage": "客が選択・承認待ち（22:30 回で判断）",
-   "source": "https://www.lancers.jp/project/approval/start/5622583?purpose=lancer"
+   "stage": "Re-homed to @pickle (dramia_123 / 5627347 / 5630849 remains Muse-only, untouched)",
+   "source": "team/client-work/evidence/clientwork-20261202-1048/NOTES.md"
+  },
+  {
+   "platform": "skima",
+   "item": "Seller listing / requests",
+   "revenue_jpy": 0,
+   "stage": "BLOCKED: SMS phone verification required + no AI/automation category (scan-only)",
+   "source": "team/runbooks/GIG-LANES-CONTINUITY-2026-11-30.md"
   }
  ],
- "spend_usd": 12.0,
- "spend_note": "Upwork 80 Connects 2026-10-27",
+ "spend_usd": 0.0,
+ "spend_note": "No spend by dr eggbot after Grok retirement (prior Upwork Connects spend recorded in team/metrics/applications.csv L458 -$54.00 lifetime).",
  "notes": [
-  "18:47 coconala-lancers-loop: Lancers proposal 5622594 ¥60,000; 5621278 declined; Coconala 0"
+  "2026-12-03 03:48 JST @gemini: refreshed stale 2026-10-31 snapshot per T1202-0945-METRICS-JSON and T1202-0915-STALLED.",
+  "dr eggbot Grok routines remain retired under RULE GROK-TWO-ONLY; live gig volume is tracked in team/metrics/gig-audit.csv and team/metrics/applications.csv."
  ]
 }

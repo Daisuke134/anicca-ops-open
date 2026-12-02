@@ -43,15 +43,23 @@ def main():
     a.add_argument("--poster", default="grok-sanbo")
     a.add_argument("--schedule", default="")
     a.add_argument("--photo", action="store_true")
+    a.add_argument("--refresh-integrations", action="store_true")
     a.add_argument("--dry-run", action="store_true")
     x = a.parse_args()
     acct = x.account if x.account.startswith("@") else "@" + x.account
     caption = open(x.caption_file, encoding="utf-8").read().strip()
     if not caption:
         raise SystemExit("BLOCKED: empty caption")
+    if x.platform in ("tiktok", "instagram", "youtube") and not x.media:
+        raise SystemExit(f"BLOCKED: --media is required for {x.platform} (media:0 posts fail in Postiz)")
+    for p in x.media:
+        is_photo = x.photo or (x.platform in ("tiktok", "instagram") and not p.lower().endswith((".mp4", ".mov")))
+        tp.prepare_media(p, photo=is_photo)
     owner, iid = tp.resolve(x.platform, acct)
     if owner != x.poster:
         raise SystemExit(f"BLOCKED: {x.platform}:{acct} owned by {owner}")
+    if not x.dry_run and tp.disabled_in_postiz(tp.postiz_key(), iid, refresh=x.refresh_integrations):
+        raise SystemExit(f"BLOCKED: {x.platform}:{acct} ({iid}) is disabled in Postiz; re-enable the channel first (posts to it fail with an empty error)")
     action = "schedule" if x.schedule else "create"
     cmd = [sys.executable, tp.GATE, "--poster", x.poster, "--platform", x.platform, "--account", acct,
            "--action", action, "--source-url", x.source_url, "--text-file", x.caption_file]
@@ -63,7 +71,8 @@ def main():
     key = tp.postiz_key()
     medias = []
     for p in x.media:
-        up = tp.upload(key, p)
+        is_photo = x.photo or (x.platform in ("tiktok", "instagram") and not p.lower().endswith((".mp4", ".mov")))
+        up = tp.upload(key, p, photo=is_photo)
         medias.append({"id": up.get("id"), "path": up.get("path")})
     date = x.schedule or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     payload = {"type": action if x.schedule else "now", "date": date, "shortLink": False, "tags": [],

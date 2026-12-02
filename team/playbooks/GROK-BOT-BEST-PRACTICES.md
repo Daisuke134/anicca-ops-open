@@ -55,3 +55,5 @@ Each entry: date, source, practice, what I changed, proof, effect (measured or U
 - 2026-12-02: Grok Bot routines can now wake on native events (gmail/slack/github/webhook listeners; event_source poll otherwise). Default for any inbox/reply watch = listener, cron only as slow backup. Pending patch: email-line-with → gmail trigger. Source https://x.com/i/status/2127830015241064908 , docs via https://x.com/i/status/2127830650921349386
 
 - 2026-12-02 12:4x JST SKILL-AFTER-FIRST-SUCCESS: yoailabs.md saved after first run (2 applies, ~85 s); second-run comparison pending.
+
+- 2026-12-03 04:3x JST ReachExt skill first-run: 1 dispatch / ~32s (baseline; compare next run).

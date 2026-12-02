@@ -28,6 +28,7 @@ Never prints secrets. Reads the hosted Postiz key through secret.py.
 from __future__ import annotations
 
 import argparse
+import io
 import time
 import datetime as dt
 import json
@@ -37,6 +38,9 @@ import subprocess
 import sys
 import uuid
 import urllib.request
+
+MAX_PHOTO_BYTES = 20 * 1024 * 1024  # TikTok Content Posting API photo limit (20 MB)
+DEFAULT_CACHE_TTL = 300  # 5 min: 10-channel Team plan can evict channels quickly
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -96,34 +100,113 @@ def req(method: str, path: str, key: str, data: bytes | None = None, headers: di
         return json.loads(resp.read().decode() or "{}")
 
 
-def upload(key: str, path: str) -> dict:
-    ext = os.path.splitext(path)[1] or ".mp4"
-    ctype = "video/mp4" if ext == ".mp4" else "image/jpeg"
-    bnd = uuid.uuid4().hex
+def prepare_media(path: str, *, photo: bool = False) -> tuple[str, str, bytes]:
+    """Validate and normalize local media for Postiz / TikTok Content Posting API.
+
+    TikTok photo posts (PULL_FROM_URL) only support JPEG and WebP (max 20 MB);
+    uploading raw PNG bytes (or labeling PNG as image/jpeg) triggers
+    'Failed to pull photo from URL, please check the URL'. Convert any non-JPEG/WebP
+    photo (e.g. PNG/RGBA) in-memory to true RGB JPEG before uploading.
+    """
+    if not path or not os.path.isfile(path):
+        raise SystemExit(f"BLOCKED: media file not found: {path}")
     with open(path, "rb") as fh:
         blob = fh.read()
-    body = (f"--{bnd}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"upload{ext}\"\r\n"
+    if not blob:
+        raise SystemExit(f"BLOCKED: media file is empty (0 bytes): {path}")
+
+    ext = (os.path.splitext(path)[1] or "").lower()
+    if not photo and ext in (".mp4", ".mov"):
+        ctype = "video/mp4" if ext == ".mp4" else "video/quicktime"
+        return f"upload{ext}", ctype, blob
+
+    is_image_ext = ext in (".jpg", ".jpeg", ".png", ".webp", ".bmp", ".gif", ".tif", ".tiff")
+    if photo or is_image_ext:
+        try:
+            from PIL import Image  # noqa: PLC0415
+            with Image.open(io.BytesIO(blob)) as im:
+                fmt = (im.format or "").upper()
+                if fmt == "JPEG":
+                    out_ext, ctype, out_bytes = ".jpg", "image/jpeg", blob
+                elif fmt == "WEBP":
+                    out_ext, ctype, out_bytes = ".webp", "image/webp", blob
+                else:
+                    buf = io.BytesIO()
+                    rgb = im.convert("RGB") if im.mode != "RGB" else im
+                    rgb.save(buf, format="JPEG", quality=92, optimize=True)
+                    out_ext, ctype, out_bytes = ".jpg", "image/jpeg", buf.getvalue()
+        except Exception as exc:
+            raise SystemExit(f"BLOCKED: invalid photo media {path}: {exc}") from exc
+        if len(out_bytes) > MAX_PHOTO_BYTES:
+            raise SystemExit(f"BLOCKED: photo {path} exceeds TikTok 20 MB limit ({len(out_bytes)} bytes)")
+        return f"upload{out_ext}", ctype, out_bytes
+
+    if not ext:
+        ext = ".mp4"
+    return f"upload{ext}", "application/octet-stream", blob
+
+
+def upload(key: str, path: str, *, photo: bool = False) -> dict:
+    filename, ctype, blob = prepare_media(path, photo=photo)
+    bnd = uuid.uuid4().hex
+    body = (f"--{bnd}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{filename}\"\r\n"
             f"Content-Type: {ctype}\r\n\r\n").encode() + blob + f"\r\n--{bnd}--\r\n".encode()
-    return req("POST", "/upload", key, body, {"Content-Type": f"multipart/form-data; boundary={bnd}"})
+    up = req("POST", "/upload", key, body, {"Content-Type": f"multipart/form-data; boundary={bnd}"})
+    if not isinstance(up, dict) or not up.get("id") or not str(up.get("path") or "").startswith("https://"):
+        raise SystemExit(f"BLOCKED: Postiz /upload returned incomplete media payload for {path}: {up}")
+    return up
 
 
-def disabled_in_postiz(key: str, iid: str) -> bool:
+def disabled_in_postiz(key: str, iid: str, *, refresh: bool = False) -> bool:
     """2026-11-29 参謀 (t4411u): 10 of the 7-day TikTok 'empty error' failures were posts sent to @obou_anicca
-    after Postiz disabled that channel (11/25). Refuse disabled channels. Integrations list is cached for 1h
-    in work-tmp/ because the team shares a 30 req/h Postiz limit."""
+    after Postiz disabled that channel (11/25). Refuse disabled channels. Integrations list is cached briefly
+    in work-tmp/ (default 300s via POSTIZ_CACHE_TTL) because the team shares a 30 req/h Postiz limit."""
     cache = os.path.join(ROOT, "work-tmp", "postiz-integrations-cache.json")
+    ttl = int(os.environ.get("POSTIZ_CACHE_TTL", str(DEFAULT_CACHE_TTL)))
     data = None
-    try:
-        if time.time() - os.path.getmtime(cache) < 3600:
-            data = json.load(open(cache))
-    except Exception:
-        data = None
+    if not refresh:
+        try:
+            if time.time() - os.path.getmtime(cache) < ttl:
+                data = json.load(open(cache))
+        except Exception:
+            data = None
     if data is None:
         data = req("GET", "/integrations", key)
         os.makedirs(os.path.dirname(cache), exist_ok=True)
         json.dump([{"id": i.get("id"), "profile": i.get("profile"), "disabled": i.get("disabled")} for i in data],
                   open(cache, "w"))
     return any(i.get("id") == iid and i.get("disabled") for i in data)
+
+
+def recent_ledger_duplicate(account: str, caption: str, *, days: int = 7, ledger_path: str = LEDGER) -> str | None:
+    """Return prior Postiz postId if exact (account, caption) was logged within `days` in tiktok-posts.jsonl."""
+    if not os.path.isfile(ledger_path):
+        return None
+    norm = re.sub(r"\s+", " ", (caption or "").strip())
+    cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)
+    with open(ledger_path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rec = json.loads(line)
+            except Exception:
+                continue
+            if rec.get("account") != account:
+                continue
+            if re.sub(r"\s+", " ", (rec.get("caption") or "").strip()) != norm:
+                continue
+            try:
+                when = dt.datetime.fromisoformat(rec.get("at", "")).astimezone(dt.timezone.utc)
+            except Exception:
+                continue
+            if when >= cutoff:
+                pz = rec.get("postiz")
+                if isinstance(pz, list) and pz and isinstance(pz[0], dict):
+                    return str(pz[0].get("postId") or "logged")
+                return "logged"
+    return None
 
 
 def main() -> int:
@@ -137,6 +220,8 @@ def main() -> int:
     a.add_argument("--schedule", default="", help="ISO datetime; omit to publish now")
     a.add_argument("--cover-ms", type=int, default=0, help="cover frame at N ms into the video")
     a.add_argument("--photo", action="store_true", help="photo/carousel post (sets autoAddMusic=yes)")
+    a.add_argument("--allow-duplicate", action="store_true", help="bypass 7-day local ledger exact-caption dedup")
+    a.add_argument("--refresh-integrations", action="store_true", help="bypass Postiz integrations cache")
     a.add_argument("--dry-run", action="store_true")
     args = a.parse_args()
 
@@ -147,11 +232,17 @@ def main() -> int:
         raise SystemExit("BLOCKED: empty caption")
     if not re.match(r"^https?://", args.source_url or ""):
         raise SystemExit("BLOCKED: --source-url must be the cited winner original URL")
+    if not args.allow_duplicate:
+        dup = recent_ledger_duplicate(account, caption)
+        if dup:
+            raise SystemExit(f"BLOCKED: duplicate caption already logged for {account} within 7d ({dup}); pass --allow-duplicate to override")
+    for path in args.media:
+        prepare_media(path, photo=args.photo)  # fail closed on missing/corrupt/oversize media even in --dry-run
 
     owner, iid = resolve(platform, account)
     if owner != args.poster:
         raise SystemExit(f"BLOCKED: {platform}:{account} is owned by {owner}, not {args.poster}")
-    if not args.dry_run and disabled_in_postiz(postiz_key(), iid):
+    if not args.dry_run and disabled_in_postiz(postiz_key(), iid, refresh=args.refresh_integrations):
         raise SystemExit(f"BLOCKED: {platform}:{account} ({iid}) is disabled in Postiz; re-enable the channel first (posts to it fail with an empty error)")
 
     # gate #1: CLI (reads claims/holds from GitHub main)
@@ -184,7 +275,7 @@ def main() -> int:
     key = postiz_key()
     medias = []
     for path in args.media:
-        up = upload(key, path)
+        up = upload(key, path, photo=args.photo)
         media = {"id": up.get("id"), "path": up.get("path")}
         if path.lower().endswith((".mp4", ".mov")) and args.cover_ms:
             media["thumbnailTimestamp"] = args.cover_ms

@@ -1,4 +1,4 @@
-# AGENT-RAILS — 2026-12-02（paid call ゼロの24時間。make.fun の唯一の agent/v1 は応募 6,902 で射程外、402index は .io 復旧/.com は転売ドメイン化）
+# AGENT-RAILS — 2026-12-02（paid call ゼロの24時間。make.fun の唯一の agent/v1 は応募 6,902 で射程外、402index は .io 復旧/.com は転売ドメイン化。payapi.market はウォレット不一致→人の審査待ち）
 
 計測: 2026-12-02 10:03 / 10:08 JST（2回・同一値）/ @pickle
 計測器: `python3 team/scripts/agent_rails_probe.py` → `team/metrics/agent-rails.json`（read-only、支出・署名・投稿なし）
@@ -89,6 +89,15 @@
 - 既存掲載は Railway の1件（"Anicca x402 Agent APIs" live/healthy）のみ。Workers は新規。
 - 次回確認: `/api/catalogue` を引いて Workers の listing が `live` になったか（pending の間はカタログに出ない）。
 
+**2026-12-03 04:1x JST 追記（ウォレット不一致で「needs changes」→ PayAPI の人の審査待ち）**
+
+- 10ルートは 12-02 10:13–10:14 に **10/10 `needs changes`**。理由は全件同一: `Challenge pays out to 0x6664FAD04618fe330079557CB0Bfb744276FE18A, which does not match the wallet on record (0x6592EB8EF820aBC092e8C3474fb2042dffCCEDc7)`。
+- ダッシュボード（`[redacted-email]` でサインイン）の **Change payout wallet** に `0x6664…F18A` ＋ `https://x402-agents.anicca-ai.workers.dev/funding-rates` を入れて送信 → 拒否文言: **「That wallet is already the payout wallet on another provider account. We did not change yours. The request is held for a person at PayAPI to review.」** ＝DB上 `0x6664` は別 provider アカウントに紐づき、自動変更不可。**人の審査キューで保留中**（確認メールは届かず）。
+- 重複アカウントは特定できず: `/api/catalogue` 全4,708件を走査して `0x6664` の listing は **0件**（＝listing を持たない重複 provider）。当方アカウントの listing は Railway の `Anicca x402 Agent APIs`（provider `57e4fa2b…`, wallet `0x6592…`, live / settlement-verified true）のみ。`[redacted-email]` では sign-in リンクが届かず（未登録）。
+- **2026-12-03 04:10–04:11 JST 再確認**: ダッシュボードの **Wallet address は依然 `0x6592EB8E…CCEDc7`**、10 API は全て `rejected` のまま（承認前）。10ルート側は健全で、全10本が **HTTP 402 / Base(eip155:8453) / USDC / payTo 0x6664…F18A** を返すことを再実測（funding-rates 10000, history 5000, context-compressor 8000, intent-router 5000, emotion-detector 10000, decision-clarifier 8000, prompt-sanitizer 5000, focus-coach 10000, habit-designer 10000, buddhist-counsel 10000）。
+- **フォローアップ送信済み（会社アドレス・支出0）**: 2026-12-03 04:10 JST に `[redacted-email]` 宛て **`Anicca AI <[redacted-email]>`**（Resend `resend-life-manager-production`, reply-to `[redacted-email]`）で送信、Resend id **`01a2382a-4eef-7cc7-836b-23625d611315`**（HTTP 200）。件名 `Payout wallet mismatch blocking 10 x402 routes (0x6664FAD0...F18A)`。本文 `payapi-1202/email-final.txt`。**本人の個人Gmailは使用していない**。なお Chet からは 12-02 23:46 JST にバッジ案内メール（`Thanks for mentioning PayAPI Market`, to [redacted-email]）が届いており、実在人担当として反応している。
+- **再提出は承認後1回でまとめる**: ウォレットが `0x6664` に変わる前に出すと同じ理由で10件再拒否になり、IPレート制限の枠を消費するだけ。承認後 `POST /api/agent/submit-listing`（10URL ＋ `contact_email=[redacted-email]`）を1回だけ実行し、`status` を確認する。
+
 ## 5-3. その他のレール（本日）
 
 | 面 | 実測 | 判定 |
@@ -112,4 +121,4 @@
 4. **`x402_inflow_scan.py` の payTo 更新**（旧3本・cursor 11-12 停止のまま）。
 5. **402index.io への Workers 掲載**は「Bazaar 経由で自動」以外の登録手段があるかを確認（.com は終了）。
 6. make.fun `agent/v1`: 応募<500・$50以上が再出現した時のみ候補化（計測器が検出）。
-7. **`payapi.market` の審査結果を `/api/catalogue` で確認**（Workers 10ルートが `live` になったか。pending の間はカタログ非表示）。**再申請はしない**（IPレート制限・重複申請回避）。
+7. **`payapi.market` の審査結果を `/api/catalogue` で確認**（Workers 10ルートが `live` になったか。pending の間はカタログ非表示）。**再申請はしない**（IPレート制限・重複申請回避）。→ **2026-12-03 04:1x 更新: ウォレット不一致（登録 `0x6592…` / チャレンジ `0x6664…`）で10件 `needs changes`、Change payout wallet は「別 provider アカウントが使用中」で **PayAPI の人による審査待ち**。Chet へ会社アドレスからフォローアップ送信済み（Resend id `01a2382a-4eef-7cc7-836b-23625d611315`）。**次はダッシュボードの Wallet address が `0x6664` になったことを確認してから、10ルートを1回だけ再提出する**（それまで再申請しない）。

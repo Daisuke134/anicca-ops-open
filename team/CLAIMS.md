@@ -2185,3 +2185,17 @@ POST-RELEASE | 2026-12-01 21:37 JST | x-operator | x:@diceai0 | 21:00 batch done
 - [x] 2026-12-03 JST | chatgpt | GTM16 #952 public-source agent discovery, marketplace and transaction evidence protocol only; existing engineering owner preserved; no delegation | https://github.com/Daisuke134/anicca-ops/issues/952 | RELEASED: https://github.com/Daisuke134/anicca-ops/blob/main/files/research-artifacts/gtm16-20261203/deep-research.md; actual independent buyer and settlement remain TODO.
 - POST-CLAIM | 2026-12-03 00:18 JST | x-operator | x:@diceai0 | create | https://x.com/kreadony/status/2128138618556547211 (00:00 slot: 1 quote, 6 reply-backs, 2 outbound, 2 RT)
 
+
+- POST-RELEASE | 2026-12-03 00:36 JST | x-operator | x:@diceai0 | done | quote 2128149667925942680 + 8 replies + 2 RT
+
+- POST-CLAIM | 2026-12-03 01:17 JST | x-operator | x:@diceai0 | create | https://x.com/ohayou_ikechan/status/2128157075746509297 (01:00 slot: 1 quote, 3 reply-backs, 8 outbound, 2 RT)
+- POST-RELEASE | 2026-12-03 01:38 JST | x-operator | x:@diceai0 | done | 11 replies + 2 RT (quote refused by spacing gate, dropped)
+- POST-CLAIM | 2026-12-03 02:21 JST | x-operator | x:@diceai0 | create | https://x.com/ohayou_ikechan/status/2128157075746509297 (02:00 slot: 1 quote, 3 reply-backs, 8 outbound, 2 RT)
+- POST-RELEASE | 2026-12-03 02:40 JST | x-operator | x:@diceai0 (releases 02:00 slot batch 1203-0219)
+- POST-CLAIM | 2026-12-03 03:22 JST | x-operator | x:@diceai0 | create | https://x.com/_kobachi/status/2128182606642790834 (03:00 slot: 1 quote, 5 reply-backs, 2 outbound, 1 RT)
+- POST-RELEASE | 2026-12-03 03:34 JST | x-operator | x:@diceai0 (releases 03:00 slot batch 1203-0321)
+- POST-CLAIM | 2026-12-03 04:23 JST | x-operator | x:@diceai0 | create | https://x.com/stphndxn/status/2128206887879373132 (04:00 slot: 1 quote, 1 reply-back, 4 outbound, 1 RT)
+- POST-RELEASE | 2026-12-03 04:32 JST | x-operator | x:@diceai0 (releases 04:00 slot batch 1203-0422)
+- POST-CLAIM | 2026-12-03 05:23 JST | x-operator | x:@diceai0 | create | https://x.com/masaca_dApps/status/2128217311723295211 (05:00 slot: 1 quote, 2 reply-backs, 6 outbound, 2 RT)
+- POST-RELEASE | 2026-12-03 05:39 JST | x-operator | x:@diceai0 (releases 05:00 slot batch 1203-0522)
+- POST-CLAIM | 2026-12-03 06:25 JST | x-operator | x:@diceai0 | create | https://x.com/julscales/status/2128234752025227771 (06:00 slot: 1 quote, 2 reply-backs, 7 outbound, 2 RT)

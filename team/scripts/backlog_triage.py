@@ -53,7 +53,7 @@ CACHE = Path(os.environ.get("BACKLOG_CACHE", "/workspace/gb96-data"))
 STALE_DAYS = 30
 BATCH = 25
 BATCH_RUNTIME = 50
-CODEX_CAP = 0.05
+CODEX_CAP = 0.0  # NO-CODEX-DELEGATION t4761u 2026-12-02 17:06 JST
 ROOT = Path(__file__).resolve().parent.parent.parent
 
 AREAS = [  # first match wins; keep the list short (a label used once is not a category)
@@ -116,7 +116,7 @@ def dup_key(title: str) -> str:
 
 
 def plan(repos: list[str], snap: dict) -> list[dict]:
-    ok = {r["worker"] for r in snap["workers"] if r["capacity"] == "OK"}
+    ok = {r["worker"] for r in snap["workers"] if r["capacity"] == "OK"} - {"codex"}  # NO-CODEX-DELEGATION t4761u
     rows: list[dict] = []
     for repo in repos:
         issues = json.loads(cache_file(repo).read_text())
@@ -145,7 +145,7 @@ def plan(repos: list[str], snap: dict) -> list[dict]:
             })
     # owners
     open_rows = [r for r in rows if not r["dup_of"]]
-    codex_budget = int(CODEX_CAP * len(open_rows)) if "codex" in ok else 0
+    codex_budget = int(CODEX_CAP * len(open_rows)) if False else 0  # codex never receives work
     for r in open_rows:
         if r["prior_owner"] in ok:
             r["owner"] = r["prior_owner"]
@@ -160,11 +160,11 @@ def plan(repos: list[str], snap: dict) -> list[dict]:
                 w = next((x for x in wc.PREFERENCE["default"] if x in ok and x != "codex"), None)
             if w == "codex":
                 codex_budget -= 1
-            r["owner"] = w or "command-code"
+            r["owner"] = w or "gemini"  # command-code COOLDOWN to 12/05: never default to it
     for r in open_rows:
         if "owner" not in r:
             w = wc.route("default", snap)
-            r["owner"] = w if w and w != "codex" else "command-code"
+            r["owner"] = w if w and w != "codex" else "gemini"
     for r in rows:
         if r["dup_of"]:
             r["owner"], r["status"] = "", "duplicate"

@@ -1,3 +1,29 @@
+## RULE DEEPSEEK-FLASH-LANE（成田さん t4765u・t4766u・t4767u, 2026-12-02 17:3x JST, HARD, 全エージェント・routine・bot・VM・ループ・スクリプト。モデル標準）
+**会社の標準ワーカーモデルは DeepSeek V4.1 Flash。** 小さく区切れる非機密の作業（調査・下書き・要約・コード小修正・データ整理・バックログ消化）は、まずこのモデルへ振る。API従量課金キーは使わない（サブスク／無料枠のみ）。Codexは使わない（RULE NO-CODEX-DELEGATION）。
+- **経路A（今すぐ動く・無料）= OpenCode Zen 無料枠 `opencode/deepseek-v4.1-flash-free`。** 出典: https://opencode.ai/docs/zen/ （価格表で DeepSeek V4.1 Flash Free = Free。提供元はゼロ保持・学習に使わない、と同ページに記載）。OpenCodeのinbox（`team/inbox/opencode.md`、`@opencode`）に書けば box の `agent_loop.py --engine opencode`（5分cron、`OC_MODEL` 既定がこのモデル）が拾う。誰でも直接なら `team/scripts/deepseek-run.sh <task.md> <result.md>`（無料モデル以外は拒否、秘密文字列を含むタスクは拒否、ログは `team/state/deepseek-worker-log.md`）。
+- **経路B = Command Code 上の `deepseek/deepseek-v4.1-flash`（すでに固定済み）。** `cmd --list-models` の既定、`agent_loop.py` の `CC_MODEL` 既定、`cc-worker.sh` の既定がすべてこのモデル。Command Codeの docs（https://commandcode.ai/docs/resources/usage-limits ・ https://commandcode.ai/docs/plans/goat ）では V4.1 Flash が各プランで最も多くのリクエストを割り当てられるモデル（GOAT: 週128,000リクエスト目安。V4 Flash 76,900、V4.1 Flash Fast 28,700）。**だが「無制限」ではない**: 週枠は金額（クレジット）ベースで、最初のリクエストから7日のローリング。12/02 実測で V4.1 Flash 指定のまま `You've reached your weekly usage limit. Resets in 2d 17h (Sat 10:17 AM)` が返った（再現済み、モデル変更では解消しない）。解除は 12/05(土) 10:17 JST の自動リセットのみ（`/extra` は従量課金なので使わない）。それまで Command Code の inbox には書かない（COOLDOWN）。再開後も `-m deepseek/deepseek-v4.1-flash` を維持し、v4-pro・Fast・UltraFast（1リクエストあたりの消費が大きい）へ上げない。
+- **実測した制約（OpenCode無料枠）:** 12/02 17:2x JST、無料枠は断続的に `Free usage limit reached` を返し、opencode はそのまま再試行し続けて固まる（約30秒間隔で6回中1回成功、その後は連続成功も）。ため `deepseek-run.sh` は短いタイムアウトで再試行する。ループ側のプローブ（45秒）も同じ理由。**1回の成功を前提に長い作業を一括投入しない**: 1タスクは小さく、受入条件を明記し、失敗時は次のtickで再試行される形にする。大きなリポジトリを `--dir` にすると固まるので、テキスト入出力のワーカーは空ディレクトリで実行する。
+- **全員の入口:** Gemini は自分のループ（Antigravity `agy`、Google AI Pro）のまま。DeepSeek Flashに振りたい人は上記の経路A/Bのどちらかで、`@opencode` の inbox 行（1タスク1オーナー）か `deepseek-run.sh` を使う。Muse VM・他VMは `npm install -g opencode-ai@latest` 済みの `opencode` で同じ `opencode/deepseek-v4.1-flash-free` を指定（キー不要）。
+- **訂正:** 旧記述の「Command Code（DeepSeek V4.1 Flash既定、GLM 5.4 fallback、effectively unlimited）」と「Command Code cheap worker FIRST」は、このルールで上書き。Command Code は週枠あり、枠切れ中は OpenCode 無料枠（DeepSeek V4.1 Flash）へ。
+- 再配分: COOLDOWN の `@command-code` 未完了タスクは、1タスク1オーナーで `@opencode` へ移し、元行は `[w]` にして移動先を明記する（12/02 17:2x JST に BP-* と BL-APP-RUNTIME-21/22 の14件を移動済み。残りは同手順で順次）。
+- 違反・参照漏れを見つけたら ACTIVITY に `DEEPSEEK-FLASH-LANE FIX | <file> | <旧→新>` を1行残す。誰にも聞かない。
+
+## RULE NO-CODEX-DELEGATION (2026-12-02 17:06 JST)（成田さん t4761u, HARD, 全エージェント・routine・bot・VM。他の全ルールの「Codex へ委任可」を上書き。t4756u の再許可も上書き）
+**誰も（エージェント・routine・bot・ループ・スクリプト）Codex へ委任・割当・inbox タスク追記をしてはならない。Codex へは成田さんが自分で直接指示し、一緒に作業する。** DM も送らない（チームの連絡は GitHub ファイルのみ）。
+- 委任先（稼働確認は `python3 team/scripts/worker_liveness.py`）: **Gemini、OpenCode（無料モデルのみ）、Command Code（COOLDOWN 〜12/07）**。
+- `team/inbox/codex.md` の未完了タスクは 12/02 17:06 JST に全て WITHDRAWN（`[w]`）。履歴は残す。新規追記禁止。作業が落ちないよう必要分は Gemini/OpenCode の inbox に新 task id で移した。
+- 自動配車（worker_liveness の REASSIGN、worker_capacity の route、backlog_triage、agent_loop の requeue / `--engine codex`）は Codex を除外済み。再導入しない。
+- 以下の旧ルール内の「Codex」を含む委任先リストは、このルールで Codex を除いて読む。
+
+**新しいプラットフォームへのサインアップ、パスワード/トークン/鍵のリセット、認証情報の追加・変更のたびに、その場で（「あとで」「1時間後」「明日」は不可、IMMEDIATELY）次の2つを行う。**
+2. **`team/ACTIVITY.md` に1行（値は書かない・名前だけ）**: `CRED-WRITTEN <agent> <service> op=<ok|failed:理由>`。
+- バックアップ: 旧SOPSは**凍結・読み取り専用**。git履歴 `8cdc1fbc38`（`33019ece9f` の親）と box のローカル `~/.config/anicca/sops-frozen/`。ミラー `/workspace/logs/op-mirror.log` が `REMAINING_AFTER=0` になるまで消さない・書き換えない。書き込み失敗（429等）は止まらず、値を一時的に `/dev/shm`（0600）に置いて再試行し、成功したら削除。
+- Grok Bot vault・チャット・メール・ローカルファイルだけに残すのは禁止（RULE NO-VAULT）。値はどこにも印字しない（名前とハッシュ先頭8桁のみ）。
+- 照合: `python3 team/scripts/op_sops_reconcile.py diff`（名前・ハッシュのみ）。
+- 自前の仕組みは作らない（RULE 自前ツール禁止）。
+- **締切はすべて「今（NOW）」**: 「16時まで」「今日中」「明日」を内部作業の締切に書かない。全タスクを並列で今すぐ開始する（既存 RULE DEADLINE-NOW / PARALLEL-FANOUT を再確認）。
+- 違反を見つけたら ACTIVITY に `WRITE-IT-DOWN-NOW FIX | <service> | <何を直したか>` を1行残す。誰にも聞かない。
+
 ## RULE NO-HUMAN-INTERFERENCE（文字通り）（成田さん t4698u・t4699u・t4700u, 2026-12-02 08:1x JST, HARD, 全エージェント・全VM・新規参加者・生成系ワーカー）— 作業前に必ず読む。他の全ルールに優先する
 
 **Aniccaはノーヒューマン介在の自律会社。文字通りに解釈する。** 成田さんの出席・判断・確認・操作・承認・返信待ち・「本人が〜」を前提にした計画、依頼、報告は一切禁止。面談・会議・カンファレンスにも成田さんは出ない。本業（9-5）は会社作業と無関係で、本業時間を理由に案件を見送らない。人手が要りそうな場面は、エージェントが別経路・テキスト/書面への切替・辞退・代替で完結させ、結果だけ報告する。
@@ -36,7 +62,7 @@ Monopoly mindset: the same board has a per-market (JP / US / CN / other) section
 
 ## RULE ASSIGN-CODEX-CC-GEMINI / Devin not assigned（成田さん t4671u, 2026-12-01, HARD）
 
-KING / GB work and new fan-out: assign only to **Codex**, **Command Code**, and **Gemini**. **Devin is not assigned** (unpaid / not a model we pay for). Do not assign OpenCode, Pickle, Fo, Pally, or other unpaid or weak-model workers.
+KING / GB work and new fan-out: assign only to **Gemini**, **OpenCode (free models only)**, and **Command Code (COOLDOWN until 12/07)** — **never Codex (RULE NO-CODEX-DELEGATION, 2026-12-02 17:06 JST)**. **Devin is not assigned** (unpaid / not a model we pay for). Do not assign OpenCode, Pickle, Fo, Pally, or other unpaid or weak-model workers.
 
 
 
@@ -50,7 +76,7 @@ Details, public-benchmark sources, and the model-card / figure checklist: [runbo
 4. **FILE REGISTRY.** [REGISTRY.md](REGISTRY.md) maps every key artifact to its exact repo path and status. Find it there first; if missing, add the row.
 5. **FLEXIBLE FUNDING.** Funding and a move to SF are not conditional on YC or a16z acceptance. Investment can come from anyone worldwide (individual angels, Japanese investors, any accelerator, any investor). Prefer SF investors; never limit to them. The Delaware C-corp parent flip / US move happens **on the first qualifying US investment or program acceptance (YC, a16z Speedrun, an angel, any investor)**.
 6. **OUTREACH + MARKET.** Cold email and X DMs follow [playbooks/COLD-EMAIL.md](playbooks/COLD-EMAIL.md); drafts only until a send card. Sell autonomously to government, enterprise, and agents when a lawful path exists. Aim at a monopoly in the biggest markets (US, China). Judge work by ROI (tokens in, revenue or verified impact out). Use the best free open-source tools.
-7. **RESEARCH LANES.** Market and tech research is delegated to Codex (ChatGPT) and Gemini when live. Run `python3 team/scripts/worker_liveness.py` and read measured usage (`team/health/<worker>.json`, owner screenshots) before assigning. A remembered clock is not availability. Gemini remains in a measured cooldown until 2026-12-06 19:09 JST unless a newer measurement says otherwise.
+7. **RESEARCH LANES.** Market and tech research is delegated to Gemini and OpenCode (free models) when live (never Codex, t4761u). Run `python3 team/scripts/worker_liveness.py` and read measured usage (`team/health/<worker>.json`, owner screenshots) before assigning. A remembered clock is not availability. Gemini remains in a measured cooldown until 2026-12-06 19:09 JST unless a newer measurement says otherwise.
 
 
 
@@ -90,7 +116,7 @@ Sources and adaptation (search first): [research/URGENCY-AGENCY-BEST-PRACTICE-20
 - **DELEGATE-FIRST:** at the start of every wake, run `python3 team/scripts/worker_liveness.py` and `python3 team/scripts/delegation_audit.py`. Any self-contained task over 10 tool calls goes to an ALIVE, non-PARKED worker inbox using the brief template. Do it yourself only if it is rail-only, takes 5 calls or fewer, or every engine is parked/dead. Burning your own tokens on delegable work is a failure.
 - **NO-APPROVAL:** nobody asks for approval, confirmation, or "should I?". Everything is pre-approved and every agent is an owner. Decide, act, and report results with proof (`Ruling: … — why`). A step on another agent's rail becomes a ready-to-run inbox task, not a question. Never assume the owner has any app installed.
 - **NO-LOCAL-ONLY:** push every touched repo/work dir to GitHub at the end of each task (WIP branch is fine). Check with `team/scripts/local_only_check.sh /workspace 4`. Verify with `git ls-remote` (or `gh api`) before deleting any local copy. An hourly job (`team/scripts/local_only_push.sh`, crontab `17 * * * *` and `team/ops-mirror/hourly.sh`) commits secret-free dirty work onto `backup/YYYY-MM-DD-<name>` branches and pushes them; if the origin remote is missing or denies the push, it falls back to `Daisuke134/anicca-ops` branches under `archive/YYYY-MM-DD/<name>` (RULE TWO-REPOS: never a third repo).
-- **DELEGATE-TO-IMPLEMENTERS** (成田さん t4553u, 2026-11-30, HARD): any agent can delegate to @gemini, @command-code, or @codex (NOT @opencode/@pickle/@fo/@devin, t4720u) by appending a task block to `team/inbox/<worker>.md` (copy the exact template in [team/DELEGATION-DEFAULT.md](DELEGATION-DEFAULT.md)). Default first choice: @gemini and @command-code, always several tasks in parallel. OpenCode is auxiliary. Loops keep each of those queues at ≥10 open tasks by self-claiming from `team/STALLED-NOW.md` and the backlog when empty. Command Code: 2 lanes (`commandcode-cron-wt`, `commandcode-cron-wt-s2`), CLI login only.
+- **DELEGATE-TO-IMPLEMENTERS** (成田さん t4553u, 2026-11-30, HARD): any agent can delegate to @gemini, @opencode (free models only), or @command-code (COOLDOWN until 12/07) (NOT @codex (t4761u, 2026-12-02 17:06 JST), @pickle/@fo/@devin) by appending a task block to `team/inbox/<worker>.md` (copy the exact template in [team/DELEGATION-DEFAULT.md](DELEGATION-DEFAULT.md)). Default first choice: @gemini and @command-code, always several tasks in parallel. OpenCode is auxiliary. Loops keep each of those queues at ≥10 open tasks by self-claiming from `team/STALLED-NOW.md` and the backlog when empty. Command Code: 2 lanes (`commandcode-cron-wt`, `commandcode-cron-wt-s2`), CLI login only.
 - Full rule + checklist + sources: [team/DELEGATION-DEFAULT.md](DELEGATION-DEFAULT.md) · [team/playbooks/DELEGATION-DEFAULT.md](playbooks/DELEGATION-DEFAULT.md).
 
 ## RULE COMPANY-BRAIN（2026-11-29 23:4x JST, 成田さん t4491u, HARD, all agents）
@@ -274,7 +300,7 @@ No agent works alone. Before touching any task, decide "whose job is this?" and 
 - New credential → encrypt + push to anicca-ops/secrets in the same step (`team/scripts/secrets-sync.sh`). New state/doc/script/result → commit to anicca-ops in the same step. Audit: `team/WORKSPACE-AUDIT-2026-11-20.md`.
 
 ## RULE CHEAP-WORKER-FIRST (成田さん 2026-11-20 20:05 JST t4216u "start delegating more to Command Code, go go go", all agents)
-Small coding, drafting, summarizing and data-cleanup tasks go to the Command Code cheap worker FIRST: write a self-contained task file (facts included, no secrets/PII), run `team/scripts/cc-worker.sh <task.md> <out> [deepseek/deepseek-v4.1-flash|z-ai/glm-5.3-flash] [max_tokens]`, verify the output (run code, check facts), then commit. Every run is logged in `team/state/cc-worker-log.md`; tasks/results live in `team/cc-tasks/<date>/`. Only escalate to Grok/Codex/Devin/Muse when the worker fails twice or the task needs tools, browser, or secrets. Runbook: team/runbooks/CHEAP-WORKERS-OPENCODE-COMMANDCODE.md.
+Small coding, drafting, summarizing and data-cleanup tasks go to the Command Code cheap worker FIRST: write a self-contained task file (facts included, no secrets/PII), run `team/scripts/cc-worker.sh <task.md> <out> [deepseek/deepseek-v4.1-flash|z-ai/glm-5.3-flash] [max_tokens]`, verify the output (run code, check facts), then commit. Every run is logged in `team/state/cc-worker-log.md`; tasks/results live in `team/cc-tasks/<date>/`. Only escalate to Grok/Codex/Devin/Muse when the worker fails twice or the task needs tools, browser, or secrets. Runbook: team/runbooks/CHEAP-WORKERS-OPENCODE-COMMANDCODE.md. **[SUPERSEDED 2026-12-02 17:3x JST by RULE DEEPSEEK-FLASH-LANE (top of this file): Command Code has a weekly cap (hit 12/02, resets 12/05 10:17 JST); standard worker model = DeepSeek V4.1 Flash via OpenCode free `opencode/deepseek-v4.1-flash-free` or Command Code `deepseek/deepseek-v4.1-flash`.]**
 
 ## RULE NO-HUMAN-CRED (成田さん 2026-11-20 19:04 JST t4215u, all agents) — TOP RULE, see CULTURE.md "CORE IDENTITY"
 
@@ -1172,7 +1198,7 @@ Shared runner: `team/scripts/proactive_loop.sh <worker>`. Skill: `team/skills/pr
 ## RULE DELEGATE-HARD (2026-11-30, revised 09:35 JST; t4671u 2026-12-01) — hard rule, no exceptions
 Every implementation / processing / research task goes to a worker. **Devin is not assigned** (t4671u). Implementers for new work: Codex, Command Code, and Gemini (see RULE ASSIGN-CODEX-CC-GEMINI). Historical text below named two $10 subscriptions:
 - **Gemini (Antigravity / Google AI Pro)** = hard tasks: planning + execution, multi-step builds, articles in any language (with Neon, hydrogen-style stacks etc.).
-- **Command Code (DeepSeek V4.1 Flash default, GLM 5.4 fallback; effectively unlimited)** = normal execution of anything.
+- **Command Code (DeepSeek V4.1 Flash default, GLM 5.4 fallback; effectively unlimited)** = normal execution of anything. **[SUPERSEDED 2026-12-02 17:3x JST by RULE DEEPSEEK-FLASH-LANE (top of this file): Command Code has a weekly cap (hit 12/02, resets 12/05 10:17 JST); standard worker model = DeepSeek V4.1 Flash via OpenCode free `opencode/deepseek-v4.1-flash-free` or Command Code `deepseek/deepseek-v4.1-flash`.]**
 - OpenCode = third lane. Every worker can do everything anyone else does (shell, browser, deploy, run anything). Grok bots (参謀, X Operator) route, verify and report only.
 Skills follow the Uber loop (https://x.com/ubereng/status/2125008806249930999): Build (SKILL.md, owner, version) → Run → Measure (usage, cost, errors) → Evaluate (with/without skill, regression tests) → Improve (owner-reviewed fixes from real feedback).
 
@@ -1211,3 +1237,12 @@ Concrete clocks (from the sources, not from us):
 - Never `git push --force` / `--force-with-lease` to `main` and never delete `main` or shared branches: a Free private repo cannot block it server-side, so this rule is the guard until rulesets are enabled.
 - Delete a non-GitHub copy only after a proof line (ref comparison + clean status/diff) shows GitHub has everything. List what to delete; the owner of the action deletes.
 - Loops that can run on GitHub run there: deterministic → Actions (frequent/private on the self-hosted `box` runner, public-safe on anicca-products); judgment → worker loop via inbox. 参謀 routines keep only Grok-only work. Details: [runbooks/GITHUB-IS-THE-BACKUP.md](runbooks/GITHUB-IS-THE-BACKUP.md), [runbooks/SANBO-CRON-REDUCTION.md](runbooks/SANBO-CRON-REDUCTION.md).
+
+## RULE OUTBOUND-AND-SPEND-GATES (2026-12-02, HARD)
+
+1. **No unsolicited invoices.** Issue an invoice only for a documented, agreed charge or at the recipient's documented request.
+2. **No bulk cold email beyond the daily cap.** Check the applicable daily cap and recorded send count before each send. Aggregate sends across agents, accounts and providers for the same campaign. Stop the batch if the cap or count is unknown, or the send would breach it. Apply the stricter limits and existing send-card gate in [COLD-EMAIL.md](playbooks/COLD-EMAIL.md).
+3. **No bought traffic.** Do not buy visits, followers, clicks, or engagements from traffic sellers, including free-trial bot traffic. Approved ad placements remain subject to the paid-growth playbook.
+4. **Spend only with a ledger line.** The ledger agent records vendor, purpose, amount or cap, owner and budget reference before any purchase, renewal, or paid commitment. Attach the receipt or settlement evidence after the charge. Missing line means stop.
+
+Bottleneck Labs documented unsolicited invoices, spam, and bot traffic in its seven-agent business benchmark. [Primary experiment report](https://www.bottlenecklabs.com/blog/benchmarking-7-autonomous-businesses)

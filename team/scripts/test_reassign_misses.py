@@ -27,6 +27,11 @@ def _repo() -> Path:
         json.dumps({"status": "OK", "as_of_jst": "2026-12-01 14:10 JST", "cooldown": None}),
         encoding="utf-8",
     )
+    (d / "team/inbox/gemini.md").write_text("# inbox\n", encoding="utf-8")
+    (d / "team/health/gemini.json").write_text(
+        json.dumps({"status": "OK", "as_of_jst": "2026-12-01 14:10 JST"}),
+        encoding="utf-8",
+    )
     (d / "team/health/command-code.json").write_text(
         json.dumps({"status": "OK", "as_of_jst": "2026-12-01 14:10 JST"}),
         encoding="utf-8",
@@ -54,8 +59,9 @@ def test_never_same_owner_and_dedupe() -> None:
     d = _repo()
     restore = _isolate_live_health()
     try:
-        assert wl.choose_reassign_dest(d, "command-code", now) == "codex"
-        assert wl.choose_reassign_dest(d, "codex", now) != "codex"
+        # NO-CODEX-DELEGATION (t4761u, 2026-12-02 17:06 JST): codex is never a destination.
+        assert wl.choose_reassign_dest(d, "command-code", now) != "codex"
+        assert wl.choose_reassign_dest(d, "gemini", now) != "codex"
         misses = [
             {"owner": "command-code", "id": "T9", "artifact": "team/x.md", "criteria": "done", "when": now - timedelta(hours=1)},
             {"owner": "command-code", "id": "T9", "artifact": "team/x.md", "criteria": "done", "when": now - timedelta(hours=1)},
@@ -63,15 +69,15 @@ def test_never_same_owner_and_dedupe() -> None:
         written = wl.apply_reassigns(d, misses, now)
     finally:
         restore()
-    text = (d / "team/inbox/codex.md").read_text(encoding="utf-8")
+    text = (d / "team/inbox/gemini.md").read_text(encoding="utf-8")
     # A base task is reassigned exactly ONCE as -MISS even when the miss list
     # repeats it (T1202-0830-MISS-RECURSION). A 4-char id is not a task id, so
     # use one that parses.
-    assert text.count("- [ ] @codex T9-MISS") == 1, text
+    assert text.count("- [ ] @gemini T9-MISS") == 1, text
     assert "-MISS-MISS" not in text, text
     assert "14:50" in text  # now+30m, not instant miss
     assert "T9-MISS (reassign" not in (d / "team/inbox/command-code.md").read_text(encoding="utf-8")
-    assert any("→ @codex" in w for w in written), written
+    assert any("→ @gemini" in w for w in written), written
     assert any("duplicate" in w for w in written), written
 
 
@@ -91,7 +97,7 @@ def test_second_miss_goes_to_blockers_not_a_new_suffix() -> None:
         restore()
     assert all("-MISS-MISS-MISS" not in w for w in written), written
     assert any("ESCALATED" in w for w in written), written
-    assert "-MISS-MISS-MISS" not in (d / "team/inbox/codex.md").read_text(encoding="utf-8")
+    assert not (d / "team/inbox/codex.md").exists() or "-MISS-MISS-MISS" not in (d / "team/inbox/codex.md").read_text(encoding="utf-8")
     assert "`T9`" in (d / "team/BLOCKERS.md").read_text(encoding="utf-8")
 
 

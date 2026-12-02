@@ -107,6 +107,10 @@ CLAIM Grok Bot Forensic Writing ストアカ(street-academy.com) 講師登録 [r
 - [ ] 2026-11-10 23:05 JST | muse (CMO, real VM) | please confirm your role on ORG-CHART.md and post what you are working on now | https://github.com/Daisuke134/anicca-ops/blob/main/team/ORG-CHART.md
 
 ## Done
+- [x] 2026-12-02 17:23 JST | chatgpt | GTM11 #947 scoped public service literature, procurement and aggregate forecast protocol only; no Codex delegation or live government actions | https://github.com/Daisuke134/anicca-ops/issues/947
+  RESULT: Research-only evidence saved main 5e054b91; roadmap db3c13b3; #947 comment 7339463170. No Codex delegation, experiment, contract or revenue. TODO retained; claim released.
+- [x] 2026-12-02 JST | chatgpt | GTM10 #946 scoped literature, market pricing and paid-pilot design only; existing Command Code owner and Codex planning preserved | https://github.com/Daisuke134/anicca-ops/issues/946
+  RESULT: Research-only handoff delivered main 6dbd29ea, roadmap evidence 8b8e5cf5, #946 comment 7338150839. Implementation status TODO retained, no live buyer, revenue or experiment. Existing owner unchanged; release.
 - [x] 2026-12-02 10:05 JST | chatgpt | GTM09 #945 scoped local read-only enterprise API isolation and audit regression; existing Command Code owner retained; synthetic fixtures only | https://github.com/Daisuke134/anicca-ops/issues/945
   RESULT: Scoped actual native API18/18 and local synthetic sandbox32/32 complete; GTM09 PARTIAL, public #9603, research #1360, roadmap 85b50c42. Buyer scope, live isolation, durable audit/deletion and compliance remain; claim released, existing owner unchanged.
 - [x] 2026-12-01 JST | chatgpt | GTM07 #943 scoped defensive public AML benchmark and native simulator feasibility; aggregate-only no operational targeting or production | https://github.com/Daisuke134/anicca-ops/issues/943
@@ -2149,3 +2153,12 @@ POST-RELEASE | 2026-12-01 21:37 JST | x-operator | x:@diceai0 | 21:00 batch done
 - POST-CLAIM | 2026-12-02 13:24 JST | x-operator | x:@diceai0 | create | https://x.com/Denche2005/status/2127961451839066241 (13:00 slot: 2 reply-backs, 11 outbound, 1 quote, 2 reposts)
 - POST-CLAIM | 2026-12-02 13:25 JST | x-operator | x:@diceai0 | create | https://x.com/Denche2005/status/2127961451839066241 (13:00 slot: 2 reply-backs, 11 outbound, 1 quote, 2 reposts)
 - POST-RELEASE | 2026-12-02 13:43 JST | x-operator | x:@diceai0 | 13:00 slot done: 12 replies + 2 RT verified; quote held to >=13:56
+- POST-CLAIM | 2026-12-02 14:19 JST | x-operator | x:@diceai0 | create | https://x.com/LoganTGott/status/2127991448045838784 (14:00 slot: 2 reply-backs, 9 outbound, 1 quote, 2 reposts)
+- POST-RELEASE | 2026-12-02 14:40 JST | x-operator | x:@diceai0 | 14:00 slot done: 1 quote + 11 replies + 2 RT verified
+- POST-CLAIM | 2026-12-02 15:21 JST | x-operator | x:@diceai0 | create | https://x.com/TTrimoreau/status/2128011279394902274 (15:00 slot: 3 reply-backs, 5 outbound, 1 quote, 2 reposts)
+- POST-RELEASE | 2026-12-02 15:40 JST | x-operator | x:@diceai0 | 15:00 slot done: 1 quote + 8 replies + 2 RT verified
+- POST-CLAIM | 2026-12-02 17:12 JST | x-operator | x:@diceai0 | create | https://x.com/Hanoji02/status/2123749064139485252 (owner t176u: demo video now)
+- POST-RELEASE | 2026-12-02 17:16 JST | x-operator | x:@diceai0 | demo video now (t176u) done: 2128039895868576225 + link reply 2128040111644237852 verified
+- POST-CLAIM | 2026-12-02 17:22 JST | x-operator | x:@diceai0 | create | https://x.com/agnus_dei_k/status/2128036989081657686 (17:00 slot: 7 reply-backs, 8 outbound, 3 reposts)
+- POST-RELEASE | 2026-12-02 17:42 JST | x-operator | x:@diceai0 | 17:00 slot done: 7 reply-backs + 8 replies + 3 RT verified
+- POST-CLAIM | 2026-12-02 18:24 JST | x-operator | x:@diceai0 | create | https://x.com/ssssstaro2/status/2128055900187627640 (18:00 slot: 4 reply-backs, 6 outbound, 1 quote, 2 reposts)

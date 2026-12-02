@@ -222,7 +222,7 @@ def apply_action(act: dict, existing: dict, repo: str) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--workers", default="command-code,codex,x-operator",
+    ap.add_argument("--workers", default="command-code,x-operator",
                     help="comma-separated inbox stems")
     ap.add_argument("--since", default=None, help="only tasks dated YYYY-MM-DD or TMMDD on/after")
     ap.add_argument("--map", default=str(DEFAULT_MAP))

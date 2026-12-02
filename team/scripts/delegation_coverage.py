@@ -155,7 +155,7 @@ def dedupe(rows: list[dict], closed: set[str]) -> list[dict]:
     return out + list(best.values())
 
 
-def compute(root: Path, now: dt.datetime | None = None) -> dict:
+def compute(root: Path, now: dt.datetime | None = None, *, inbox_texts: dict[str, str] | None = None) -> dict:
     now = now or dt.datetime.now(JST)
     activity = {}
     act = root / "team" / "ACTIVITY.md"
@@ -163,12 +163,18 @@ def compute(root: Path, now: dt.datetime | None = None) -> dict:
         activity = load_activity_times(act.read_text())
     rows = []
     closed: set[str] = set()
+    waiting = 0
     for name in LIVE_INBOXES:
-        p = root / "team" / "inbox" / name
-        if not p.exists():
-            continue
+        if inbox_texts is None:
+            path = root / "team" / "inbox" / name
+            if not path.exists():
+                continue
+            text = path.read_text()
+        else:
+            text = inbox_texts.get(name, "")
         worker = name[:-3]
-        text = p.read_text()
+        waiting += sum(line.startswith("- [!] ") and " — WAIT command-code until " in line
+                       for line in text.splitlines())
         rows.extend(iter_open_tasks(text, worker))
         closed |= closed_ids_in(text)
     raw_n = len(rows)
@@ -196,6 +202,7 @@ def compute(root: Path, now: dt.datetime | None = None) -> dict:
         "stale_claimed": len(buckets["stale_claimed"]),
         "queued_unclaimed": len(buckets["queued_unclaimed"]),
         "unowned": len(buckets["unowned"]),
+        "waiting": waiting,
         "coverage": round(coverage, 4),
         "score": round(score, 1),
         "target": "every open task has a claimed owner and proof of activity within 30 minutes (Linear stale window); fan out leftovers to a free live worker rather than stacking silent claims",

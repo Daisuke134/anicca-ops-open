@@ -81,8 +81,8 @@ def main() -> int:
             y += lh
         d.text(((W - d.textlength(args.footer, font=small)) / 2, H - 230), args.footer,
                font=small, fill=(110, 118, 110))
-        p = os.path.join(args.out_dir, f"{i:02d}.png")
-        img.save(p)
+        p = os.path.join(args.out_dir, f"{i:02d}.jpg")
+        img.save(p, format="JPEG", quality=92)
         paths.append(p)
     print(json.dumps({"cards": paths, "title": data.get("title", "")}, ensure_ascii=False))
     return 0

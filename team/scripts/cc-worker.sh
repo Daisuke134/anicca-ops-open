@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # cc-worker.sh — send one bounded, NON-SECRET task to Command Code (cheap worker) and save the result.
+# Fallback: on any Command Code failure (e.g. weekly cap) it hands the task to team/scripts/deepseek-run.sh (OpenCode free DeepSeek V4.1 Flash). CC_NO_FALLBACK=1 disables.
 # Usage: team/scripts/cc-worker.sh <task-file> <result-file> [model] [max_tokens]
 #   model: deepseek/deepseek-v4.1-flash (default) | z-ai/glm-5.3-flash (needs max_tokens>=256)
 # Key: loaded via team/scripts/load-worker-env.sh (decrypts from Daisuke134/anicca-ops secrets/ if no local cache).
@@ -52,5 +53,10 @@ mkdir -p "$repo/team/state"; log="$repo/team/state/cc-worker-log.md"
 rel() { python3 -c "import os,sys;print(os.path.relpath(os.path.abspath(sys.argv[1]),sys.argv[2]))" "$1" "$repo"; }
 echo "| $(TZ=Asia/Tokyo date '+%F %H:%M') | ${CC_AGENT:-${AGENT_NAME:-unknown}} | $model | $(rel "$task") | $(rel "$out") | $status | $code | $secs | $usage |" >> "$log"
 rm -f "$raw" "$raw.u"
+if [ "$status" != OK ] && [ -x "$here/deepseek-run.sh" ] && [ "${CC_NO_FALLBACK:-0}" != 1 ]; then
+  # RULE DEEPSEEK-FLASH-LANE: Command Code weekly cap / failure -> same model family on the OpenCode free tier (no API key).
+  echo "cc-worker: Command Code failed (http=$code); falling back to deepseek-run.sh (opencode/deepseek-v4.1-flash-free)" >&2
+  exec "$here/deepseek-run.sh" "$task" "$out"
+fi
 [ "$status" = OK ] || { echo "cc-worker: FAIL http=$code $usage (empty content? raise max_tokens)" >&2; exit 1; }
 echo "cc-worker: OK -> $out ($secs s, $usage)"

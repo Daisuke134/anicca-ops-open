@@ -104,8 +104,8 @@ def route(text: str, labels: list[str], gemini_ok: bool) -> str:
     if "gemini" in mentions or "worker:gemini" in labels_l:
         return "gemini" if gemini_ok else "command-code"
     if "codex" in mentions or "worker:codex" in labels_l:
-        if "command-code" not in mentions:
-            return "codex"
+        # NO-CODEX-DELEGATION (t4761u, 2026-12-02 17:06 JST): never route to codex.
+        return "gemini" if gemini_ok else "command-code"
     return "command-code"
 
 

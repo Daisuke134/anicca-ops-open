@@ -13,9 +13,11 @@ Covers:
 
 import argparse
 import json
+import shutil
 import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -23,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import trace_event as te  # noqa: E402
+import agent_loop as loop  # noqa: E402
 
 JST = timezone(timedelta(hours=9))
 REQUIRED = ("ts", "agent", "task", "platform", "action", "status", "proof_url", "money_jpy", "trace_id")
@@ -67,6 +70,34 @@ def test_append_then_dedupe(tmp_path):
     assert rec["trace_id"] in existing
 
 
+def test_loop_emits_start_done_and_failure(tmp_path, monkeypatch):
+    scripts = tmp_path / "scripts"
+    scripts.mkdir()
+    shutil.copyfile(ROOT / "scripts/trace_event.py", scripts / "trace_event.py")
+    commit = "a" * 40
+    monkeypatch.setattr(loop, "git", lambda *_: SimpleNamespace(stdout=commit + "\n"))
+    worker = "commandcode@box-s2"
+    task = "T-DEMO"
+    actor = "@command-code (box loop)"
+    loop.emit_trace(tmp_path, actor, task, "claim", "started", "team/inbox/demo.md",
+                    worker=worker)
+    run = {"duration_s": 12, "cost_usd": 0.25}
+    for status, record in (("done", run), ("failed", {**run, "cost_usd": None})):
+        loop.emit_trace(tmp_path, actor, task, "finish", status, "team/demo.md",
+                        worker=worker, run_record=record)
+    rows = [json.loads(line) for path in sorted((tmp_path / "team/traces").glob("*.jsonl"))
+            for line in path.read_text().splitlines()]
+    assert [row["outcome"] for row in rows] == ["started", "done", "failed"]
+    assert [row["duration_s"] for row in rows] == [None, 12, 12]
+    assert rows[1]["cost_usd"] == 0.25
+    assert all("cost_usd" not in row for row in (rows[0], rows[2]))
+    for row in rows:
+        assert (row["agent"], row["worker"], row["task"], row["commit"]) == (
+            actor, worker, task, commit)
+        assert row["langfuse"] == "skipped"
+        assert row["ts"].endswith("+09:00")
+
+
 def test_today_file_contract():
     """The acceptance for T1201-0935-BP-TRACE-MISS: today's trace file exists
     with >= 1 valid line (written by the loop via scripts/trace_event.py)."""
@@ -75,8 +106,9 @@ def test_today_file_contract():
     assert path.exists(), f"missing today's trace file: {path.relative_to(ROOT)}"
     lines = [ln for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()]
     assert lines, f"empty trace file: {path.relative_to(ROOT)}"
-    for ln in lines:
-        obj = json.loads(ln)  # every line must be valid JSON
+    rows = [json.loads(ln) for ln in lines]
+    assert any(row["platform"] == "agent_loop" for row in rows)
+    for obj in rows:
         for k in REQUIRED:
             assert k in obj, f"line missing {k}"
         assert obj["status"] in te.STATUSES

@@ -629,3 +629,7 @@
   - https://x.com/i/status/2127935200936239237 (@tkhirata21): tracks "AI answer visibility" (48 questions to ChatGPT/Claude/Google, mentions 1→7). Logged as idea for distribution/GEO benchmark; not adopted this run.
   - Reply targets → x-operator: 2127955970294976725 (@Xusniddin_Q, RevenueCat paywall drop-off), 2127940412056986052 (@gladwyn1_1, BIP day 27 $296 MRR), 2127960974300696942 (@Kevin_Logan).
   - Skipped: crypto/uncensored-model promos, follower-count "let's connect" posts, sale spam.
+- 2026-12-02 15:30 JST run: 4 searches (Grok Bot/agent workflows, zero-human/AI employees, X growth data, BIP MRR). Remote-role search skipped (daily, 00:40 run).
+  - Logged only: 2128011527865381134 (@hovinthenorth Grok Bot vs Grok Build PR race, no result posted), 2128012835041292555 (@sambrownai pre-publish checklist via 3 agents).
+  - Reply target → x-operator: 2127997867990356367 (@victordlorenz to @yongfook: "would you still post churn?"; angle: we publish negative months, Oct net −$565).
+  - Skipped: security-scare news, AI-novel promos, Web3 flywheel, ads/SEO threads, roadmap listicles.

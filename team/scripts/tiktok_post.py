@@ -23,7 +23,7 @@ Examples:
   # verify everything without publishing:
   ... --dry-run
 
-Never prints secrets. Key: credentials.json service=postiz (api_key).
+Never prints secrets. Reads the hosted Postiz key through secret.py.
 """
 from __future__ import annotations
 
@@ -48,12 +48,14 @@ JST = dt.timezone(dt.timedelta(hours=9))
 
 
 def postiz_key() -> str:
-    with open(os.path.join(ROOT, "credentials.json"), encoding="utf-8") as fh:
-        creds = json.load(fh)
-    for c in creds.get("credentials", []):
-        if c.get("service") == "postiz" and c.get("api_key"):
-            return c["api_key"]
-    raise SystemExit("BLOCKED: no postiz api_key in credentials.json (service=postiz)")
+    result = subprocess.run(
+        [sys.executable, os.path.join(HERE, "secret.py"), "get", "postiz"],
+        cwd=ROOT, capture_output=True, text=True,
+    )
+    key = result.stdout.strip()
+    if result.returncode or not key:
+        raise SystemExit("BLOCKED: hosted Postiz key unavailable via secret.py")
+    return key
 
 
 def owners_block() -> list[list[str]]:

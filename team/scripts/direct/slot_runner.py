@@ -4,7 +4,7 @@
 Box cron: */5 * * * * flock -n /tmp/direct-slot.lock python3 team/scripts/direct/slot_runner.py
 One item per run (browser tab hygiene). Writes status/url back to the queue, appends
 team/metrics/direct-posts.jsonl and an ACTIVITY POSTED line, then commits+pushes those files.
-Platforms: youtube (yt_studio_upload.py). tiktok (tt_api_post.py) only once the TikTok app audit passes.
+Platforms: YouTube Studio or opt-in YouTube Data API recovery, plus TikTok after app audit.
 """
 import argparse, datetime as dt, json, os, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
@@ -43,13 +43,15 @@ def due_at(item):
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--recover-youtube", metavar="ID",
-                        help="Publish one past-due Short after checking Studio for duplicates")
+                        help="Publish one past-due Short after checking the channel for duplicates")
     parser.add_argument("--cdp", help="Verified Studio CDP endpoint for --recover-youtube")
+    parser.add_argument("--youtube-api-label", choices=("ch1", "ch2"),
+                        help="Use YouTube Data API credentials for --recover-youtube")
     args = parser.parse_args(argv)
-    if args.recover_youtube and not args.cdp:
-        parser.error("--recover-youtube requires --cdp")
-    if args.cdp and not args.recover_youtube:
-        parser.error("--cdp requires --recover-youtube")
+    if args.recover_youtube and bool(args.cdp) == bool(args.youtube_api_label):
+        parser.error("--recover-youtube requires exactly one of --cdp or --youtube-api-label")
+    if (args.cdp or args.youtube_api_label) and not args.recover_youtube:
+        parser.error("--cdp and --youtube-api-label require --recover-youtube")
 
     pulled = sh(["git", "pull", "-q", "--rebase", "--autostash", "origin", "main"])
     if pulled.returncode:
@@ -76,9 +78,24 @@ def main(argv=None):
                        "--title", it["title"], "--desc-file", cap]
             if args.cdp:
                 command.extend(["--cdp", args.cdp])
-            r = sh(command, timeout=900)
+            if args.youtube_api_label:
+                command = [
+                    sys.executable, os.path.join(HERE, "yt_api_publish.py"),
+                    "--label", args.youtube_api_label, "--account", it["account"],
+                    "--file", it["file"], "--title", it["title"], "--desc-file", cap, "--publish",
+                ]
+            try:
+                r = sh(command, timeout=900)
+            finally:
+                os.unlink(cap)
             out = (r.stdout + r.stderr).strip().splitlines()
-            url = next((l.split()[-1] for l in out if l.startswith("UPLOADED PUBLIC")), None)
+            prefixes = ("UPLOADED PUBLIC ", "EXISTING PUBLIC ") if args.youtube_api_label else ("UPLOADED PUBLIC ",)
+            url = next((line.split()[-1] for line in out if line.startswith(prefixes)), None)
+            if args.youtube_api_label and r.returncode != 0:
+                url = None
+            if args.youtube_api_label and not url:
+                print(out[-1] if out else "BLOCKED: API uploader returned no public URL", file=sys.stderr)
+                return 1
         elif it["platform"] == "tiktok":
             r = sh([sys.executable, os.path.join(HERE, "tt_api_post.py"), "--handle", it["account"].lstrip("@"),
                     "--file", it["file"], "--caption-file", cap], timeout=900)

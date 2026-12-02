@@ -84,11 +84,37 @@ def due_slot(routine: Routine, now: datetime) -> datetime | None:
     return None
 
 
-def dispatch(root: Path, now: datetime, *, dry_run: bool = False) -> list[str]:
+def liveness_router(root: Path, now: datetime):
+    """Return worker -> ALIVE destination; COOLDOWN/DEAD/NOT-ROUTED owners are rerouted (報連相 2026-12-02)."""
+    import worker_liveness as wl
+    class _Workers(dict):
+        def __missing__(self, key):
+            self[key] = wl.Worker(key)
+            return self[key]
+    workers = _Workers()
+    for name in {r.worker for r in load_routines(root / "team/RECURRING.md")} | set(wl.REASSIGN_PREFER):
+        workers[name]
+    wl.collect_health_files(root, workers, now)
+    wl.collect_local_heartbeats(workers, now)
+    cache: dict[str, str | None] = {}
+
+    def route(worker: str) -> str | None:
+        if worker not in cache:
+            st = wl.display_status(worker, workers[worker], now)
+            cache[worker] = worker if st not in ("COOLDOWN", "DEAD", "NOT-ROUTED") else wl.choose_reassign_dest(root, worker, now)
+        return cache[worker]
+    return route
+
+
+def dispatch(root: Path, now: datetime, *, dry_run: bool = False, route=None) -> list[str]:
     if now.utcoffset() is None:
         raise ValueError("dispatch time must include a UTC offset")
     now = now.astimezone(JST)
     routines = load_routines(root / "team/RECURRING.md")
+    if route is not None:
+        from dataclasses import replace
+        routines = [replace(r, worker=dest) for r in routines
+                    for dest in [route(r.worker)] if dest]
     inboxes = {
         worker: (root / "team" / "inbox" / f"{worker}.md").read_bytes()
         for worker in sorted({routine.worker for routine in routines})
@@ -132,7 +158,8 @@ def main() -> int:
     parser.add_argument("--now", type=datetime.fromisoformat, help="ISO timestamp with UTC offset")
     args = parser.parse_args()
     try:
-        issued = dispatch(args.root, args.now or datetime.now(JST), dry_run=args.dry_run)
+        now = args.now or datetime.now(JST)
+        issued = dispatch(args.root, now, dry_run=args.dry_run, route=liveness_router(args.root, now))
     except (OSError, ValueError) as error:
         parser.exit(1, f"recurring dispatch: {error}\n")
     for task in issued:

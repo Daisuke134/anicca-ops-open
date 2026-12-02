@@ -22,6 +22,7 @@ DAYS = int(sys.argv[sys.argv.index("--days") + 1]) if "--days" in sys.argv else 
 
 # (agent, group, author regex, subject regex used when the author is a shared identity)
 AGENTS = [
+    ("Codex", "codex", r"^codex", r"^codex:"),
     ("Gemini", "gemini", r"^gemini", r"^gemini(-vm)?:"),
     ("OpenCode", "opencode", r"^opencode", r"^(opencode|OC-)"),
     ("Command Code", "commandcode", r"^command-code", r"^(command-code|cc-worker|CC-)"),
@@ -33,14 +34,18 @@ AGENTS = [
     ("Other Grok bots", "grok", r"^(Pickle|pickle|dr eggbot|Anicca Marketer|Applications|applications|Reporter|Pally)", r"^(Pally|pickle|Pickle|client-work|Client-work|applications)"),
 ]
 SHARED = r"^(Daisuke Narita|anicca-ops-bot|Grok Bot 参謀)$"
-NOISE_PATH = re.compile(r"(^team/(ACTIVITY|TEAM-FEED|LIVE-STATE|WORKER-LIVENESS)|^team/inbox/|^team/state/|BOARD|heartbeat|/health|^team/outbox|\.log$|^logs/|^team/benchmark/(latest|history))", re.I)
-NOISE_SUBJ = re.compile(r"\b(claim|ack|heartbeat|health snapshot|cooldown|monitor|liveness|status)\b", re.I)
+NOISE_PATH = re.compile(r"(^team/(ACTIVITY|TEAM-FEED|LIVE-STATE|WORKER-LIVENESS)|^team/inbox/|^team/state/|BOARD|heartbeat|/health|^team/outbox|\.log$|^logs/|^team/benchmark/(latest|history|agent-runs|agent-tokens|token-efficiency|daily-better))", re.I)
+NOISE_SUBJ = re.compile(r"\b(claim|ack|heartbeat|health snapshot|cooldown|monitor|liveness|status)\b|^[\w-]+:\s*(?:blocked|fail|release)\b", re.I)
 
 
-def git_rows():
-    # "--" is required: the worktree has a path origin/main, which otherwise shadows the ref
-    out = subprocess.run(["git", "-C", str(ROOT), "log", "origin/main", f"--since={DAYS} days ago",
-                          "--name-only", "--format=@@%an\t%s", "--"], capture_output=True, text=True).stdout
+def git_rows(since=None, until=None):
+    # "--" disambiguates the ref from a path with the same name.
+    start = since or f"{DAYS} days ago"
+    command = ["git", "-C", str(ROOT), "log", "origin/main", f"--since={start}"]
+    if until is not None:
+        command.append(f"--until={until}")
+    out = subprocess.run(command + ["--name-only", "--format=@@%an\t%s", "--"],
+                         check=True, capture_output=True, text=True).stdout
     cur = None
     for line in out.splitlines():
         if line.startswith("@@"):
@@ -62,7 +67,7 @@ def who(r):
 
 
 def inbox_rate(name):
-    f = {"Gemini": "gemini", "OpenCode": "opencode", "Command Code": "command-code", "Devin": "devin",
+    f = {"Codex": "codex", "Gemini": "gemini", "OpenCode": "opencode", "Command Code": "command-code", "Devin": "devin",
          "Muse": "muse", "ChatGPT Plus": "chatgpt", "参謀": "grok-sanbo", "X Operator": "x-operator"}.get(name)
     p = T / "inbox" / f"{f}.md" if f else None
     if not p or not p.exists():
@@ -79,7 +84,7 @@ PRO_AGENT = {"GM": "Gemini", "OC": "OpenCode", "CC": "Command Code", "MU": "Muse
 
 RUNS_LOG = T / "benchmark/agent-runs.jsonl"
 TOKENS_OUT = T / "benchmark/agent-tokens.json"
-ENGINE_AGENT = {"commandcode": "Command Code", "opencode": "OpenCode", "gemini": "Gemini"}
+ENGINE_AGENT = {"codex": "Codex", "commandcode": "Command Code", "opencode": "OpenCode", "gemini": "Gemini"}
 
 
 def run_tokens(window_days=None):
@@ -87,7 +92,8 @@ def run_tokens(window_days=None):
     Only numbers the CLI printed are summed; a run that reported no usage counts
     as runs_without_usage and contributes nothing. Never estimated."""
     window_days = window_days if window_days is not None else DAYS
-    cutoff = (dt.datetime.now() - dt.timedelta(days=window_days)).strftime("%Y-%m-%d %H:%M")
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
+    cutoff = (now - dt.timedelta(days=window_days)).strftime("%Y-%m-%d %H:%M")
     per: dict[str, dict] = {}
     if not RUNS_LOG.exists():
         return per, 0, 0
@@ -109,13 +115,15 @@ def run_tokens(window_days=None):
         ts = str(r.get("ts_jst") or "")
         if ts and ts < cutoff:  # "YYYY-MM-DD HH:MM JST" sorts lexically inside the window
             continue
-        a = per.setdefault(agent, {"runs": 0, "runs_with_usage": 0, "runs_without_usage": 0,
+        a = per.setdefault(agent, {"runs": 0, "runs_with_usage": 0, "runs_without_usage": 0, "runs_with_complete_usage": 0,
                                    "input_tokens": 0, "output_tokens": 0, "total_tokens": 0,
                                    "cost_usd": 0.0, "cost_reported": False})
         a["runs"] += 1
         it, ot = r.get("input_tokens"), r.get("output_tokens")
         has = it is not None or ot is not None
         a["runs_with_usage" if has else "runs_without_usage"] += 1
+        if it is not None and ot is not None and r.get("exit") != 124 and r.get("usage_complete", True):
+            a["runs_with_complete_usage"] += 1
         a["input_tokens"] += int(it or 0)
         a["output_tokens"] += int(ot or 0)
         c = r.get("cost_usd")
@@ -177,6 +185,21 @@ def proactive_counts():
     return {k: {"claimed": len(v["claimed"] | v["done"]), "done": len(v["done"])} for k, v in out.items()}
 
 
+def accepted_activity(since=None, until=None):
+    agg = {a[0]: {"commits": 0, "substantive_commits": 0, "files": set()} for a in AGENTS}
+    for r in git_rows(since, until):
+        agent = who(r)
+        if not agent:
+            continue
+        counts = agg[agent]
+        counts["commits"] += 1
+        files = [f for f in r["files"] if not NOISE_PATH.search(f)]
+        if files and not NOISE_SUBJ.search(r["subject"]):
+            counts["substantive_commits"] += 1
+            counts["files"].update(files)
+    return agg
+
+
 def main():
     costs = {r["agent"]: r for r in csv.DictReader(open(T / "benchmark/agent-costs.csv"))}
     discontinued = [c for c in costs.values() if (c.get("status") or "").strip().lower() == "discontinued"]
@@ -188,14 +211,7 @@ def main():
     tokens_f = T / "benchmark/agent-tokens.json"
     tokens = json.loads(tokens_f.read_text()) if tokens_f.exists() else {}
     grok_plan = 113.49
-    agg = {a[0]: {"commits": 0, "substantive_commits": 0, "files": set()} for a in AGENTS}
-    for r in git_rows():
-        n = who(r)
-        if not n: continue
-        g = agg[n]; g["commits"] += 1
-        files = [f for f in r["files"] if not NOISE_PATH.search(f)]
-        if files and not NOISE_SUBJ.search(r["subject"]):
-            g["substantive_commits"] += 1; g["files"].update(files)
+    agg = accepted_activity()
     rows = []
     pro = proactive_counts()
     for name, group, _, _ in AGENTS:

@@ -1,0 +1,32 @@
+[
+ {
+  "date": "2026-11-28",
+  "product": "RevenueCat(all apps)",
+  "layer": "revenue",
+  "source": "RevenueCat",
+  "key": "proceeds",
+  "metric": "usd",
+  "value": 0,
+  "note": "anicca+honne 28d revenue = $0 (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-28",
+  "product": "RevenueCat(anicca)",
+  "layer": "revenue",
+  "source": "RevenueCat",
+  "key": "mrr",
+  "metric": "usd",
+  "value": 12.34,
+  "note": "active_subs=4 (was 5 on 11/24, MRR $20 -> $12.34); 28d revenue $0; active_users=303; new_customers=280 (was 235/211 on 11/24) (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-28",
+  "product": "RevenueCat(honne)",
+  "layer": "revenue",
+  "source": "RevenueCat",
+  "key": "mrr",
+  "metric": "usd",
+  "value": 4.13,
+  "note": "active_subs=2; 28d revenue $0; active_users=7; new_customers=5 (pulled 2026-11-28 15:40 JST)"
+ }
+]

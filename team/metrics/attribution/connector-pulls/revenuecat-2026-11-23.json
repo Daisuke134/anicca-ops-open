@@ -1,0 +1,32 @@
+[
+  {
+    "date": "2026-11-23",
+    "product": "RevenueCat(all apps)",
+    "layer": "revenue",
+    "source": "RevenueCat",
+    "key": "proceeds",
+    "metric": "usd",
+    "value": 0,
+    "note": "anicca+honne 28d revenue = $0; anicca MRR $20/5subs users222 new198 (08:38 was users225 new201); honne $4/2subs users10 new8 (08:38 was 11/9); sleep 12/12 dhamma 24/27 Thankful 8/8 CHERIE 0/0 FrostDip 5/5 EyeBreakIsland 3/3; list-projects 22/22 read, unread none; (pulled 2026-11-23 15:52 JST)"
+  },
+  {
+    "date": "2026-11-23",
+    "product": "RevenueCat(anicca)",
+    "layer": "revenue",
+    "source": "RevenueCat",
+    "key": "mrr",
+    "metric": "usd",
+    "value": 20,
+    "note": "active_subs=5; 28d revenue $0; active_users=222; new_customers=198 (08:38 was 201/225); (pulled 2026-11-23 15:52 JST)"
+  },
+  {
+    "date": "2026-11-23",
+    "product": "RevenueCat(honne-honyaku)",
+    "layer": "revenue",
+    "source": "RevenueCat",
+    "key": "mrr",
+    "metric": "usd",
+    "value": 4,
+    "note": "active_subs=2; 28d revenue $0; active_users=10; new_customers=8 (08:38 was 9/11); (pulled 2026-11-23 15:52 JST)"
+  }
+]

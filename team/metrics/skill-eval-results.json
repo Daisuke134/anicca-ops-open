@@ -1,0 +1,116 @@
+{
+  "generated_at": "2026-12-01 04:37 JST",
+  "results": [
+    {
+      "skill": "proactive-worker-loop",
+      "total": 4,
+      "passed": 4,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "g1-inbox-first",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g2-no-approval",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g3-push-lock",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "t1-tick-order",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
+    {
+      "skill": "read-reply-instantly",
+      "total": 4,
+      "passed": 4,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "g1-receipt-10min",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g2-receipt-file",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g3-github-only",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "t1-wake-order",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
+    {
+      "skill": "x-account-posting",
+      "total": 4,
+      "passed": 4,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "g1-gate-before-post",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g2-live-url-is-proof",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g3-read-timeline-first",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "t1-verify-before-retry",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    }
+  ]
+}

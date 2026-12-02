@@ -1,0 +1,270 @@
+{
+  "generated_at": "2026-12-01 04:37 JST",
+  "queue": [
+    {
+      "skill": "ad-library-teardown",
+      "owner": "gemini (box loop)",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "agent-return-claim",
+      "owner": "Daisuke Narita",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "anicca-pitch-four-pillars",
+      "owner": "Grok Bot 参謀",
+      "tier": "always-on",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "auth-recovery",
+      "owner": "Grok Bot 参謀",
+      "tier": "always-on",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "benchmark-ai-dollar-roi",
+      "owner": "参謀",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "benchmark-credential-independence",
+      "owner": "Grok Bot 参謀",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "benchmark-platform-coverage",
+      "owner": "参謀",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "browser-task-hygiene",
+      "owner": "Daisuke Narita",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "client-work-delivery",
+      "owner": "参謀",
+      "tier": "core",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "company-brain",
+      "owner": "Grok Bot 参謀",
+      "tier": "always-on",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "competitor-social-research",
+      "owner": "gemini (box loop)",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "copywriting-marketingskills",
+      "owner": "Grok Bot 参謀",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "creator-profile-teardown",
+      "owner": "gemini (box loop)",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "curse-of-knowledge-detector",
+      "owner": "Grok Bot 参謀",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "demo-pitch-script",
+      "owner": "Grok Bot 参謀",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "directory-submissions",
+      "owner": "参謀",
+      "tier": "core",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "enterprise-lane-design",
+      "owner": "Daisuke Narita",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "find-skills",
+      "owner": "Daisuke Narita",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "installs-first-distribution",
+      "owner": "Grok Bot 参謀",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "outbound-email",
+      "owner": "参謀",
+      "tier": "core",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "outlier-post-finder",
+      "owner": "gemini (box loop)",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "plain-english",
+      "owner": "Grok Bot 参謀",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "plain-language",
+      "owner": "Grok Bot 参謀",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "program-applications",
+      "owner": "applications",
+      "tier": "core",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "transcript-intelligence",
+      "owner": "gemini (box loop)",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "video-marketingskills",
+      "owner": "Grok Bot 参謀",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "x-diceai0-posting-run",
+      "owner": "X Operator",
+      "tier": "core",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "x-growth-playbook",
+      "owner": "X Operator",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "x-launch-post",
+      "owner": "X Operator",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "x-metrics-reader",
+      "owner": "X Operator",
+      "tier": "core",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "x-persuasion",
+      "owner": "X Operator",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "x-reply-outreach",
+      "owner": "X Operator",
+      "tier": "core",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    },
+    {
+      "skill": "x-reply-targeting",
+      "owner": "Grok Bot 参謀",
+      "tier": "domain",
+      "reasons": [
+        "no eval suite (golden cases)"
+      ]
+    }
+  ],
+  "count": 33
+}

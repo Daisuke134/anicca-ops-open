@@ -1,0 +1,51 @@
+{
+ "diceai0": {
+  "followers": 1887,
+  "posts_total": 6431,
+  "followers_as_of": "2026-12-02 09:4x",
+  "followers_source": "X API public_metrics via x.getUsersByUsernames 2026-12-02 09:4x JST",
+  "views_7d": 32049,
+  "posts_7d": 113,
+  "posts_24h": 27,
+  "last_post": "2026-12-02 09:22",
+  "views_7d_source": "X API search_posts_all from:diceai0 -is:reply -is:retweet impression_count, 7d window to 2026-12-02 09:4x JST (all pages); raw metrics/x/diceai0-originals-7d-2026-12-02.json",
+  "views_as_of": "2026-12-02 09:4x",
+  "posts_48h": 48,
+  "double_posts_7d": [
+   {
+    "first": "https://x.com/diceai0/status/2127921189746077867",
+    "second": "https://x.com/diceai0/status/2127921269303599288",
+    "gap_s": 19,
+    "at_jst": "12-02 09:22"
+   },
+   {
+    "first": "https://x.com/diceai0/status/2127708869015060729",
+    "second": "https://x.com/diceai0/status/2127708984840798406",
+    "gap_s": 28,
+    "at_jst": "12-01 19:18"
+   }
+  ],
+  "all_posts_incl_replies_2d": 672
+ },
+ "selawmqt": {
+  "followers": 12,
+  "posts_total": 923,
+  "followers_as_of": "2026-12-02 09:4x",
+  "followers_source": "X API public_metrics 2026-12-02 09:4x JST",
+  "views_7d": 0,
+  "posts_7d": 0,
+  "posts_24h": 0,
+  "last_post": "2026-11-17 18:07",
+  "views_7d_source": "tweet_count 923 unchanged since 11/30 → 0 posts; last 11/17 18:07",
+  "views_as_of": "2026-11-28 09:35",
+  "posts_48h": 0
+ },
+ "Manageraqo": {
+  "followers": 0,
+  "posts_total": 0,
+  "followers_as_of": "2026-12-02 09:4x",
+  "followers_source": "X API public_metrics via x.get_users_by_usernames 2026-11-28 09:33 JST",
+  "posts_7d": 0,
+  "posts_24h": 0
+ }
+}

@@ -1,0 +1,792 @@
+{
+  "read_at": "2026-12-01 09:27 JST",
+  "source": "api.capafy.ai /agent/sales/trend and /agent/developer/payout-info",
+  "range": "2026-09-01..2026-12-01",
+  "n_days": 92,
+  "metric": "platform_recorded_buyer_payments_net_of_refunds_not_bank_cash",
+  "payout": {
+    "balancePending": 15.6,
+    "balanceConfirmed": 64.8,
+    "balancePayout": 83.78,
+    "totalPayout": 0.0
+  },
+  "bank_status": "未入金 (totalPayout 0)",
+  "months": [
+    {
+      "period": "2026-09",
+      "orders": 117,
+      "gross": 107.75,
+      "refunds": 24.98,
+      "net": 82.77,
+      "days": 30
+    },
+    {
+      "period": "2026-10",
+      "orders": 2228,
+      "gross": 36.96,
+      "refunds": 0.0,
+      "net": 36.96,
+      "days": 31
+    },
+    {
+      "period": "2026-11",
+      "orders": 942,
+      "gross": 112.89,
+      "refunds": 32.97,
+      "net": 79.92,
+      "days": 30
+    },
+    {
+      "period": "2026-12",
+      "orders": 0,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0,
+      "days": 1
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-09-01",
+      "orders": 2,
+      "new_buyers": 2,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-09-02",
+      "orders": 1,
+      "new_buyers": 1,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-09-03",
+      "orders": 2,
+      "new_buyers": 2,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-09-04",
+      "orders": 3,
+      "new_buyers": 3,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-09-05",
+      "orders": 5,
+      "new_buyers": 4,
+      "gross": 9.99,
+      "refunds": 0.0,
+      "net": 9.99
+    },
+    {
+      "date": "2026-09-06",
+      "orders": 4,
+      "new_buyers": 4,
+      "gross": 4.99,
+      "refunds": 0.0,
+      "net": 4.99
+    },
+    {
+      "date": "2026-09-07",
+      "orders": 4,
+      "new_buyers": 4,
+      "gross": 1.99,
+      "refunds": 0.0,
+      "net": 1.99
+    },
+    {
+      "date": "2026-09-08",
+      "orders": 4,
+      "new_buyers": 4,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-09-09",
+      "orders": 4,
+      "new_buyers": 4,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-09-10",
+      "orders": 4,
+      "new_buyers": 4,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-09-11",
+      "orders": 3,
+      "new_buyers": 3,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-09-12",
+      "orders": 15,
+      "new_buyers": 13,
+      "gross": 19.98,
+      "refunds": 0.0,
+      "net": 19.98
+    },
+    {
+      "date": "2026-09-13",
+      "orders": 17,
+      "new_buyers": 17,
+      "gross": 1.99,
+      "refunds": 0.0,
+      "net": 1.99
+    },
+    {
+      "date": "2026-09-14",
+      "orders": 2,
+      "new_buyers": 2,
+      "gross": 1.99,
+      "refunds": 0.0,
+      "net": 1.99
+    },
+    {
+      "date": "2026-09-15",
+      "orders": 6,
+      "new_buyers": 6,
+      "gross": 6.98,
+      "refunds": 0.0,
+      "net": 6.98
+    },
+    {
+      "date": "2026-09-16",
+      "orders": 4,
+      "new_buyers": 1,
+      "gross": 23.98,
+      "refunds": 0.0,
+      "net": 23.98
+    },
+    {
+      "date": "2026-09-17",
+      "orders": 1,
+      "new_buyers": 1,
+      "gross": 0.0,
+      "refunds": 4.99,
+      "net": -4.99
+    },
+    {
+      "date": "2026-09-18",
+      "orders": 5,
+      "new_buyers": 5,
+      "gross": 0.0,
+      "refunds": 10.0,
+      "net": -10.0
+    },
+    {
+      "date": "2026-09-19",
+      "orders": 0,
+      "new_buyers": 0,
+      "gross": 0.0,
+      "refunds": 9.99,
+      "net": -9.99
+    },
+    {
+      "date": "2026-09-20",
+      "orders": 1,
+      "new_buyers": 1,
+      "gross": 1.99,
+      "refunds": 0.0,
+      "net": 1.99
+    },
+    {
+      "date": "2026-09-21",
+      "orders": 3,
+      "new_buyers": 2,
+      "gross": 3.98,
+      "refunds": 0.0,
+      "net": 3.98
+    },
+    {
+      "date": "2026-09-22",
+      "orders": 4,
+      "new_buyers": 3,
+      "gross": 1.99,
+      "refunds": 0.0,
+      "net": 1.99
+    },
+    {
+      "date": "2026-09-23",
+      "orders": 2,
+      "new_buyers": 1,
+      "gross": 3.98,
+      "refunds": 0.0,
+      "net": 3.98
+    },
+    {
+      "date": "2026-09-24",
+      "orders": 2,
+      "new_buyers": 1,
+      "gross": 1.99,
+      "refunds": 0.0,
+      "net": 1.99
+    },
+    {
+      "date": "2026-09-25",
+      "orders": 2,
+      "new_buyers": 1,
+      "gross": 1.99,
+      "refunds": 0.0,
+      "net": 1.99
+    },
+    {
+      "date": "2026-09-26",
+      "orders": 4,
+      "new_buyers": 3,
+      "gross": 3.98,
+      "refunds": 0.0,
+      "net": 3.98
+    },
+    {
+      "date": "2026-09-27",
+      "orders": 1,
+      "new_buyers": 0,
+      "gross": 1.99,
+      "refunds": 0.0,
+      "net": 1.99
+    },
+    {
+      "date": "2026-09-28",
+      "orders": 4,
+      "new_buyers": 3,
+      "gross": 11.98,
+      "refunds": 0.0,
+      "net": 11.98
+    },
+    {
+      "date": "2026-09-29",
+      "orders": 2,
+      "new_buyers": 1,
+      "gross": 1.99,
+      "refunds": 0.0,
+      "net": 1.99
+    },
+    {
+      "date": "2026-09-30",
+      "orders": 6,
+      "new_buyers": 6,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-01",
+      "orders": 2,
+      "new_buyers": 2,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-02",
+      "orders": 0,
+      "new_buyers": 0,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-03",
+      "orders": 0,
+      "new_buyers": 0,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-04",
+      "orders": 0,
+      "new_buyers": 0,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-05",
+      "orders": 0,
+      "new_buyers": 0,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-06",
+      "orders": 0,
+      "new_buyers": 0,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-07",
+      "orders": 0,
+      "new_buyers": 0,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-08",
+      "orders": 0,
+      "new_buyers": 0,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-09",
+      "orders": 0,
+      "new_buyers": 0,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-10",
+      "orders": 0,
+      "new_buyers": 0,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-11",
+      "orders": 0,
+      "new_buyers": 0,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-12",
+      "orders": 0,
+      "new_buyers": 0,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-13",
+      "orders": 167,
+      "new_buyers": 167,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-14",
+      "orders": 72,
+      "new_buyers": 72,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-15",
+      "orders": 106,
+      "new_buyers": 106,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-16",
+      "orders": 127,
+      "new_buyers": 126,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-17",
+      "orders": 91,
+      "new_buyers": 91,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-18",
+      "orders": 79,
+      "new_buyers": 79,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-19",
+      "orders": 81,
+      "new_buyers": 80,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-20",
+      "orders": 88,
+      "new_buyers": 86,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-21",
+      "orders": 71,
+      "new_buyers": 71,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-22",
+      "orders": 102,
+      "new_buyers": 102,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-23",
+      "orders": 105,
+      "new_buyers": 103,
+      "gross": 9.99,
+      "refunds": 0.0,
+      "net": 9.99
+    },
+    {
+      "date": "2026-10-24",
+      "orders": 120,
+      "new_buyers": 119,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-25",
+      "orders": 121,
+      "new_buyers": 120,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-26",
+      "orders": 191,
+      "new_buyers": 189,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-27",
+      "orders": 122,
+      "new_buyers": 122,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-28",
+      "orders": 153,
+      "new_buyers": 153,
+      "gross": 9.99,
+      "refunds": 0.0,
+      "net": 9.99
+    },
+    {
+      "date": "2026-10-29",
+      "orders": 182,
+      "new_buyers": 181,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-10-30",
+      "orders": 112,
+      "new_buyers": 111,
+      "gross": 16.98,
+      "refunds": 0.0,
+      "net": 16.98
+    },
+    {
+      "date": "2026-10-31",
+      "orders": 136,
+      "new_buyers": 136,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-01",
+      "orders": 95,
+      "new_buyers": 95,
+      "gross": 9.99,
+      "refunds": 0.0,
+      "net": 9.99
+    },
+    {
+      "date": "2026-11-02",
+      "orders": 79,
+      "new_buyers": 79,
+      "gross": 12.99,
+      "refunds": 0.0,
+      "net": 12.99
+    },
+    {
+      "date": "2026-11-03",
+      "orders": 60,
+      "new_buyers": 60,
+      "gross": 0.0,
+      "refunds": 9.99,
+      "net": -9.99
+    },
+    {
+      "date": "2026-11-04",
+      "orders": 63,
+      "new_buyers": 62,
+      "gross": 9.99,
+      "refunds": 12.99,
+      "net": -3.0
+    },
+    {
+      "date": "2026-11-05",
+      "orders": 28,
+      "new_buyers": 28,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-06",
+      "orders": 37,
+      "new_buyers": 35,
+      "gross": 29.97,
+      "refunds": 0.0,
+      "net": 29.97
+    },
+    {
+      "date": "2026-11-07",
+      "orders": 43,
+      "new_buyers": 43,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-08",
+      "orders": 33,
+      "new_buyers": 33,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-09",
+      "orders": 26,
+      "new_buyers": 26,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-10",
+      "orders": 37,
+      "new_buyers": 37,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-11",
+      "orders": 36,
+      "new_buyers": 35,
+      "gross": 9.99,
+      "refunds": 0.0,
+      "net": 9.99
+    },
+    {
+      "date": "2026-11-12",
+      "orders": 41,
+      "new_buyers": 41,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-13",
+      "orders": 35,
+      "new_buyers": 34,
+      "gross": 9.99,
+      "refunds": 9.99,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-14",
+      "orders": 31,
+      "new_buyers": 31,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-15",
+      "orders": 29,
+      "new_buyers": 29,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-16",
+      "orders": 26,
+      "new_buyers": 26,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-17",
+      "orders": 24,
+      "new_buyers": 23,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-18",
+      "orders": 27,
+      "new_buyers": 27,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-19",
+      "orders": 24,
+      "new_buyers": 24,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-20",
+      "orders": 23,
+      "new_buyers": 21,
+      "gross": 9.99,
+      "refunds": 0.0,
+      "net": 9.99
+    },
+    {
+      "date": "2026-11-21",
+      "orders": 15,
+      "new_buyers": 15,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-22",
+      "orders": 15,
+      "new_buyers": 15,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-23",
+      "orders": 19,
+      "new_buyers": 19,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-24",
+      "orders": 18,
+      "new_buyers": 18,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-25",
+      "orders": 15,
+      "new_buyers": 15,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-26",
+      "orders": 11,
+      "new_buyers": 11,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-27",
+      "orders": 14,
+      "new_buyers": 12,
+      "gross": 9.99,
+      "refunds": 0.0,
+      "net": 9.99
+    },
+    {
+      "date": "2026-11-28",
+      "orders": 16,
+      "new_buyers": 15,
+      "gross": 9.99,
+      "refunds": 0.0,
+      "net": 9.99
+    },
+    {
+      "date": "2026-11-29",
+      "orders": 10,
+      "new_buyers": 10,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-11-30",
+      "orders": 12,
+      "new_buyers": 12,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    },
+    {
+      "date": "2026-12-01",
+      "orders": 0,
+      "new_buyers": 0,
+      "gross": 0.0,
+      "refunds": 0.0,
+      "net": 0.0
+    }
+  ],
+  "notes": [
+    "Publisher API GET /agent/sales/trend in 7-day windows plus GET /agent/developer/payout-info, token via secret.py path macmini-capafy-publisher (never committed).",
+    "gross=revenue, refunds=refundAmount, net=netRevenue as returned by Capafy. This is not publisher settlement after fees and not bank cash.",
+    "2026-11-24 row in team/metrics/capafy-daily.csv (orders=2, pulled 15:42 JST) was a partial day; this pull has the completed day (orders=18, gross $0).",
+    "2026-12-01 is a partial day (read 09:27 JST)."
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-12-01 04:37 JST",
+  "window_days": 7,
+  "source": "team/metrics/skill-invocations.jsonl",
+  "log_rows": 3,
+  "note": "invocations/cost/errors are REAL only when the telemetry hook writes them; mentions is a text PROXY from ACTIVITY/inbox and is never counted as an invocation",
+  "skills": [
+    {
+      "skill": "read-reply-instantly",
+      "invocations": 1,
+      "cost_usd": null,
+      "cost_per_invocation_usd": null,
+      "errors": 0,
+      "error_rate": 0.0,
+      "agents": [
+        "command-code"
+      ]
+    },
+    {
+      "skill": "x-account-posting",
+      "invocations": 1,
+      "cost_usd": null,
+      "cost_per_invocation_usd": null,
+      "errors": 0,
+      "error_rate": 0.0,
+      "agents": [
+        "command-code"
+      ]
+    },
+    {
+      "skill": "proactive-worker-loop",
+      "invocations": 1,
+      "cost_usd": null,
+      "cost_per_invocation_usd": null,
+      "errors": 0,
+      "error_rate": 0.0,
+      "agents": [
+        "command-code"
+      ]
+    }
+  ],
+  "mentions_proxy": {
+    "browser": 19,
+    "x-growth-playbook": 6,
+    "x-persuasion": 6,
+    "anicca-pitch-four-pillars": 6,
+    "installs-first-distribution": 6,
+    "proactive-worker-loop": 5,
+    "company-brain": 5,
+    "platforms": 4,
+    "x-diceai0-posting-run": 2,
+    "read-reply-instantly": 2,
+    "client-work-delivery": 2,
+    "benchmark-credential-independence": 1,
+    "x-launch-post": 1,
+    "plain-language": 1,
+    "auth-recovery": 1
+  }
+}

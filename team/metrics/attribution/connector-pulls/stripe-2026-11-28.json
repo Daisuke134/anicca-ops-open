@@ -1,0 +1,12 @@
+[
+ {
+  "date": "2026-11-28",
+  "product": "Stripe",
+  "layer": "revenue",
+  "source": "Stripe",
+  "key": "charges",
+  "metric": "charges_since_10-30",
+  "value": "unknown",
+  "note": "unknown (source error: Stripe MCP user-Stripe needsAuth; no stripe.env). last verified 0 paid as-of 2026-11-20; (pulled 2026-11-28 15:40 JST)"
+ }
+]

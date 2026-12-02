@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-01 04:37 JST",
+  "results": [
+    {
+      "skill": "read-reply-instantly",
+      "findings": [
+        {
+          "level": "WARN",
+          "rule": "error-recovery",
+          "detail": "no error-recovery section (failures -> fixes)"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "skill": "x-account-posting",
+      "findings": [],
+      "pass": true
+    },
+    {
+      "skill": "proactive-worker-loop",
+      "findings": [
+        {
+          "level": "WARN",
+          "rule": "error-recovery",
+          "detail": "no error-recovery section (failures -> fixes)"
+        }
+      ],
+      "pass": true
+    }
+  ]
+}

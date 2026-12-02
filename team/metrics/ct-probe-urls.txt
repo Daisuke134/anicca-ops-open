@@ -1,0 +1,21 @@
+# ct pass-through benchmark: every aniccaai.com surface that links to the App Store (one URL per line).
+# Pass = incoming ?ct= reaches App Store CTA (static or client_rewrite). Run: python3 team/scripts/ct_probe.py <url> <probe>
+https://aniccaai.com/
+https://aniccaai.com/affirmation-app
+https://aniccaai.com/open
+https://aniccaai.com/ja
+# /go/anicca is a 302 redirect to the App Store (ct carried in the redirect), not a CTA page; check it with curl -sI instead
+https://aniccaai.com/ja/affirmation-app
+https://aniccaai.com/affirmation-app/ja
+https://aniccaai.com/en/affirmation-app
+# /quotes (#70 funnel, static ct=web-quotes). Returns 404 until anicca-products PR #946 merges; fail before then is expected (townie)
+https://aniccaai.com/quotes
+#
+# Reserved ct tags for off-site directory listings (#70, townie 2026-11-26). These are not aniccaai.com pages, so they are not probed.
+# They point straight at https://apps.apple.com/app/id6755129214?ct=<tag>. Seeing one on /open = installs from that directory.
+# Kit and status: team-outbox/townie/2026-11-26-1835-issue70-directory-listing-kit.md
+# dir-alternativeto  (not listed yet)
+# dir-saashub        (existing "Anicca AI" listing, link currently untagged, claim pending)
+# dir-uneed          (not listed yet)
+# dir-reddit-iosapps (not posted yet)
+# ph-launch          (Product Hunt launch day)

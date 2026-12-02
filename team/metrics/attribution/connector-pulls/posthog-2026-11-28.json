@@ -1,0 +1,342 @@
+[
+ {
+  "date": "2026-11-25",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/pay5-ja",
+  "metric": "clicks",
+  "value": 6,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-25",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/x-diceai0-ppo-jp-gap-ja",
+  "metric": "clicks",
+  "value": 2,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-25",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/first-word-ja",
+  "metric": "clicks",
+  "value": 2,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-25",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/reply-back-price",
+  "metric": "clicks",
+  "value": 1,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-25",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/x-diceai0-grew-en-1123",
+  "metric": "clicks",
+  "value": 1,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-25",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/x-diceai0-useful-ja-search-1123",
+  "metric": "clicks",
+  "value": 1,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-25",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/x-diceai0-problem-en-1123",
+  "metric": "clicks",
+  "value": 1,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-25",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/x-diceai0-demo-anicca-app-lifto-preview",
+  "metric": "clicks",
+  "value": 1,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-25",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/x-diceai0-useful-ja-x-1123",
+  "metric": "clicks",
+  "value": 1,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-25",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/reply-back-product",
+  "metric": "clicks",
+  "value": 1,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-25",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/seo-lockscreen-howto",
+  "metric": "clicks",
+  "value": 1,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-26",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/reply-back-price",
+  "metric": "clicks",
+  "value": 2,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-27",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/x-diceai0-useful-ja-1127pm",
+  "metric": "clicks",
+  "value": 6,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-27",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/first-word-ja",
+  "metric": "clicks",
+  "value": 4,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-27",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/x-diceai0-connect-ja-1127pm",
+  "metric": "clicks",
+  "value": 4,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-27",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/youtube_shorts",
+  "metric": "clicks",
+  "value": 3,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-27",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/x-diceai0-ppo-jp-gap-ja",
+  "metric": "clicks",
+  "value": 2,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-27",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/seo-lockscreen-howto",
+  "metric": "clicks",
+  "value": 2,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-27",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/bluesky_anicca-affirm_bio",
+  "metric": "clicks",
+  "value": 1,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-28",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/x-diceai0-connect-ja-1128",
+  "metric": "clicks",
+  "value": 25,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-28",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/seo-lockscreen-howto",
+  "metric": "clicks",
+  "value": 4,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-28",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/x-diceai0-day18-en",
+  "metric": "clicks",
+  "value": 4,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-28",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/x-diceai0-connect-ja-1127pm",
+  "metric": "clicks",
+  "value": 2,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-28",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/x-diceai0-useful-ja-1127pm",
+  "metric": "clicks",
+  "value": 1,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-28",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/pay5-ja",
+  "metric": "clicks",
+  "value": 1,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-28",
+  "product": "Anicca(PostHog app)",
+  "layer": "taps",
+  "source": "PostHog",
+  "key": "app_store_click/instagram_anicca.jp.videos_bio",
+  "metric": "clicks",
+  "value": 1,
+  "note": "source=posthog execute-sql (JST day); human flag not re-checked; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-25",
+  "product": "Anicca(PostHog app)",
+  "layer": "installs",
+  "source": "PostHog",
+  "key": "Application Installed",
+  "metric": "first_open",
+  "value": 0,
+  "note": "no Application Installed/Opened events; last Installed 2026-11-03, last Opened 2026-11-22 (SDK silent?); (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-25",
+  "product": "Anicca(PostHog app)",
+  "layer": "paid",
+  "source": "PostHog",
+  "key": "paywall_purchased",
+  "metric": "purchases",
+  "value": 0,
+  "note": "none in last 30d; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-26",
+  "product": "Anicca(PostHog app)",
+  "layer": "installs",
+  "source": "PostHog",
+  "key": "Application Installed",
+  "metric": "first_open",
+  "value": 0,
+  "note": "no Application Installed/Opened events; last Installed 2026-11-03, last Opened 2026-11-22 (SDK silent?); (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-26",
+  "product": "Anicca(PostHog app)",
+  "layer": "paid",
+  "source": "PostHog",
+  "key": "paywall_purchased",
+  "metric": "purchases",
+  "value": 0,
+  "note": "none in last 30d; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-27",
+  "product": "Anicca(PostHog app)",
+  "layer": "installs",
+  "source": "PostHog",
+  "key": "Application Installed",
+  "metric": "first_open",
+  "value": 0,
+  "note": "no Application Installed/Opened events; last Installed 2026-11-03, last Opened 2026-11-22 (SDK silent?); (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-27",
+  "product": "Anicca(PostHog app)",
+  "layer": "paid",
+  "source": "PostHog",
+  "key": "paywall_purchased",
+  "metric": "purchases",
+  "value": 0,
+  "note": "none in last 30d; (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-28",
+  "product": "Anicca(PostHog app)",
+  "layer": "installs",
+  "source": "PostHog",
+  "key": "Application Installed",
+  "metric": "first_open",
+  "value": 0,
+  "note": "no Application Installed/Opened events; last Installed 2026-11-03, last Opened 2026-11-22 (SDK silent?); (pulled 2026-11-28 15:40 JST)"
+ },
+ {
+  "date": "2026-11-28",
+  "product": "Anicca(PostHog app)",
+  "layer": "paid",
+  "source": "PostHog",
+  "key": "paywall_purchased",
+  "metric": "purchases",
+  "value": 0,
+  "note": "none in last 30d; (pulled 2026-11-28 15:40 JST)"
+ }
+]

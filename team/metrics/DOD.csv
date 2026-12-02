@@ -1,0 +1,14 @@
+run_at,day,prev_day,revenue_jpy,revenue_prev,rev_pct,rev_result,diceai0_followers,followers_prev,fol_pct,fol_result,capafy_orders,capafy_prev,cap_pct,cap_result,overall,apify_users,apify_runs,apify_revenue_usd,rapidapi_subscribers,rapidapi_calls,rapidapi_revenue_usd
+2026-11-02 09:14,2026-11-01,2026-10-31,0.78,500.0,-99.8,FAIL,831,674,23.3,PASS,36,136,-73.5,FAIL,FAIL,,,
+2026-11-03 07:35,2026-11-02,2026-11-01,5000.0,0.78,640925.6,PASS,915,831,10.1,PASS,28,95,-70.5,FAIL,PASS,2,7,unknown (source error),unknown (source error),unknown (source error),unknown (source error)
+2026-11-06 04:37,2026-11-05,2026-11-04,0,0,n/a,FAIL,935,935,0.0,FAIL,28,63,-55.6,FAIL,FAIL,2,11,unknown (source error),unknown (source error),unknown (source error),unknown (source error)
+2026-11-10 21:20,2026-11-09,2026-11-08,0,0,n/a,FAIL,955,955,0.0,FAIL,26,33,-21.2,FAIL,FAIL,2,15,unknown (source error),unknown (source error),unknown (source error),unknown (source error)
+2026-11-11 21:24,2026-11-10,2026-11-09,0,0,n/a,FAIL,932,955,-2.4,FAIL,37,26,42.3,PASS,FAIL,2,16,unknown (source error),unknown (source error),unknown (source error),unknown (source error)
+2026-11-12 21:19,2026-11-11,2026-11-10,0,0,n/a,FAIL,931,932,-0.1,FAIL,36,37,-2.7,FAIL,FAIL,2,16,unknown (source error),unknown (source error),unknown (source error),unknown (source error)
+2026-11-13 21:18,2026-11-12,2026-11-11,0,0,n/a,FAIL,930,931,-0.1,FAIL,41,36,13.9,PASS,FAIL,2,17,unknown (source error),unknown (source error),unknown (source error),unknown (source error)
+2026-11-14 21:27,2026-11-13,2026-11-12,0,0,n/a,FAIL,928,930,-0.2,FAIL,35,41,-14.6,FAIL,FAIL,2,18,unknown (source error),unknown (source error),unknown (source error),unknown (source error)
+2026-11-15 21:26,2026-11-14,2026-11-13,0,0,n/a,FAIL,931,928,0.3,FAIL,31,35,-11.4,FAIL,FAIL,2,unknown (source error),unknown (source error),unknown (source error),unknown (source error),unknown (source error)
+2026-11-20 21:32,2026-11-19,2026-11-18,0,0,n/a,FAIL,1165,1165,0.0,FAIL,24,27,-11.1,FAIL,FAIL,2,unknown (source error),unknown (source error),unknown (source error),unknown (source error),unknown (source error)
+2026-11-21 21:29,2026-11-20,2026-11-19,0,0,n/a,FAIL,1264,1165,8.5,FAIL,23,24,-4.2,FAIL,FAIL,2,26,unknown (source error),unknown (source error),unknown (source error),unknown (source error)
+2026-11-22 21:32,2026-11-21,2026-11-20,0,0,n/a,FAIL,1385,1264,9.6,FAIL,15,23,-34.8,FAIL,FAIL,2,27,unknown (source error),unknown (source error),unknown (source error),unknown (source error)
+2026-11-23 21:31,2026-11-22,2026-11-21,0,0,n/a,FAIL,1438,1385,3.8,FAIL,15,15,0.0,FAIL,FAIL,1,29,unknown (source error),unknown (source error),unknown (source error),unknown (source error)

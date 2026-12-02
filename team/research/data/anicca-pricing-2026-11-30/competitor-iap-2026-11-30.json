@@ -1,0 +1,833 @@
+{
+ "I am|us": [
+  [
+   "I am Premium (1 year)",
+   "$59.99"
+  ],
+  [
+   "I am Premium (1 month)",
+   "$14.99"
+  ],
+  [
+   "I Am Premium",
+   "$47.99"
+  ],
+  [
+   "I am Premium",
+   "$11.99"
+  ],
+  [
+   "I am Premium",
+   "$47.99"
+  ],
+  [
+   "I am Premium",
+   "$59.99"
+  ],
+  [
+   "Premium I am",
+   "$69.99"
+  ],
+  [
+   "I am Premium (Lifetime)",
+   "$19.99"
+  ],
+  [
+   "I am Premium",
+   "$9.99"
+  ]
+ ],
+ "I am|jp": [
+  [
+   "I am Premium (1年)",
+   "¥2,100"
+  ],
+  [
+   "I am Premium",
+   "¥1,700"
+  ],
+  [
+   "I am Premium (1か月)",
+   "¥1,500"
+  ],
+  [
+   "Premium I am",
+   "¥3,000"
+  ],
+  [
+   "I am Premium",
+   "¥1,500"
+  ],
+  [
+   "I am Premium",
+   "¥3,000"
+  ],
+  [
+   "I Am Premium",
+   "¥6,000"
+  ],
+  [
+   "I am Premium",
+   "¥1,080"
+  ],
+  [
+   "Self Growth Essentials",
+   "¥9,000"
+  ]
+ ],
+ "I am|mx": [
+  [
+   "I am Premium (1 año)",
+   "$399.00"
+  ],
+  [
+   "I am Premium",
+   "$399.00"
+  ],
+  [
+   "I Am Premium",
+   "$799.00"
+  ],
+  [
+   "I am Premium",
+   "$199.00"
+  ],
+  [
+   "I am Premium (1 mes)",
+   "$199.00"
+  ],
+  [
+   "Premium I am",
+   "$399.00"
+  ],
+  [
+   "I am Premium",
+   "$359.00"
+  ],
+  [
+   " Self Growth Essentials",
+   "$2,999.00"
+  ]
+ ],
+ "Motivation|us": [
+  [
+   "Motivation Premium",
+   "$47.99"
+  ],
+  [
+   "Motivation Premium",
+   "$35.99"
+  ],
+  [
+   "Premium Motivation",
+   "$11.99"
+  ],
+  [
+   "Premium Motivation",
+   "$9.99"
+  ],
+  [
+   "Premium Motivation",
+   "$39.99"
+  ],
+  [
+   "Premium Motivation",
+   "$4.99"
+  ],
+  [
+   "Premium Motivation",
+   "$23.99"
+  ],
+  [
+   "Motivation Premium",
+   "$19.99"
+  ],
+  [
+   "Motivation Premium",
+   "$3.99"
+  ],
+  [
+   "Premium Motivation",
+   "$47.99"
+  ]
+ ],
+ "Motivation|jp": [
+  [
+   "Motivation Premium (1年)",
+   "¥3,990"
+  ],
+  [
+   "Premium Motivation",
+   "¥1,500"
+  ],
+  [
+   "Motivation Premium",
+   "¥3,000"
+  ],
+  [
+   "Premium Motivation",
+   "¥3,000"
+  ],
+  [
+   "Premium Motivation",
+   "¥550"
+  ],
+  [
+   "Motivation Premium",
+   "¥600"
+  ],
+  [
+   "Premium Motivation",
+   "¥11,000"
+  ]
+ ],
+ "Motivation|mx": [
+  [
+   "Motivation Premium",
+   "$399.00"
+  ],
+  [
+   "Motivation Premium (1 año)",
+   "$399.00"
+  ],
+  [
+   "Motivation Premium",
+   "$199.00"
+  ],
+  [
+   "Premium Motivation",
+   "$199.00"
+  ],
+  [
+   "Premium Motivation",
+   "$399.00"
+  ],
+  [
+   "Motivation Premium",
+   "$599.00"
+  ],
+  [
+   "Motivation Premium",
+   "$89.00"
+  ]
+ ],
+ "ThinkUp|us": [
+  [
+   "ThinkUp Premium - Monthly Subscription",
+   "$7.99"
+  ],
+  [
+   "ThinkUpTrial",
+   "$39.99"
+  ],
+  [
+   "Unlimited access for one year",
+   "$39.99"
+  ],
+  [
+   "ThinkUp Premium - Subscription",
+   "$12.99"
+  ],
+  [
+   "ThinkUp Premium For Life",
+   "$79.99"
+  ],
+  [
+   "Premium access for 3 months",
+   "$14.99"
+  ],
+  [
+   "ThinkUp Premium for life",
+   "$99.99"
+  ],
+  [
+   "Premium for Sweatcoin",
+   "$39.99"
+  ]
+ ],
+ "ThinkUp|jp": [
+  [
+   "ThinkUp Premium - Monthly Subscription",
+   "¥850"
+  ],
+  [
+   "ThinkUpTrial",
+   "¥4,300"
+  ],
+  [
+   "Unlimited access for one year",
+   "¥4,300"
+  ],
+  [
+   "Premium access for 3 months",
+   "¥1,600"
+  ],
+  [
+   "ThinkUp Premium for life",
+   "¥15,000"
+  ],
+  [
+   "ThinkUp Premium - Subscription",
+   "¥1,400"
+  ],
+  [
+   "ThinkUp Premium For Life",
+   "¥13,000"
+  ],
+  [
+   "Premium for Sweatcoin",
+   "¥4,300"
+  ]
+ ],
+ "ThinkUp|mx": [
+  [
+   "ThinkUp Premium - Monthly Subscription",
+   "$155.00"
+  ],
+  [
+   "ThinkUpTrial",
+   "$789.00"
+  ],
+  [
+   "Unlimited access for one year",
+   "$759.00"
+  ],
+  [
+   "Premium access for 3 months",
+   "$289.00"
+  ],
+  [
+   "ThinkUp Premium for life",
+   "$1,999.00"
+  ],
+  [
+   "ThinkUp Premium - Subscription",
+   "$249.00"
+  ],
+  [
+   "ThinkUp Premium For Life",
+   "$1,799.00"
+  ],
+  [
+   "Premium for Sweatcoin",
+   "$789.00"
+  ]
+ ],
+ "Innertune|us": [
+  [
+   "Innertune Premium",
+   "$39.99"
+  ],
+  [
+   "Innertune Premium (Yearly)",
+   "$29.99"
+  ],
+  [
+   "Innertune Premium Monthly",
+   "$9.99"
+  ],
+  [
+   "Innertune Premium Monthly",
+   "$19.99"
+  ],
+  [
+   "Innertune Premium",
+   "$29.99"
+  ],
+  [
+   "Innertune Premium",
+   "$49.99"
+  ],
+  [
+   "Innertune Premium",
+   "$69.99"
+  ],
+  [
+   "Innertune Premium Monthly",
+   "$9.95"
+  ],
+  [
+   "Innertune Premium Weekly",
+   "$4.99"
+  ]
+ ],
+ "Innertune|jp": [
+  [
+   "Innertune Premium",
+   "¥6,000"
+  ],
+  [
+   "Innertune Premium (Yearly)",
+   "¥5,000"
+  ],
+  [
+   "Innertune Premium",
+   "¥8,000"
+  ],
+  [
+   "Innertune Premium Monthly",
+   "¥1,500"
+  ],
+  [
+   "Innertune Premium",
+   "¥11,000"
+  ],
+  [
+   "Innertune Premium Monthly",
+   "¥3,000"
+  ],
+  [
+   "Innertune Premium",
+   "¥5,000"
+  ],
+  [
+   "Innertune Premium",
+   "¥10,000"
+  ],
+  [
+   "Innertune Premium (3 Months)",
+   "¥5,000"
+  ]
+ ],
+ "Innertune|mx": [
+  [
+   "Innertune Premium",
+   "$599.00"
+  ],
+  [
+   "Innertune Premium (Yearly)",
+   "$599.00"
+  ],
+  [
+   "Innertune Premium Monthly",
+   "$199.00"
+  ],
+  [
+   "Innertune Premium Monthly",
+   "$399.00"
+  ],
+  [
+   "Innertune Premium",
+   "$999.00"
+  ],
+  [
+   "Innertune Premium",
+   "$899.00"
+  ],
+  [
+   "Innertune Premium",
+   "$1,499.00"
+  ],
+  [
+   "Innertune Premium (3 Months)",
+   "$599.00"
+  ],
+  [
+   "Innertune Premium Yearly",
+   "$1,999.00"
+  ]
+ ],
+ "Calm|us": [
+  [
+   "Calm Premium",
+   "$79.99"
+  ],
+  [
+   "Calm Premium",
+   "$16.99"
+  ],
+  [
+   "Calm Premium",
+   "$69.99"
+  ],
+  [
+   "Calm Premium",
+   "$14.99"
+  ],
+  [
+   "Calm Subscription",
+   "$14.99"
+  ]
+ ],
+ "Calm|jp": [
+  [
+   "Calm Premium",
+   "¥6,500"
+  ],
+  [
+   "Calmプレミアム",
+   "¥6,500"
+  ],
+  [
+   "Calm Premium",
+   "¥1,650"
+  ],
+  [
+   "Calm Premium",
+   "¥1,480"
+  ],
+  [
+   "Calm Premium",
+   "¥6,600"
+  ]
+ ],
+ "Calm|mx": [
+  [
+   "Calm Premium",
+   "$749.00"
+  ],
+  [
+   "Calm Premium",
+   "$129.00"
+  ],
+  [
+   "Calm Premium",
+   "$919.00"
+  ],
+  [
+   "Calm Premium",
+   "$999.00"
+  ],
+  [
+   "Calm Premium",
+   "$199.00"
+  ],
+  [
+   "Calm Premium",
+   "$859.00"
+  ],
+  [
+   "Calm Premium",
+   "$899.00"
+  ]
+ ],
+ "Headspace|us": [
+  [
+   "Monthly Subscription",
+   "$12.99"
+  ],
+  [
+   "Headspace",
+   "$12.99"
+  ],
+  [
+   "Annual Subscription",
+   "$69.99"
+  ],
+  [
+   "Headspace Plus",
+   "$94.99"
+  ],
+  [
+   "Headspace Plus",
+   "$12.99"
+  ],
+  [
+   "Headspace",
+   "$94.99"
+  ]
+ ],
+ "Headspace|jp": [
+  [
+   "Monthly Subscription",
+   "¥480"
+  ],
+  [
+   "Headspace",
+   "¥480"
+  ],
+  [
+   "Annual Subscription",
+   "¥4,800"
+  ],
+  [
+   "Headspace Plus",
+   "¥4,800"
+  ],
+  [
+   "Headspace Plus",
+   "¥480"
+  ],
+  [
+   "Headspace",
+   "¥1,600"
+  ],
+  [
+   "Headspace",
+   "¥11,400"
+  ]
+ ],
+ "Headspace|mx": [
+  [
+   "Monthly Subscription",
+   "$99.00"
+  ],
+  [
+   "Annual Subscription",
+   "$879.00"
+  ],
+  [
+   "Headspace",
+   "$99.00"
+  ],
+  [
+   "Headspace Plus",
+   "$879.00"
+  ],
+  [
+   "Headspace Plus",
+   "$99.00"
+  ],
+  [
+   "Monthly Subscription",
+   "$309.00"
+  ],
+  [
+   "Headspace",
+   "$229.00"
+  ]
+ ],
+ "Finch|us": [
+  [
+   "Finch Plus",
+   "$39.99"
+  ],
+  [
+   "Finch Plus",
+   "$9.99"
+  ],
+  [
+   "Finch Plus",
+   "$34.99"
+  ],
+  [
+   "Finch Plus",
+   "$69.99"
+  ],
+  [
+   "Finch Plus",
+   "$5.99"
+  ],
+  [
+   "Finch Plus",
+   "$41.99"
+  ],
+  [
+   "Finch Plus",
+   "$59.99"
+  ],
+  [
+   "Guardian Program",
+   "$7.99"
+  ],
+  [
+   "Finch Plus",
+   "$49.99"
+  ]
+ ],
+ "Finch|jp": [
+  [
+   "Finch Plus",
+   "¥6,000"
+  ],
+  [
+   "Finch Plus",
+   "¥1,500"
+  ],
+  [
+   "Finch Plus",
+   "¥5,000"
+  ],
+  [
+   "Finch Plus",
+   "¥11,000"
+  ],
+  [
+   "Finch Plus",
+   "¥7,000"
+  ],
+  [
+   "Finch Plus",
+   "¥9,000"
+  ],
+  [
+   "Finch Plus",
+   "¥4,400"
+  ],
+  [
+   "Finch Plus",
+   "¥250"
+  ]
+ ],
+ "Finch|mx": [
+  [
+   "Finch Plus",
+   "$899.00"
+  ],
+  [
+   "Finch Plus",
+   "$199.00"
+  ],
+  [
+   "Finch Plus",
+   "$799.00"
+  ],
+  [
+   "Finch Plus",
+   "$1,499.00"
+  ],
+  [
+   "Finch Plus",
+   "$999.00"
+  ],
+  [
+   "Finch Plus",
+   "$1,299.00"
+  ],
+  [
+   "Finch Plus",
+   "$939.00"
+  ],
+  [
+   "Finch Plus",
+   "$139.00"
+  ],
+  [
+   "Guardian Program",
+   "$179.00"
+  ]
+ ],
+ "Stoic|us": [
+  [
+   "stoic. journal & diary premium",
+   "$39.99"
+  ],
+  [
+   "stoic. journal & diary premium",
+   "$6.99"
+  ],
+  [
+   "stoic journal & diary AI",
+   "$99.99"
+  ],
+  [
+   "stoic. journal & diary AI",
+   "$12.99"
+  ],
+  [
+   "stoic. journal & diary premium",
+   "$17.99"
+  ],
+  [
+   "stoic. journal & diary premium",
+   "$26.99"
+  ],
+  [
+   "Stoic Lifetime Premium",
+   "$299.00"
+  ],
+  [
+   "stoic journal & diary AI",
+   "$69.99"
+  ]
+ ],
+ "Stoic|jp": [
+  [
+   "stoic. journal & diary premium",
+   "¥6,000"
+  ],
+  [
+   "stoic journal & diary AI",
+   "¥15,000"
+  ],
+  [
+   "stoic. journal & diary premium",
+   "¥1,000"
+  ],
+  [
+   "stoic. journal & diary AI",
+   "¥2,000"
+  ],
+  [
+   "stoic. journal & diary premium",
+   "¥3,000"
+  ],
+  [
+   "Stoic Lifetime Plan with AI",
+   "¥60,000"
+  ],
+  [
+   "Stoic Lifetime Plan with AI",
+   "¥110,000"
+  ],
+  [
+   "stoic ai monthly gift",
+   "¥2,000"
+  ]
+ ],
+ "Stoic|mx": [
+  [
+   "stoic. journal & diary premium",
+   "$899.00"
+  ],
+  [
+   "stoic. journal & diary premium",
+   "$149.00"
+  ],
+  [
+   "stoic journal & diary AI",
+   "$1,999.00"
+  ],
+  [
+   "stoic. journal & diary AI",
+   "$299.00"
+  ],
+  [
+   "stoic. journal & diary premium",
+   "$399.00"
+  ],
+  [
+   "Stoic Lifetime Premium",
+   "$3,999.00"
+  ],
+  [
+   "Stoic Lifetime Plan with AI",
+   "$8,999.00"
+  ],
+  [
+   "Stoic Lifetime Plan with AI",
+   "$14,999.00"
+  ]
+ ],
+ "Shine|us": [],
+ "Shine|jp": [],
+ "Shine|mx": [],
+ "Anicca|us": [
+  [
+   "Annual Premium",
+   "$59.99"
+  ],
+  [
+   "Weekly Premium",
+   "$6.99"
+  ],
+  [
+   "Lifetime",
+   "$89.99"
+  ],
+  [
+   "Anicca Monthly",
+   "$14.99"
+  ],
+  [
+   "Annual Retention Plan",
+   "$59.99"
+  ],
+  [
+   "Weekly Premium",
+   "$7.99"
+  ]
+ ],
+ "Anicca|jp": [],
+ "Anicca|mx": []
+}

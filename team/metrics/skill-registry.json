@@ -1,0 +1,430 @@
+{
+  "generated_at": "2026-12-01 04:37 JST",
+  "skills": [
+    {
+      "skill": "ad-library-teardown",
+      "path": "team/skills/ad-library-teardown/SKILL.md",
+      "owner": "gemini (box loop)",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "1.0.0",
+      "tier": "domain",
+      "body_lines": 109,
+      "description_chars": 236
+    },
+    {
+      "skill": "agent-return-claim",
+      "path": "team/skills/agent-return-claim/SKILL.md",
+      "owner": "Daisuke Narita",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "05e783f8fd84",
+      "tier": "domain",
+      "body_lines": 10,
+      "description_chars": 52
+    },
+    {
+      "skill": "anicca-pitch-four-pillars",
+      "path": "team/skills/anicca-pitch-four-pillars/SKILL.md",
+      "owner": "Grok Bot 参謀",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "461bc9e51063",
+      "tier": "always-on",
+      "body_lines": 62,
+      "description_chars": 352
+    },
+    {
+      "skill": "auth-recovery",
+      "path": "team/skills/auth-recovery/SKILL.md",
+      "owner": "Grok Bot 参謀",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "1361bb0ec324",
+      "tier": "always-on",
+      "body_lines": 224,
+      "description_chars": 174
+    },
+    {
+      "skill": "benchmark-ai-dollar-roi",
+      "path": "team/skills/benchmark-ai-dollar-roi/SKILL.md",
+      "owner": "参謀",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "24348e78d5a2",
+      "tier": "domain",
+      "body_lines": 78,
+      "description_chars": 398
+    },
+    {
+      "skill": "benchmark-credential-independence",
+      "path": "team/skills/benchmark-credential-independence/SKILL.md",
+      "owner": "Grok Bot 参謀",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "d6e53d24b598",
+      "tier": "domain",
+      "body_lines": 59,
+      "description_chars": 423
+    },
+    {
+      "skill": "benchmark-platform-coverage",
+      "path": "team/skills/benchmark-platform-coverage/SKILL.md",
+      "owner": "参謀",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "0345dadc7e45",
+      "tier": "domain",
+      "body_lines": 51,
+      "description_chars": 382
+    },
+    {
+      "skill": "browser-task-hygiene",
+      "path": "team/skills/browser-task-hygiene/SKILL.md",
+      "owner": "Daisuke Narita",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "0a10035991fe",
+      "tier": "domain",
+      "body_lines": 20,
+      "description_chars": 191
+    },
+    {
+      "skill": "client-work-delivery",
+      "path": "team/skills/client-work-delivery/SKILL.md",
+      "owner": "参謀",
+      "owner_source": "recurring-jobs.csv",
+      "owners": [
+        "参謀",
+        "pickle"
+      ],
+      "version": "cf4e96552ded",
+      "tier": "core",
+      "body_lines": 174,
+      "description_chars": 455
+    },
+    {
+      "skill": "company-brain",
+      "path": "team/skills/company-brain/SKILL.md",
+      "owner": "Grok Bot 参謀",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "100b0aa73354",
+      "tier": "always-on",
+      "body_lines": 30,
+      "description_chars": 357
+    },
+    {
+      "skill": "competitor-social-research",
+      "path": "team/skills/competitor-social-research/SKILL.md",
+      "owner": "gemini (box loop)",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "1.0.0",
+      "tier": "domain",
+      "body_lines": 111,
+      "description_chars": 233
+    },
+    {
+      "skill": "copywriting-marketingskills",
+      "path": "team/skills/copywriting-marketingskills/SKILL.md",
+      "owner": "Grok Bot 参謀",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "d70d0b8855f2",
+      "tier": "domain",
+      "body_lines": 336,
+      "description_chars": 478
+    },
+    {
+      "skill": "creator-profile-teardown",
+      "path": "team/skills/creator-profile-teardown/SKILL.md",
+      "owner": "gemini (box loop)",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "1.0.0",
+      "tier": "domain",
+      "body_lines": 60,
+      "description_chars": 226
+    },
+    {
+      "skill": "curse-of-knowledge-detector",
+      "path": "team/skills/curse-of-knowledge-detector/SKILL.md",
+      "owner": "Grok Bot 参謀",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "1.0.0",
+      "tier": "domain",
+      "body_lines": 210,
+      "description_chars": 1336
+    },
+    {
+      "skill": "demo-pitch-script",
+      "path": "team/skills/demo-pitch-script/SKILL.md",
+      "owner": "Grok Bot 参謀",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "f416156a4bd9",
+      "tier": "domain",
+      "body_lines": 22,
+      "description_chars": 128
+    },
+    {
+      "skill": "directory-submissions",
+      "path": "team/skills/directory-submissions/SKILL.md",
+      "owner": "参謀",
+      "owner_source": "recurring-jobs.csv",
+      "owners": [
+        "参謀"
+      ],
+      "version": "64f2be7e437a",
+      "tier": "core",
+      "body_lines": 20,
+      "description_chars": 188
+    },
+    {
+      "skill": "enterprise-lane-design",
+      "path": "team/skills/enterprise-lane-design/SKILL.md",
+      "owner": "Daisuke Narita",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "385c81cba27c",
+      "tier": "domain",
+      "body_lines": 16,
+      "description_chars": 52
+    },
+    {
+      "skill": "find-skills",
+      "path": "team/skills/find-skills/SKILL.md",
+      "owner": "Daisuke Narita",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "a41bdd074bb5",
+      "tier": "domain",
+      "body_lines": 136,
+      "description_chars": 303
+    },
+    {
+      "skill": "installs-first-distribution",
+      "path": "team/skills/installs-first-distribution/SKILL.md",
+      "owner": "Grok Bot 参謀",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "af303e5c7bf8",
+      "tier": "domain",
+      "body_lines": 8,
+      "description_chars": 188
+    },
+    {
+      "skill": "outbound-email",
+      "path": "team/skills/outbound-email/SKILL.md",
+      "owner": "参謀",
+      "owner_source": "recurring-jobs.csv",
+      "owners": [
+        "参謀"
+      ],
+      "version": "034c2083db80",
+      "tier": "core",
+      "body_lines": 22,
+      "description_chars": 178
+    },
+    {
+      "skill": "outlier-post-finder",
+      "path": "team/skills/outlier-post-finder/SKILL.md",
+      "owner": "gemini (box loop)",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "1.0.0",
+      "tier": "domain",
+      "body_lines": 130,
+      "description_chars": 262
+    },
+    {
+      "skill": "plain-english",
+      "path": "team/skills/plain-english/SKILL.md",
+      "owner": "Grok Bot 参謀",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "efda8f7d08be",
+      "tier": "domain",
+      "body_lines": 102,
+      "description_chars": 617
+    },
+    {
+      "skill": "plain-language",
+      "path": "team/skills/plain-language/SKILL.md",
+      "owner": "Grok Bot 参謀",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "a80064b322df",
+      "tier": "domain",
+      "body_lines": 111,
+      "description_chars": 452
+    },
+    {
+      "skill": "proactive-worker-loop",
+      "path": "team/skills/proactive-worker-loop/SKILL.md",
+      "owner": "Gemini",
+      "owner_source": "recurring-jobs.csv",
+      "owners": [
+        "Gemini",
+        "参謀",
+        "OpenCode",
+        "Command Code",
+        "Muse"
+      ],
+      "version": "71e7c8f12940",
+      "tier": "always-on",
+      "body_lines": 59,
+      "description_chars": 260
+    },
+    {
+      "skill": "program-applications",
+      "path": "team/skills/program-applications/SKILL.md",
+      "owner": "applications",
+      "owner_source": "recurring-jobs.csv",
+      "owners": [
+        "applications",
+        "参謀"
+      ],
+      "version": "d2549358efb5",
+      "tier": "core",
+      "body_lines": 20,
+      "description_chars": 176
+    },
+    {
+      "skill": "read-reply-instantly",
+      "path": "team/skills/read-reply-instantly/SKILL.md",
+      "owner": "参謀",
+      "owner_source": "recurring-jobs.csv",
+      "owners": [
+        "参謀",
+        "applications",
+        "muse"
+      ],
+      "version": "f87c94edfd50",
+      "tier": "always-on",
+      "body_lines": 31,
+      "description_chars": 304
+    },
+    {
+      "skill": "transcript-intelligence",
+      "path": "team/skills/transcript-intelligence/SKILL.md",
+      "owner": "gemini (box loop)",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "1.0.0",
+      "tier": "domain",
+      "body_lines": 110,
+      "description_chars": 243
+    },
+    {
+      "skill": "video-marketingskills",
+      "path": "team/skills/video-marketingskills/SKILL.md",
+      "owner": "Grok Bot 参謀",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "72c85ba93dc6",
+      "tier": "domain",
+      "body_lines": 357,
+      "description_chars": 323
+    },
+    {
+      "skill": "x-account-posting",
+      "path": "team/skills/x-account-posting/SKILL.md",
+      "owner": "参謀",
+      "owner_source": "recurring-jobs.csv",
+      "owners": [
+        "参謀"
+      ],
+      "version": "0e6a17df2d5c",
+      "tier": "core",
+      "body_lines": 29,
+      "description_chars": 180
+    },
+    {
+      "skill": "x-diceai0-posting-run",
+      "path": "team/skills/x-diceai0-posting-run/SKILL.md",
+      "owner": "X Operator",
+      "owner_source": "recurring-jobs.csv",
+      "owners": [
+        "X Operator",
+        "参謀"
+      ],
+      "version": "10394ce6adb3",
+      "tier": "core",
+      "body_lines": 76,
+      "description_chars": 177
+    },
+    {
+      "skill": "x-growth-playbook",
+      "path": "team/skills/x-growth-playbook/SKILL.md",
+      "owner": "X Operator",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "9cc511903876",
+      "tier": "domain",
+      "body_lines": 188,
+      "description_chars": 237
+    },
+    {
+      "skill": "x-launch-post",
+      "path": "team/skills/x-launch-post/SKILL.md",
+      "owner": "X Operator",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "ebe1e83f766c",
+      "tier": "domain",
+      "body_lines": 66,
+      "description_chars": 238
+    },
+    {
+      "skill": "x-metrics-reader",
+      "path": "team/skills/x-metrics-reader/SKILL.md",
+      "owner": "X Operator",
+      "owner_source": "recurring-jobs.csv",
+      "owners": [
+        "X Operator"
+      ],
+      "version": "4b9ceaccaf0b",
+      "tier": "core",
+      "body_lines": 25,
+      "description_chars": 117
+    },
+    {
+      "skill": "x-persuasion",
+      "path": "team/skills/x-persuasion/SKILL.md",
+      "owner": "X Operator",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "93cf01bb3c57",
+      "tier": "domain",
+      "body_lines": 96,
+      "description_chars": 285
+    },
+    {
+      "skill": "x-reply-outreach",
+      "path": "team/skills/x-reply-outreach/SKILL.md",
+      "owner": "X Operator",
+      "owner_source": "recurring-jobs.csv",
+      "owners": [
+        "X Operator"
+      ],
+      "version": "941203002db3",
+      "tier": "core",
+      "body_lines": 29,
+      "description_chars": 192
+    },
+    {
+      "skill": "x-reply-targeting",
+      "path": "team/skills/x-reply-targeting/SKILL.md",
+      "owner": "Grok Bot 参謀",
+      "owner_source": "git-author",
+      "owners": [],
+      "version": "3ae3be493fb4",
+      "tier": "domain",
+      "body_lines": 88,
+      "description_chars": 147
+    }
+  ]
+}

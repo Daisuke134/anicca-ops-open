@@ -57,3 +57,4 @@ Each entry: date, source, practice, what I changed, proof, effect (measured or U
 - 2026-12-02 12:4x JST SKILL-AFTER-FIRST-SUCCESS: yoailabs.md saved after first run (2 applies, ~85 s); second-run comparison pending.
 
 - 2026-12-03 04:3x JST ReachExt skill first-run: 1 dispatch / ~32s (baseline; compare next run).
+- 2026-12-03 20:3x JST SKILL-AFTER-FIRST-SUCCESS deccan.md 2回目: 1 browser task, no login/rediscovery (run 1 = signup + profile multi-step). Shorter → keep.

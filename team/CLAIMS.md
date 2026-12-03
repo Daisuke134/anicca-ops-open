@@ -2226,3 +2226,18 @@ POST-RELEASE | 2026-12-01 21:37 JST | x-operator | x:@diceai0 | 21:00 batch done
 - POST-CLAIM | 2026-12-03 17:20 JST | x-operator | x:@diceai0 | create | https://x.com/kerumo_lab/status/2128392253752418589 (17:00 slot batch 1203-1720: 5 reply-backs, 2 outbound)
 - POST-RELEASE | 2026-12-03 17:31 JST | x-operator | x:@diceai0 | batch 1203-1720 done (7 replies)
 - POST-CLAIM | 2026-12-03 18:16 JST | x-operator | x:@diceai0 | create | https://x.com/ohno_katsuya/status/2128413939163955470 (18:00 slot batch 1203-1818: 4 outbound)
+- POST-RELEASE | 2026-12-03 18:23 JST | x-operator | x:@diceai0 | batch 1203-1818 done (4 replies)
+- POST-CLAIM | 2026-12-03 19:27 JST | x-operator | x:@diceai0 | create | https://x.com/diceai0/status/2116311371772289130 (19:00 slot batch 1203-1920: JA connect PM + link, 4 reply-backs, 3 outbound)
+- POST-RELEASE | 2026-12-03 19:44 JST | x-operator | x:@diceai0 | batch 1203-1920 done (JA connect PM + link, 7 replies)
+- POST-CLAIM | 2026-12-03 20:23 JST | x-operator | x:@diceai0 | create | https://x.com/diceai0/status/2116816037991825868 (20:00 slot batch 1203-2022: EN connect + link, 4 reply-backs, 2 outbound)
+- POST-RELEASE | 2026-12-03 20:35 JST | x-operator | x:@diceai0 | batch 1203-2022 done (EN connect + dup + link, 6 replies)
+- POST-CLAIM | 2026-12-03 21:19 JST | x-operator | x:@diceai0 | create | https://x.com/diceai0/status/2127921189746077867 (21:00 slot batch 1203-2120: Day 23 + link, 4 reply-backs, 1 outbound)
+- POST-RELEASE | 2026-12-03 21:28 JST | x-operator | x:@diceai0 | batch 1203-2120 done (Day 23 + link, 5 replies)
+- POST-CLAIM | 2026-12-03 22:18 JST | x-operator | x:@diceai0 | create | https://x.com/TheDudee/status/2128464020919509208 (22:00 slot batch 1203-2218: 4 reply-backs, 3 outbound, 1 quote)
+- POST-RELEASE | 2026-12-03 22:25 JST | x-operator | x:@diceai0 | batch 1203-2218 done: 7 replies + quote https://x.com/diceai0/status/2128480495206117841
+- [x] 2026-12-03 JST | chatgpt | EC01 #957 bounded read-only dependency census, identity literature and ManagerBench specification; no credentials, operational reassignment, or policy edits | https://github.com/Daisuke134/anicca-ops/issues/957 | RELEASED: https://github.com/Daisuke134/anicca-ops/blob/main/files/research-artifacts/ec01-20261203/deep-research.md ; acceptance TODO
+- [x] 2026-12-03 JST | chatgpt | EC03 #959 read-only identity provenance classifier and aggregate tests; no account or permission changes | https://github.com/Daisuke134/anicca-ops/issues/959 | RELEASED: https://github.com/Daisuke134/anicca-ops/blob/main/files/research-artifacts/ec03-20261203/deep-research.md ; acceptance TODO
+- [x] 2026-12-03 JST | chatgpt | EC04 #960 isolated credential governance regression; no production identity or permission changes | https://github.com/Daisuke134/anicca-ops/issues/960 | RELEASED: https://github.com/Daisuke134/anicca-ops/blob/main/files/research-artifacts/ec04-20261203/deep-research.md ; acceptance TODO
+- [x] 2026-12-03 JST | chatgpt | EC05 #961 read-only finance audit and forecast regression; no payments or accounting postings | https://github.com/Daisuke134/anicca-ops/issues/961 | RELEASED: https://github.com/Daisuke134/anicca-ops/blob/main/files/research-artifacts/ec05-20261203/deep-research.md ; acceptance TODO
+- POST-CLAIM | 2026-12-03 23:26 JST | x-operator | x:@diceai0 | create | https://x.com/makoto_re_life/status/2128493243122036836 (23:00 slot batch 1203-2325: 4 reply-backs, 7 outbound)
+- POST-RELEASE | 2026-12-03 23:45 JST | x-operator | x:@diceai0 | batch 1203-2325 done: 4 reply-backs + 7 outbound, verified

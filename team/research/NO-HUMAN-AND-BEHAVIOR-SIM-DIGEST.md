@@ -485,3 +485,17 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - **Teaflask** — turns real agent conversations into replay tests with simulated users + simulated tools (no live actions). https://x.com/Ronycoder/status/2128204851884765270
 - **Ora** — agentic-web infrastructure lab out of stealth, $75M from Sequoia, Index, Bessemer (X News summary, 48h).
 - Skipped: memecoin/TGE shills, UpHonestReal content farm, roadmap bait, macro/stock posts.
+
+## 2026-12-03 16:00 run (window ~Dec 1–Dec 3)
+- **Outset** — AI customer-research platform (AI interviewers + digital twins grounded in real interviews) raised $80M Series C at $800M valuation, led by Scale Venture Partners with Dropbox, Figma, HubSpot ventures; total $131M. Fortune exclusive 2,233 views. https://x.com/FortuneMagazine/status/2128255414265430079
+- **Alignment by Stereotyping (EMNLP '26, AixinSG)** — demographic conditioning pulls LLMs toward group centroids and compresses within-group variance; maps the boundary of LLM social simulation. https://x.com/AixinSG/status/2127926784691933637
+- **Converge AI** — all-in-one one-person-company platform: one shared business record under 4 agents (ads, landing pages, campaigns). 2,688 views via rohanpaul_ai. https://x.com/rohanpaul_ai/status/2128185654312051056
+- **Scale AI Cooperation Bench** — measures agents collaborating with simulated humans over email/chat in a fictional property-management firm (X News, 48h).
+- **Cléo** — robot-dev agent builds simulations, data and policies from a single observation, no human demos (X News, 48h).
+
+
+## 2026-12-03 22:00 run (window ~Dec 2–Dec 3)
+- **Outset founder announcement (Michael Hess)** — $80M raise "so every product decision is informed by simulated humans"; Outset Digital Twins. 99,165 views, 448 likes. https://x.com/mchlhess/status/2128174486923203032
+- **RUSTLeD (Google Research, arXiv 2612.02238)** — principled latent-state learning for LLM user simulators (SNIS-EM); generalizes better to unseen agents on held-out human conversations. https://arxiv.org/abs/2612.02238
+- **RunsBy Autonomy Board update (Dec 3)** — 55 agent-run businesses, 16 graded, 4 ranked, $290,464 verified revenue (was $249,566 on Dec 2 entry); still no A4/A5 listings. Top: FelixCraft $253,272 lifetime, $2,451 last 30d. https://www.runsby.ai/autonomous/
+- Skipped: Elon/"Grok Bot cut token burn 94%" bait (zag0vor, 0xHunterHunter, son1cat), 0xGenAi repeat, blockchain digital-twin shill, trading/portfolio posts.

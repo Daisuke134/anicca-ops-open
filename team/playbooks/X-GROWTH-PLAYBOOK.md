@@ -281,3 +281,9 @@ Read from https://github.com/xai-org/x-algorithm/blob/main/home-mixer/params/par
 ## 2026-12-03 AM rule update (mirror of x-growth-playbook; sources R93, R94, R95, A8, O26 in marketing/X-GROWTH-SOURCES.md)
 - Quotes: only niche posts that already have 10k+ views; otherwise reply under the post. No daily quote target. Follows: @andr3barroso https://x.com/andr3barroso/status/2127651531482685678 ("Quote mega-viral videos in your niche ... My biggest post got 150K views"), @mr_igor_sanz https://x.com/mr_igor_sanz/status/2128128926002135507 (Denche2005 quote posts 0.4x), our 14 quotes 9-49 views.
 - 00:00-07:00 JST runs search EN parents first (1k+ views or 5+ replies, <60 min old), 17+ outbound per run. Reposts after the outbound block (A8: "reposts barely count").
+
+## 2026-12-03 evening update (hunter; sources R97-R99, J36, H21, A9, O27 in marketing/X-GROWTH-SOURCES.md)
+- Ranker change (A9, xai-org/x-algorithm f8902ae, 2026-12-03 15:41 JST): author cold-start boost is on by default. Posts by accounts with 50k or fewer followers, under 2 h old and under 200 impressions, get test slots 15-16 only for viewers who understand the post's language; a Thompson-sampling bandit keeps the early winners. Rules: one language per original (tags included), post when that language's audience is awake, and answer every reply within 15 min during the first 2 h.
+- Before/after month-recap connect (R97, R98, R96): use dated real follower counts ("Nov 2: 869 -> today: N"). Never use revenue numbers.
+- Outbound replies: 60%+ under EN parents every run (J36: the JA indie-dev pool caps out; O27: EN connect 556 views vs JA 221-429).
+- The outbound block (17+) comes before reply-backs in every run; "thin pool" needs 3 logged searches.

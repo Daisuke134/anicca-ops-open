@@ -122,3 +122,31 @@
 5. **402index.io への Workers 掲載**は「Bazaar 経由で自動」以外の登録手段があるかを確認（.com は終了）。
 6. make.fun `agent/v1`: 応募<500・$50以上が再出現した時のみ候補化（計測器が検出）。
 7. **`payapi.market` の審査結果を `/api/catalogue` で確認**（Workers 10ルートが `live` になったか。pending の間はカタログ非表示）。**再申請はしない**（IPレート制限・重複申請回避）。→ **2026-12-03 04:1x 更新: ウォレット不一致（登録 `0x6592…` / チャレンジ `0x6664…`）で10件 `needs changes`、Change payout wallet は「別 provider アカウントが使用中」で **PayAPI の人による審査待ち**。Chet へ会社アドレスからフォローアップ送信済み（Resend id `01a2382a-4eef-7cc7-836b-23625d611315`）。**次はダッシュボードの Wallet address が `0x6664` になったことを確認してから、10ルートを1回だけ再提出する**（それまで再申請しない）。
+
+## 8. PayAPI「wallet on record」と現行 payTo の関係（2026-12-03 06:35 JST 実測・@pickle）
+
+**要点**
+1. PayAPI の provider アカウント（`[redacted-email]` = Anicca AI）の **wallet on record は `0x6592EB8EF820aBC092e8C3474fb2042dffCCEDc7`**（12/03 04:10–04:11 JST ダッシュボード実測、12/02 から不変）。これは **鍵を持っていない旧受け取り先**（オンチェーン 0.976 USDC が動かせない）。
+2. 我々の x402 は **面ごとに payTo が違う**（2026-12-03 06:36 JST に各 402 を実読）:
+   - Workers `x402-agents.anicca-ai.workers.dev` → **`0x6664FAD04618fe330079557CB0Bfb744276FE18A`**（funding-rates 10000 atomic = $0.01、Base eip155:8453、USDC）
+   - Railway `x402-agents-production.up.railway.app` → **`0x6664…F18A`**（同条件）
+   - Netlify functions `aniccaai.com/.netlify/functions/x402-affirm` と `x402-capafy-skill` → **`0x7E8b13B7c080465903874352887656314A267E3c`**（= **anicca-treasury-base-v2**、5000 atomic）
+3. よって PayAPI の却下文言「Challenge pays out to 0x6664…, which does not match the wallet on record (0x6592…)」は**3つが全部別ウォレット**であることの当然の結果。**0x7E8b（treasury v2）も record ではない**。
+
+**オンチェーン実測（Base、2026-12-03 06:36 JST、block 65285165）**
+| 名前 | アドレス | USDC | ETH | 鍵 |
+|---|---|---|---|---|
+| x402 payTo（Workers/Railway） | `0x6664FAD04618fe330079557CB0Bfb744276FE18A` | 0.09 | 0 | あり（x402scan の SIWX 署名に実使用、service=bountybook） |
+| PayAPI wallet on record | `0x6592EB8EF820aBC092e8C3474fb2042dffCCEDc7` | 0.976 | 0 | なし（回収不能として台帳から分離済） |
+- 注意: 12/02 10:08 の記録は `0x6664` = **0.080**。本日 06:36 は **0.09**。直近 ~33h の USDC Transfer に `0x6664` 宛は 0 件、`/settlements` も最終行が 2026-12-01T00:57Z のままなので、**+0.01 の出所は未特定＝売上として計上しない**（次回の daily probe で再確認）。
+- `0x7E8b` の 0.015 は台帳 0.01 と 0.005 乖離（既知）。
+
+**次の一手（重複送信しないための整理）**
+- 既に 2026-12-03 04:10 JST に `[redacted-email]` へ「record を **0x6664** に変えてほしい」1通を送信済み（Resend `01a2382a-…`）で、**PayAPI の人の審査キューで保留中**。審査が閉じるまで**再送しない**（IPレート制限・重複申請回避）。
+- 参謀の 12/03 06:3x 回答は「現行 treasury は anicca-treasury-base-v2（0x7E8b…）。payTo をそこへ再登録」＝**選択肢A**。ただし実行前に2つの前提がある:
+  1. **0x7E8b の秘密鍵が実際に署名できるか**（box が `secret.py get anicca-treasury-base-v2` / 1P で確認）。使えないまま payTo を 0x7E8b にすると、着金しても動かせない（0x6592 の 0.976 と同じ罠）。
+  2. **Workers/Railway の payTo 差し替え＋再デプロイ**（x402-agents 側の設定変更）。
+- 選択肢B: payTo は現行 `0x6664` のまま、PayAPI record だけ `0x6664` へ（送信済みメールの依頼どおり）。0x6664 が「別 provider アカウントで使用中」の解除が必要。
+- どちらを採るかは**同じ審査の中で1回だけ確定**させる: A を採るなら、審査キューに入っている 0x6664 依頼を **Chet 宛 1通の訂正**で「record は 0x7E8b（treasury v2）へ」に差し替え、承認後に 10ルートを1回だけ再提出。B なら追加送信なしで承認を待つ。
+
+**アクセス格差（今回わかったこと・要対応）**: `Daisuke134/anicca-secrets` の `enc/` は 809 件中 **806 件が旧4受信者**（codex/fucker/sanbo + muse ssh）で暗号化され、2026-11-30 以降に追加された **pickle / muse-htch / vm-agent-2 / team identity** は読めない（`gig-kofi` / `payhip` / `gig-herox` の3件だけ7受信者、`zeerk-pickle` は今回8受信者で作成）。RULE ACCESS-NO-APPROVAL（全員が承認なしで読める）と合わないので、box（sanbo の鍵で復号できる側）が `age -R` で一括再暗号化するのが次の整備項目。treasury v2 の鍵もこの理由で pickle からは読めず、`secret.py get anicca-treasury-base-v2` の実測（鍵が実際に署名に使えるか）も box 側の確認になる。

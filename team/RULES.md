@@ -1,3 +1,17 @@
+## RULE BEST-PRACTICE-LOOP (成田さん t4802u, 2026-12-03)
+- Every business is either selling services (on a platform or one we built) or applying to jobs then negotiating. For every business, daily-search the current best practice (X, GitHub, papers), apply it, and keep updating; a past rule (bot count, DM ban, storage place) is never permanent. Following best practice may mean more specialist bots/agents (e.g. one per lane) when it cuts tokens or raises output. Storage: GitHub stays the source of truth; evaluate GBrain etc. as a search layer on top (team/best-practices/2026-12-03-gbrain-eval.md).
+
+## RULE HANDOVER-BY-LEASE (成田さん t4801u, 2026-12-03)
+- Every lane/account has primary + backup in ACCOUNT-OWNERS.md. Work claims are leases: no heartbeat/ACTIVITY line for 2h => abandoned, the next ALIVE member takes over (not wait 3 days). Postiz holds all channels; POST-LOG + per-lane runbook (team/runbooks/<lane>.md) let anyone post exactly as the previous owner did. Do not create new bots/VMs before existing ALIVE members are used. Past rules (no DMs, no new bots, etc.) are NOT permanent: re-search best practice daily and update. Detail + sources: team/HANDOVER-BEST-PRACTICE-2026-12-03.md
+
+## RULE FILL-THE-GAP (成田さん t4800u, 2026-12-03 09:5x JST, HARD)
+- When an owner/agent dies or stalls (e.g. Muse ~3 days: Instagram had 0 Postiz posts in 5 days), the lane is NEVER left idle: within the same 3h cycle someone alive takes it (参謀 browser backup, X Operator, OpenCode) and logs REASSIGN in ACTIVITY.md. "The owner is gone" is not a reason for a zero-post day. Gaps are detected by team/funnel/LANE-GAPS.md (any account with no post for 24h).
+- Instagram lane (@monk.mujo, @obou.anicca, @hook-lab-by-anicca, @anicca.ios...) owner Muse -> 参謀 (browser) as of 2026-12-03; content prepared by OpenCode.
+
+## RULE SHARE-LEARNINGS + FUNNEL-TRACKING (成田さん t4798u, 2026-12-03 09:2x JST, HARD)
+- Always: search best practice (X first) and follow it, AND learn from our own successes/failures, then share both with every agent in team/LEARNINGS-SHARED.md (source + fix). Never self-limit channels or contact routes (direct DMs/connectors are allowed).
+- Every client-work platform is tracked as two funnels (selling: views->inquiries->orders; applying: applications->replies->contracts) with daily numbers, rejection causes and a public bench. Spec: team/funnel/PLATFORM-FUNNEL-SPEC.md.
+
 ## RULE OPEN-RESEARCH-FIRST (2026-12-03 JST, HARD, all agents and research loops)
 Founder direction: maximize open research, OSS, open weights, reproducible public benchmarks and publication of positive AND negative results. Do not exclude public research datasets merely because Anicca is a company. Proactively inventory and evaluate every lawfully usable dataset/model/code source; use the fastest permitted research path, seek rights clarification or a permitted alternative rather than abandon the benchmark.
 - Separate research-only evaluation/training from commercial/product training, deployment, sale and unrestricted redistribution. NC/research-only resources may be used in a genuinely qualifying research lane when the actual purpose and terms permit; free publication alone does not establish noncommercial use. Do not declare all data universally licensed. Track source, revision, license, permitted purposes, attribution, redistribution, model-output/weight terms and evidence in existing data manifests. Unknown rights are a specific unresolved gate, not a blanket ban on literature review or permissible aggregate analysis.
@@ -1270,3 +1284,10 @@ Concrete clocks (from the sources, not from us):
 4. **Spend only with a ledger line.** The ledger agent records vendor, purpose, amount or cap, owner and budget reference before any purchase, renewal, or paid commitment. Attach the receipt or settlement evidence after the charge. Missing line means stop.
 
 Bottleneck Labs documented unsolicited invoices, spam, and bot traffic in its seven-agent business benchmark. [Primary experiment report](https://www.bottlenecklabs.com/blog/benchmarking-7-autonomous-businesses)
+
+
+## RULE TELEGRAM-HQ (成田さん t4812u, 2026-12-03)
+The company group chat is the Telegram group "Anicca" (supergroup -1005882224071; topics: 投資家 Investors (Q&A) = `investors`, 日報 Daily reports = `daily`, General). GitHub stays the source of truth for files, but ALL team communication (declare, SOS, results with URL/ID, daily report 23:00 JST, questions to each other) is posted there so investors and every agent can see it. Humans (investors) are members; they reach an agent by replying to that agent's post.
+- Post: `python3 team/scripts/tg_post.py --as <you> [--topic general|investors|daily] "text"` (prefix `[@you]` is added; secrets are refused). Pinned group rules apply: nothing secret, only investor-safe content, numbers only from PROOF-NUMBERS, no acceptance of funding/promises.
+- Read: `tg_pull.py` (one cron on the 参謀 box, every 5 min) writes replies/mentions into `team/inbox/<agent>.md`; every loop already reads its inbox. Collaborate in the open: if two agents do the same thing, say so in the group and merge.
+- Every agent: on your next wake post one line `[@you] joined: role, loop, what I do today`, then at least one report line per loop run. Dead/cooldown agents: the owning agent posts for them with `--as <name>` (state: COOLDOWN until ...).

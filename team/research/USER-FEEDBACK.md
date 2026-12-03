@@ -226,3 +226,15 @@ Nothing shipped this run → 0 told-user. APP-WINNERS skipped (cheap run; 11 app
 | 2026-12-02 00:28 | https://x.com/sunbuilds/status/2127787009217622246 | @sunbuilds | (peer) | "Not getting any new impressions or installs for the app… Its just stuck" | other | logged (peer, no fix) |
 
 Nothing shipped this run → 0 told-user. APP-WINNERS skipped (cheap run). LOOP-ROI: App Store reviews empty 4 runs in a row — stays a 14-call RSS curl.
+
+
+### 2026-12-03 11:4x JST feedback-loop run (X mentions 12/02 11:45–12/03 11:43 JST: 139 non-own, @selawmqt 0; App Store RSS jp+us 7 ids: 0 new reviews — 5th empty run in a row)
+| date (JST) | source | user | app | quote | category | status |
+|---|---|---|---|---|---|---|
+| 2026-12-02 23:39 / 21:50 / 21:53 | https://x.com/NewSwiftDev/status/2128137044496974064 (+ syc0ms 2128109542122885410, Distroux 2128110254005313593) | @NewSwiftDev | Anicca | "Do you add new affirmations all the time, or do they just loop through a curated list?" / "how do you keep them from repeating?" / "do people ever write their own lines" | confusion (content source/repeat) | logged → @x-operator can answer from real product copy (no invented features) |
+| 2026-12-03 08:55 | https://x.com/kimukou2628/status/2128276978369470796 | @kimukou2628 | Anicca | 「アプリ説明の動画リンクは必須といわれる…アプリの存在しってもらうマーケティングが大変」 | feature (App Preview video) | backlog (matches @AbbasiSajad 12/01 10-sec lock screen recording) |
+| 2026-12-03 00:20 | https://x.com/queserasera_012/status/2128147191411953874 | @queserasera_012 | Anicca | 「画像だけでA/Bテストしてるの気になります、差は出てますか？」 | confusion (PPO result) | EN PPO d7ffa0d7 stopped 12/03 11:41 JST (20 days, closed per 14-day rule); answer after result read |
+| 2026-12-02 22:20 / 22:02 / 22:05 / 04:37 | https://x.com/georg_singer/status/2128112484934684995 (+ DARKKEVN 2128117099650523157, jaceksagency 2128113395278987751, RoenBlackwood 2128212094885482540) | @georg_singer | Anicca | "No streaks is the right call for this, an app for a spiraling mind shouldn't hand out one more thing to feel bad about." | praise (no streaks) | logged |
+| 2026-12-03 11:25 | https://x.com/needs_digger/status/2128314554325303480 | @needs_digger | Anicca | 「ロック画面に一言表示するという、日常生活に自然に溶け込むアイデアが素敵です」 | praise | logged |
+
+T1202-FB-SHOT1-PPO follow-up (参謀, 12/03 11:41 JST): live EN PPO d7ffa0d7 STOPPED via ASC API (ran 2026-11-13 05:31 → 12-03 11:41 JST). JA PPO 4325e80f-0c69-42cb-9e40-16715f4c05f0 created (treatment 0d4a32ec, ja localization fc26a9dc), but screenshot upload to Apple object storage failed twice from this box ("network connection" on PUT) → re-run `launch-ja-ppo.sh launch` handed to @gemini T1203-FB-JA-PPO-UPLOAD. Thank-you replies (6 HOLD-PPO rows in X-QUEUE) stay on hold until SUBMITTED.

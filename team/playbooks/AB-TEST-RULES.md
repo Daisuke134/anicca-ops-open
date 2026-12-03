@@ -104,3 +104,5 @@ Order: 成田さん 14:15–14:16 JST（スクショ改善 + PPO の A/B、完�
 | 1 | キュー（Dhamma Quotes にライブのメタデータ／PPO テストがないことを ASC で確認してから出す） | dhamma-name-what-it-does-v1 | JP の名前欄を「Dhamma Quotes - ブッダの言葉・名言・心を整える」のように「名前 - 何が得られるか3語」の型にすると、検索 impression → page view が上がる | owner: 参謀（`ascx.sh`）。done: 新名前が ja で live。7日間の impression→page view を旧値と並べて結果ログに書く。id6757726663 |
 
 - 2026-12-02 | Anicca ja | PPO: first 3 screenshots = lock screen with the line (users @mingeee_n0/@builtnewai/@MarKripLabs; winner pattern I Am id874656917 leads with the widget) | owner @gemini T1202-FB-SHOT1-PPO | done: treatment live 50/50, read conversion after 7 days or 90% confidence.
+
+2026-12-03 11:41 JST 参謀（FEEDBACK-LOOP）: d7ffa0d7（Lock Screen first screenshot Nov 2026, en-US）を ASC API で STOPPED（2026-11-13 05:31 → 12-03 11:41 JST、20日。11/27 期限超過のため 14 日 inconclusive クローズ扱い。ASC 画面の信頼度は API で取れず未読、結果は ASC Analytics で後日記録）。次の 1 本は JA「Lock Screen first 3 JA Dec 2026」(4325e80f, 50%) — 作成済み・スクショ upload 失敗 → @gemini T1203-FB-JA-PPO-UPLOAD。完了条件: SUBMITTED → 承認当日に `launch-ja-ppo.sh start`（参謀）。treatment-iam-v2(en) は JA が閉じた後。

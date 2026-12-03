@@ -277,3 +277,7 @@ Read from https://github.com/xai-org/x-algorithm/blob/main/home-mixer/params/par
 - Milestone connect: real follower count + gap to the next round number + "If you're building something, drop it below. I'll check out every one." (JA: 「作っているものがある人、リプで教えてください。全部見に行きます」). Follow through on every reply within 60 min. Follows: @brianoliveri https://x.com/brianoliveri/status/2127970423228780566 (11,741 views / 196 replies).
 - Every run: 17+ outbound replies first (tier parents first), reply-backs after. Follows: @benmathew https://x.com/benmathew/status/2127432639917506604, @hitorimi_sauna https://x.com/hitorimi_sauna/status/2127931252691054725.
 - No rant/complaint framing (x-algorithm 134239e negative_sentiment label). Closing questions answerable in one line from the reader's own day.
+
+## 2026-12-03 AM rule update (mirror of x-growth-playbook; sources R93, R94, R95, A8, O26 in marketing/X-GROWTH-SOURCES.md)
+- Quotes: only niche posts that already have 10k+ views; otherwise reply under the post. No daily quote target. Follows: @andr3barroso https://x.com/andr3barroso/status/2127651531482685678 ("Quote mega-viral videos in your niche ... My biggest post got 150K views"), @mr_igor_sanz https://x.com/mr_igor_sanz/status/2128128926002135507 (Denche2005 quote posts 0.4x), our 14 quotes 9-49 views.
+- 00:00-07:00 JST runs search EN parents first (1k+ views or 5+ replies, <60 min old), 17+ outbound per run. Reposts after the outbound block (A8: "reposts barely count").

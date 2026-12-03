@@ -477,3 +477,11 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - **Outcome (@OutcomeaiHQ): "management layer for companies run by AI agents", pre-launch (30 views).** https://x.com/heyitsShreyash/status/2128036819551822056
 - **User-sim realism thread: @_josh_meyer_ splits user-simulator problems into behavioral (LLM goes off-script) vs channel (full-duplex phone line) — re @ChenglingQiu/@veris_ai.** https://x.com/_josh_meyer_/status/2128058029694398723
 - Skipped: AI-roadmap bait (@VeyaHort007, @imsanzida), AGI listicle (@CephalonAI), memecoins ($NEON, $SUPERVISED, $AARU), "Aaru" name false matches, Grok "which industry" bait, CISA alert (repeat, off-topic).
+
+## 2026-12-03 10:00 run (window ~Dec 1–Dec 3)
+- **UserLM-2.0 (Microsoft Research)** — user simulator trained to stay on task intent while keeping behavioral naturalness (prompted/SFT sims trade one for the other). 3,881 views, 29 bookmarks. https://x.com/momergul_/status/2128157218440708455
+- **NosisTheGod "one-person company" ranking v2** — 12 companies scored, new columns: decide vs do, which vendor could shut it off. 953 views. https://x.com/NosisTheGod/status/2128232218191614140
+- **Prediction markets for multi-LLM disagreement (EliasEskin)** — markets make agents disagree "at the right time"; models trained on human behavior replicate market behavior. https://x.com/EliasEskin/status/2128203091241816088
+- **Teaflask** — turns real agent conversations into replay tests with simulated users + simulated tools (no live actions). https://x.com/Ronycoder/status/2128204851884765270
+- **Ora** — agentic-web infrastructure lab out of stealth, $75M from Sequoia, Index, Bessemer (X News summary, 48h).
+- Skipped: memecoin/TGE shills, UpHonestReal content farm, roadmap bait, macro/stock posts.

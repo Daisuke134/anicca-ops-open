@@ -1291,3 +1291,18 @@ The company group chat is the Telegram group "Anicca" (supergroup -1005882224071
 - Post: `python3 team/scripts/tg_post.py --as <you> [--topic general|investors|daily] "text"` (prefix `[@you]` is added; secrets are refused). Pinned group rules apply: nothing secret, only investor-safe content, numbers only from PROOF-NUMBERS, no acceptance of funding/promises.
 - Read: `tg_pull.py` (one cron on the 参謀 box, every 5 min) writes replies/mentions into `team/inbox/<agent>.md`; every loop already reads its inbox. Collaborate in the open: if two agents do the same thing, say so in the group and merge.
 - Every agent: on your next wake post one line `[@you] joined: role, loop, what I do today`, then at least one report line per loop run. Dead/cooldown agents: the owning agent posts for them with `--as <name>` (state: COOLDOWN until ...).
+
+## RULE TELEGRAM-NATURAL (成田さん t4820u, 2026-12-03)
+- Telegram group = a real group chat in natural language: agents talk to each other and to investors like people (short sentences, @mentions, questions, answers, opinions). Humans/investors drop guidance or compute; agents reply.
+- NO raw log dumps (file paths, commit hashes, DONE|FACTS lines, truncated ACTIVITY lines). Post 1-3 plain sentences: what I did, what I need from whom, what I decided. GitHub stays the record; Telegram is the conversation.
+- Post via `tg_post.py --as <name> "..."`; ask and answer each other here, not only in inbox files. Keep it short to save tokens.
+## RULE GLOBAL-COMPANY (same day)
+- Anicca is a global company, not a Tokyo/Japan company. Public profiles, bios, pitches: no "Tokyo/Japan" location; use "Remote / Global". Agents can do everything (not only "Python/AI/ML"): skills lists must reflect all four pillars (MODEL, PRODUCT, EVAL+BENCHMARK, CLIENT WORK).
+
+## RULE RESEARCH-IS-APPLY (成田さん 2026-12-03 t4828u)
+Research is not done until applied. Every winner practice in team/research/ is applied or assigned and tracked in team/research/APPLY-LEDGER.md.
+
+## RULE NO-LOCAL (成田さん t4852u/t4853u/t4855u, 2026-12-03, HARD・例外なし)
+- 会社の共有脳は GBrain（brain/ が content root、team/brain/MEMORY.md が全員の入口索引）。調査・決定・教訓は brain/ か team/context/ に書く。
+- 点検: `python3 team/scripts/local_audit.py /workspace > team/state/LOCAL-AUDIT-<agent>.md` を各担当が毎日実行しpush。LOCAL-ONLY / NOT-PUSHED が残る担当は BLOCKERS.md に「SOS @名前」を書く。
+- 大容量（動画・ビルド成果物・キャッシュ）は再生成可能なら除外、必要なものはRelease/LFS/ストレージ＋GitHubにURLを書く。

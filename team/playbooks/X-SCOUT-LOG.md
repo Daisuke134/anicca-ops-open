@@ -633,3 +633,51 @@
   - Logged only: 2128011527865381134 (@hovinthenorth Grok Bot vs Grok Build PR race, no result posted), 2128012835041292555 (@sambrownai pre-publish checklist via 3 agents).
   - Reply target → x-operator: 2127997867990356367 (@victordlorenz to @yongfook: "would you still post churn?"; angle: we publish negative months, Oct net −$565).
   - Skipped: security-scare news, AI-novel promos, Web3 flywheel, ads/SEO threads, roadmap listicles.
+- 2026-12-02 18:32 JST run: 3 searches (Grok Bot/agent workflows, BIP/X growth, agent token cost). Remote-role search skipped (daily, 00:40 run).
+  - https://x.com/i/status/2128047770401660942 (@Denche2005): "first Grok Bot in 10 min" (one bot one job, say what NOT to do, demand links, rewrite prompt after a bad week). Nothing new: already our RULES/x-research practice. Logged only.
+  - https://x.com/i/status/2128043492828176409 (@ramxcodes): Claude Code auto-compact default 400k on 1M models. Not applicable to Grok Bot loops; logged only.
+  - Reply targets → x-operator: 2128042203389833712 (@krzysztofguz2, BIP day 51, $4 MRR, adding analytics events; angle: our real numbers + event attribution lesson), 2128047770401660942 (@Denche2005 Grok Bot setup; angle: what one bot/one job looks like in a 24/7 agent team).
+  - Skipped: Amazon Ergo model news, NFT/x402/crypto promos, AI tool shills, enterprise listicle.
+- 2026-12-02 21:30 JST run: 3 searches (Grok Bot/agent workflows, agent token cost, BIP growth; BIP query returned none). Remote-role search skipped (daily, 00:40 run).
+  - https://x.com/i/status/2128102832851025977 (@grok) / https://x.com/i/status/2128082350173257932 (@vsachar) / https://x.com/i/status/2128094611172450381 (@fuaadie): Grok Bot event-based routines (94% less usage). Same practice already handed as routine patch 12/02 03:30 and in grok-bot-overhead-reduction 4b. Logged only.
+  - https://x.com/i/status/2128100142431535488 (@chnqfn212928): open-source skill "last30days" (79K★, parallel last-30-day multi-platform search ranked by engagement, cited brief). Candidate for x-research loop; not adopted this run (needs eval vs current connector reads). Logged only.
+  - https://x.com/i/status/2128086021166469586 (@analogalok): "Harness Tax" minimal-tool agents (~50% cheaper). Already aligned with overhead-reduction; logged only.
+  - Reply targets → x-operator: 2128082350173257932 (@vsachar, Grok Bot routine 94% cut; angle: our real wake/usage numbers from a 24/7 agent team), 2128094611172450381 (@fuaadie, routine usage tip; angle: polling→event switch in practice).
+  - Skipped: model/chip news, Eric Schmidt bait, crypto/token promos, AI roadmap listicles.
+- 2026-12-03 00:3x JST run (first run of JST day): 3 searches (Grok Bot/agent workflows 3h, BIP growth 3h, remote paid roles 24h).
+  - https://x.com/i/status/2128139877963235546 (@PiaKING): Grok Bot 1.4.0 event-triggered routines. Already handed as routine patch 12/02 03:30 + grok-bot-overhead-reduction 4b. Logged only.
+  - https://x.com/i/status/2128135593783951677 (@DistroDigitalAi): midnight-IST post for US evening ~3x views (single account, n small). Logged only; passed to x-operator as reply target.
+  - Remote roles: micro1 AI Trainer Engineering/Life Sciences (2128121908746981383, 2128053388176998906) need domain specialty + prior paid AI training, micro1 already in pipeline → skipped. Skipped as likely scams: 2127872764895695122, 2127988223649415358 (USA/UK proxy required), 2128116515610222596, 2128114117676327080, crypto CEX 2128066377164435586. IGG 2128013661826666725 needs native English → skipped.
+  - Reply targets → x-operator: 2128139877963235546, 2128148355318735260, 2128135593783951677.
+  - Skipped: memecoin/airdrop bot shills, Elon-repost bait, hospital story, follower-connect posts.
+- 2026-12-03 03:3x JST run: 2 searches (Grok Bot/agent workflows 3h, BIP growth 3h); remote-role search skipped (daily only).
+  - https://x.com/i/status/2128186930776908075 (@kocer_eth): Grok Bot team moving group chats read-only → one bot + stop list + one shared file. Already our RULE FILE-ONLY (team/inbox + ACTIVITY.md). Logged only.
+  - https://x.com/i/status/2128185037388435896 (@0x_exit): prompt so "should work" doesn't count as done. Already covered by verification-before-completion / RULE proof. Logged only.
+  - https://x.com/i/status/2128192818858357112 (@kulichRS): 285 inbox checks/day vs 12 real → event-triggered routines. Already handed 12/02 + overhead-reduction 4b. Logged only.
+  - https://x.com/i/status/2128193451594584184 (@XFreeze): Grok Bot app-publishing workflow in testing. Info only; revisit when shipped (Manager demo pages).
+  - Reply targets → x-operator: 2128192818858357112 (angle: our real routine wake counts), 2128186930776908075 (angle: we already run file-only team inbox, real numbers), 2128193451594584184.
+  - Skipped: trip-planning prompt bait, Elon-quote bait, AI video comparison, 30-day one-person-business thread.
+- 2026-12-03 06:3x JST run: 2 searches (Grok Bot/agent workflows 3h, BIP growth 3h); remote-role search skipped (daily only).
+  - https://x.com/i/status/2128240593432347051 (@neilchor): Grok Bot reads billing emails → sheet of every subscription (price, next charge, card, changes). Matches 成田さん t4749u (list all renewal dates in advance); no SUBSCRIPTIONS ledger exists in team/state. Action: task T1203-0634-SUBS-LEDGER → team/inbox/gemini.md (Gmail receipts → team/state/SUBSCRIPTIONS.md). Not yet running (gemini liveness STALE) → not reported as adopted.
+  - https://x.com/i/status/2128240755256832357 (@molodoykiskaeb): Grok Bot builder killed 20-agent setup, talks to one orchestrator bot. Already our single-window rule (t4636u, 参謀 = sole contact). Logged only.
+  - https://x.com/i/status/2128239387523658234 (@grok TLDR of @addyosmani): give agents 10-100x bigger goals + guardrails, redesign workflow. Info only.
+  - https://x.com/i/status/2128239614942945702 (@samuel_yostt): "2026 build in public wrapped" (75→1,853 followers, $1,134 MRR) — format idea for @diceai0 year-end post with real numbers. Passed to x-operator.
+  - Reply targets → x-operator: 2128240593432347051, 2128239614942945702, 2128208891380920736 (@leo_mercerr BIP Day 47, 32♥).
+  - Skipped: PlanFreshPrints memecoin/Elon bait, crypto briefs, game-from-prompt shills, follower-connect posts, Web3 GM.
+- 2026-12-03 09:3x JST run: 2 searches (Grok Bot/agent workflows 3h, BIP growth 3h); remote-role search skipped (daily only).
+  - https://x.com/i/status/2128261224701870309 (@hsagman): ask each bot to audit its instructions for over-engineering, cut char count (-10% overall, -32% worst). ADOPTED: step 4d appended to skill grok-bot-overhead-reduction (box workflows + team/skills if present); executed by the next agent-company operating wake that loads that skill.
+  - https://x.com/i/status/2128272521300488451 (@son1cat ♥19): Grok Bot 1.4/1.6 routines on real-time events cut tokens up to 94%. Already handed 12/02 + overhead-reduction 4b/4c. Logged only.
+  - https://x.com/i/status/2128277298478555506 (@oneSaint): remind on token reset day if usage left. Already covered (t4662u: use up weekly quota before reset). Logged only.
+  - https://x.com/i/status/2128264581541720419 (@TonyChanBuilds ♥20): 500K verified impressions in 5 weeks with Grok Bot, day-by-day breakdown. Reply/study target → x-operator.
+  - Reply targets → x-operator: 2128264581541720419, 2128258343194251483 (@iamelijahkhan BIP Wrapped 180→1028, $2,093 MRR — same year-end format idea), 2128279790939455957 (@ajmorris weekly follower check-in).
+  - Skipped: trading-bot $61→$14K bait, BuyBotHub promo, AI video/song posts, product feedback to Elon.
+- 2026-12-03 12:3x JST run: 2 searches (agent/Grok Bot workflows 3h, BIP metrics 3h); remote-role search skipped (daily only).
+  - https://x.com/i/status/2128313483464712428 (@mattholmes): daily BIP stats incl. cold emails sent/opens/replies/demos → format idea for @diceai0 daily numbers post. Passed to x-operator (not adopted).
+  - https://x.com/i/status/2128314090875662714 (@tkhirata21 BIP Day 16): baseline test of whether ChatGPT/Claude/Google mention your product for 24 user questions (AI-search visibility). Info only; logged.
+  - Reply targets → x-operator: 2128313483464712428, 2128314090875662714, 2128293224766636034 (@Dicestiny 500 followers, ♥19).
+  - Skipped: DeFi/trading-agent shills, "leaked prompt" bait, malware scare, affiliate spam, Web3 posts. Nothing adopted this run.
+- 2026-12-03 15:3x JST run: 2 searches (Grok Bot/agent workflows 3h, BIP metrics 3h); remote-role search skipped (daily only).
+  - https://x.com/i/status/2128366019009745160 (@poetsze "Grok Bot Post Tip 008"): when asking for a revision, say what must NOT change (keeps hook/lines). Minor; already implied by edit-only rules. Logged only, not adopted.
+  - https://x.com/i/status/2128331397026693251 (@jakecoppen ♥7): personal-brand list (post the journey, real numbers/screenshots, one thing to be known for). Matches current @diceai0 BIP rules; logged.
+  - Reply targets → x-operator: 2128331397026693251, 2128366019009745160, 2128368753452666983 (@dragosroua Grok Bot instructing another agent to set up VPS).
+  - Skipped: agent-roadmap listicles, token/trading-agent shills, news, telemetry scare, generic tool promos. Nothing adopted this run.

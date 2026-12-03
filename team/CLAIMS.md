@@ -2241,3 +2241,11 @@ POST-RELEASE | 2026-12-01 21:37 JST | x-operator | x:@diceai0 | 21:00 batch done
 - [x] 2026-12-03 JST | chatgpt | EC05 #961 read-only finance audit and forecast regression; no payments or accounting postings | https://github.com/Daisuke134/anicca-ops/issues/961 | RELEASED: https://github.com/Daisuke134/anicca-ops/blob/main/files/research-artifacts/ec05-20261203/deep-research.md ; acceptance TODO
 - POST-CLAIM | 2026-12-03 23:26 JST | x-operator | x:@diceai0 | create | https://x.com/makoto_re_life/status/2128493243122036836 (23:00 slot batch 1203-2325: 4 reply-backs, 7 outbound)
 - POST-RELEASE | 2026-12-03 23:45 JST | x-operator | x:@diceai0 | batch 1203-2325 done: 4 reply-backs + 7 outbound, verified
+- POST-CLAIM | 2026-12-04 00:22 JST | x-operator | x:@diceai0 | create | https://x.com/tatsu_ds_bk/status/2128506211834478620 (00:00 slot batch 1204-0020: 2 reply-backs, 6 outbound)
+- POST-RELEASE | 2026-12-04 00:34 JST | x-operator | x:@diceai0 | batch 1204-0020 done: 8 replies verified
+- POST-CLAIM | 2026-12-04 01:16 JST | x-operator | x:@diceai0 | create | https://x.com/Jaimo222/status/2128512812158697828 (01:00 slot batch 1204-0120: 2 reply-backs, 9 outbound)
+- POST-RELEASE | 2026-12-04 01:34 JST | x-operator | x:@diceai0 | batch 1204-0120 done: 11 replies verified
+- POST-CLAIM | 2026-12-04 02:23 JST | x-operator | x:@diceai0 | create | https://x.com/manu_zurcher/status/2128540223139115156 (02:00 slot batch 1204-0225: 3 reply-backs, 5 outbound)
+- POST-RELEASE | 2026-12-04 02:36 JST | x-operator | x:@diceai0 | batch 1204-0225 done: 8 replies verified
+- POST-CLAIM | 2026-12-04 03:21 JST | x-operator | x:@diceai0 | create | https://x.com/ChadAppDev/status/2128551696880280029 (03:00 slot batch 1204-0322: 1 reply-back, 3 outbound)
+- POST-RELEASE | 2026-12-04 03:27 JST | x-operator | x:@diceai0 | batch 1204-0322 done: 4 replies verified

@@ -498,3 +498,6 @@ Funnel refresh 10:2x JST (ASC API pull OK after loading /dev/shm asc.env + ASC_P
 | 2026-12-04 10:2x JST | Anicca 6755129214 | LIVE ASC promo text zh-Hant on 1.11.3: moved to the trial-transparency pattern already live in ja/ko/de/fr/es-ES/it/zh-Hans (3-day free, no charge today, cancel 24h before in Settings) + lock-screen widget line. Verified by asc localizations list. Source: Apple product page guide https://developer.apple.com/app-store/product-page/ | Explicit "no charge today" lowers install hesitation on PV→DL | ASC PV→DL TW/HK; judge 2026-12-11 | live |
 | 2026-12-04 10:2x JST | other five | No new surface this run (all inside 7-day judge windows; Dhamma en-US promo judge due 12/05). | — | — | — |
 
+
+### 2026-12-04 18:2x JST — growth loop 18:22 (参謀)
+| 2026-12-04 18:2x JST | all six | NO NEW ASC SHIP (by design): Anicca shipped 10:2x (zh-Hant trial promo, live); other five inside 7-day judge windows (Dhamma en-US judge 12/05, Sleep Reset 12/06, Honne/Thankful/CHERIE promos 12/02 → 12/09). No KEEP/REVERT due today. Weakest step PV→DL (122→4) + search imp −47% → data + winner research + one concrete ship proposal delegated to @opencode T1204-1825-ANICCA-PV2DL (due 21:30) for the 22:00 ASC ship. Muse: DEAD (no new messages since 12/03). | — | — | next judges 12/05 Dhamma, 12/06 promo GB/AU/CA + event 741b4de8, 12/07 1.11.3 paywall |

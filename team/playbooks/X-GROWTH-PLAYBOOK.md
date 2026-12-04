@@ -287,3 +287,11 @@ Read from https://github.com/xai-org/x-algorithm/blob/main/home-mixer/params/par
 - Before/after month-recap connect (R97, R98, R96): use dated real follower counts ("Nov 2: 869 -> today: N"). Never use revenue numbers.
 - Outbound replies: 60%+ under EN parents every run (J36: the JA indie-dev pool caps out; O27: EN connect 556 views vs JA 221-429).
 - The outbound block (17+) comes before reply-backs in every run; "thin pool" needs 3 logged searches.
+
+## 2026-12-04 07:2x JST update (X Operator hunter; 2+ sources agree; marketing/X-GROWTH-SOURCES.md R100-R105, H22, J37, A10, O28)
+- No reply-prompting or share-prompting imperatives anywhere (connect posts included): code A10 (safety annotator labels PromotesReplies / SpamHighRecall) + @TheAmazeX R100 + @TheRudra1008 R101. Keep one plain question; drop "drop it below". The 12-02 milestone wording below is changed accordingly: "1,9xx followers. 1xx away from 2,000. What are you building this week?" and still answer every reply within 60 min.
+- Visual and model slots are checked at the start of every run and posted before replies; a missed one is posted the next run with a blocker line if it cannot go (own data O28: 0 demo, 0 of 3 model items on 12/03 while replies ran).
+- Funnel numbers keep their noun from the file (impressions, page views, downloads); a wrong noun in public gets a correction self-reply next run (O28).
+- One click on Post, then read the profile before any resend (O28: identical double EN connect 12/03 20:25).
+- Confirmed: Day N scoreboard with zeros (R102 @xMattDemon 1,658 views from 548 followers), dated before/after recap (R103 @naometzger 3,467 views), milestone thank-you with the month's delta (J37, R105).
+

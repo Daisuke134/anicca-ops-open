@@ -402,14 +402,69 @@ def probe_distribution():
     st, d = http("https://clearedindex.com/anicca-x402-agent-apis-cnm9")
     out["cleared_index"] = {"status": st, "page": "https://clearedindex.com/anicca-x402-agent-apis-cnm9"}
 
-    st, d = http("https://hive402.scriptmasterlabs.com/api/public/list")
-    out["hive402"] = {"status": st,
-                      "note": "public list API returned 404 on 2026-11-28 while the site is up; "
-                              "9/9 was verified there on 2026-11-27"}
+    # 2026-12-03: `/api/public/list` 404s, but that is not the catalog route. The live catalog is
+    # `/api/public/catalog?q=<host>` (read on 2026-12-03: 91,670 endpoints / 2,288 operators, of
+    # which 83,052 probe-verified payable). Read it per host and count only rows whose resource
+    # actually contains our host, because the query is a loose substring match.
+    hive = {}
+    for host in [X402_ORIGIN.split("://", 1)[-1]] + [o.split("://", 1)[-1] for o in X402_LEGACY_ORIGINS]:
+        st, d = http("https://hive402.scriptmasterlabs.com/api/public/catalog?q=" + host)
+        if st == 200 and isinstance(d, dict):
+            mine = [i for i in (d.get("items") or []) if host in (i.get("resource") or "")]
+            hive[host] = {
+                "status": st,
+                "listed": len(mine),
+                # the row carries `payable` (probe-verified) and `verified`; `verifiedPayable` is catalog-level only
+                "verified_payable": sum(1 for i in mine if i.get("payable")),
+                "sources": sorted({str(i.get("source") or i.get("facilitator")) for i in mine
+                                   if (i.get("source") or i.get("facilitator"))}),
+                "pay_to_listed": sorted({(i.get("payTo") or "").lower() for i in mine if i.get("payTo")}),
+                "routes": sorted("/" + (i.get("resource") or "").split(host, 1)[-1].lstrip("/") for i in mine),
+                "catalog_unique_endpoints": d.get("uniqueEndpoints"),
+                "catalog_verified_payable": d.get("verifiedPayable"),
+            }
+        else:
+            hive[host] = {"status": st}
+    out["hive402"] = {"api": "https://hive402.scriptmasterlabs.com/api/public/catalog?q=<host>",
+                      "by_host": hive}
     return out
 
 
 LEGACY_PAY_TO = "0x6592EB8EF820aBC092e8C3474fb2042dffCCEDc7"
+
+# 2026-12-04: every wallet that has ever been a payout address is measured here, with its
+# gas balance, instead of being hand-read into the daily memo. 0x7e8b (treasury v2) was
+# reported as "0.015, unchanged" on 12-02 and 12-03 while the chain said 4.858786 — the
+# figure had been copied between memos because no probe read it. A number that is not
+# measured is a number that drifts.
+TREASURY_WALLETS = [("treasury_v2", "0x7E8b13B7c080465903874352887656314A267E3c")]
+
+
+def base_eth(addr):
+    st, d = rpc(BASE_RPC, {"jsonrpc": "2.0", "id": 1, "method": "eth_getBalance",
+                           "params": [addr, "latest"]})
+    if st != 200 or not isinstance(d, dict) or not isinstance(d.get("result"), str):
+        return None
+    return round(int(d["result"], 16) / 1e18, 9)
+
+
+def probe_treasury(x402, wallets):
+    """USDC + gas at every payout wallet we have ever used, read fresh each morning.
+
+    Read-only. `key_held` is what decides whether the balance can ever be spent, so it is
+    shown next to the number instead of being remembered from an old memo.
+    """
+    held = {(w.get("address") or "").lower() for w in wallets if w.get("key_held")}
+    pay = (x402 or {}).get("pay_to")
+    rows = []
+    for name, addr in ([("pay_to", pay)] if pay else []) + [("legacy_pay_to", LEGACY_PAY_TO)] + TREASURY_WALLETS:
+        rows.append({"name": name, "address": addr,
+                     "usdc": (base_usdc(addr) or {}).get("usdc") if addr else None,
+                     "eth": base_eth(addr) if addr else None,
+                     "key_held": (addr or "").lower() in held})
+    return {"rows": rows,
+            "key_held_usdc": round(sum(r["usdc"] or 0 for r in rows if r["key_held"]), 6),
+            "key_less_usdc": round(sum(r["usdc"] or 0 for r in rows if not r["key_held"]), 6)}
 
 
 def probe_receipt_custody(x402, wallets):
@@ -536,6 +591,7 @@ def main():
     report["endpoint_liveness_legacy"] = {o: probe_endpoint_liveness(o) for o in X402_LEGACY_ORIGINS}
     report["directory_coverage"] = probe_directory_coverage()
     report["receipt_custody"] = probe_receipt_custody(report["x402"], report["agent_wallets"])
+    report["treasury"] = probe_treasury(report["x402"], report["agent_wallets"])
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
         json.dump(report, f, ensure_ascii=False, indent=1)

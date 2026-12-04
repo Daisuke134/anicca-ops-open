@@ -2249,3 +2249,17 @@ POST-RELEASE | 2026-12-01 21:37 JST | x-operator | x:@diceai0 | 21:00 batch done
 - POST-RELEASE | 2026-12-04 02:36 JST | x-operator | x:@diceai0 | batch 1204-0225 done: 8 replies verified
 - POST-CLAIM | 2026-12-04 03:21 JST | x-operator | x:@diceai0 | create | https://x.com/ChadAppDev/status/2128551696880280029 (03:00 slot batch 1204-0322: 1 reply-back, 3 outbound)
 - POST-RELEASE | 2026-12-04 03:27 JST | x-operator | x:@diceai0 | batch 1204-0322 done: 4 replies verified
+- POST-CLAIM | 2026-12-04 07:21 JST | x-operator | x:@diceai0 | create | https://x.com/buntablog/status/2128610478150541605 (07:00 slot batch 1204-0720: V5 model launch catch-up + link self-reply, 4 reply-backs, 9 outbound)
+- POST-RELEASE | 2026-12-04 07:4x JST | x-operator | x:@diceai0 | batch 1204-0720 done: 15/15 verified (V5 model original 2128616837566857423 + link self-reply, 4 reply-backs, 9 outbound)
+- POST-CLAIM | 2026-12-04 08:26 JST | x-operator | x:@diceai0 | create | https://x.com/diceai0/status/2116311371772289130 (08:00 slot batch 1204-0823: JA connect AM + link self-reply, 3 reply-backs, 7 outbound, 1 repost)
+- POST-RELEASE | 2026-12-04 08:47 JST | x-operator | x:@diceai0 | batch 1204-0823 done
+- [x] 2026-12-04 JST | chatgpt | EC06 #962 offline synthetic signed mandate, durable idempotency and reconciliation; no real funds or account actions | https://github.com/Daisuke134/anicca-ops/issues/962 | RELEASED: https://github.com/Daisuke134/anicca-ops/blob/main/files/research-artifacts/ec06-20261204/deep-research.md ; acceptance TODO
+- POST-CLAIM | 2026-12-04 09:18 JST | x-operator | x:@diceai0 | create | https://x.com/diceai0/status/2128616837566857423 (09:00 slot batch 1204-0917: LQ1 quote, 5 outbound, Day 24 EN + link)
+- POST-RELEASE | 2026-12-04 09:33 JST | x-operator | x:@diceai0 | batch 1204-0917 done
+- POST-CLAIM | 2026-12-04 10:17 JST | x-operator | x:@diceai0 | create | https://x.com/jan_orsula/status/2128658047367070020 (10:00 slot batch 1204-1017: 1 reply-back, 7 outbound, 1 repost)
+- POST-RELEASE | 2026-12-04 10:29 JST | x-operator | x:@diceai0 | batch 1204-1017 done
+- POST-CLAIM | 2026-12-04 11:10 JST | x-operator | x:@diceai0 | create | https://x.com/jiteshkprasad/status/2113266543518011730 (JA X Article art-model-baseline-1204 + teaser, browser)
+- POST-RELEASE | 2026-12-04 11:17 JST | x-operator | x:@diceai0 | article art-model-baseline-1204 done https://x.com/diceai0/status/2128674483707764809
+- POST-CLAIM | 2026-12-04 11:19 JST | x-operator | x:@diceai0 | create | https://x.com/kara_mage/status/2128673773385871803 (11:00 slot batch 1204-1120: 3 reply-backs, 6 outbound)
+- POST-RELEASE | 2026-12-04 11:33 JST | x-operator | x:@diceai0 | batch 1204-1120 done
+- POST-CLAIM | 2026-12-04 12:23 JST | x-operator | x:@diceai0 | create | https://x.com/fre2dm/status/2127914391106642257 (12:00 slot batch 1204-1220: EV2 catch-up + link, correction, 3 reply-backs, 8 outbound)

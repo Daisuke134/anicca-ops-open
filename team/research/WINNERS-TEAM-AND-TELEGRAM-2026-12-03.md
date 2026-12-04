@@ -17,3 +17,8 @@
 
 ## Update 2026-12-03 15:15 JST: Telegram user-account route is closed for [redacted-phone]
 Telegram Web sends the login code only to an existing session of that number (no SMS/resend offered). BOARD.md 2026-11-01 already records that this number has an account owned by someone else (4 chats, 22 messages), so we do NOT try to enter or reset it. Per-agent bots via BotFather are therefore blocked until an agent-owned number exists (a new number must be a non-VoIP SMS number; Telegram often rejects VoIP). Until then: one bot (@AniccaLifeBot) with per-agent identity labels via tg_post.py --as <agent> and topics; delegation tags via tg_pull.py (opencode T1203-1530-TG-DELEGATE-TAG).
+
+## Update 2026-12-04 12:12 JST: official Telegram join-link check
+- Company-linked Life Manager materials point to the [Cloud Life Manager Telegram bot](https://t.me/LifeManagerBotbot?start=lp); Telegram identifies it as a bot start page, not a team/group invite.
+- A private inbox entry references a numeric group ID but provides no invitation URL or independent proof that it is an official, joinable group ([source](../inbox/gemini.md#L782)). Treat the reference as an unverified lead only. No verified Anicca group invitation was found in the accessible repository or public search.
+- No Telegram sign-in, group join, message, or account change was made. To join, the missing item is a verified official group invite (or an owner-confirmed join method for the exact group); a private group would also require an authorized Telegram session. The non-team-owned number mentioned in the prior update remains unused.

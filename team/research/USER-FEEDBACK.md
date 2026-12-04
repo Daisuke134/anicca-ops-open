@@ -238,3 +238,16 @@ Nothing shipped this run → 0 told-user. APP-WINNERS skipped (cheap run). LOOP-
 | 2026-12-03 11:25 | https://x.com/needs_digger/status/2128314554325303480 | @needs_digger | Anicca | 「ロック画面に一言表示するという、日常生活に自然に溶け込むアイデアが素敵です」 | praise | logged |
 
 T1202-FB-SHOT1-PPO follow-up (参謀, 12/03 11:41 JST): live EN PPO d7ffa0d7 STOPPED via ASC API (ran 2026-11-13 05:31 → 12-03 11:41 JST). JA PPO 4325e80f-0c69-42cb-9e40-16715f4c05f0 created (treatment 0d4a32ec, ja localization fc26a9dc), but screenshot upload to Apple object storage failed twice from this box ("network connection" on PUT) → re-run `launch-ja-ppo.sh launch` handed to @gemini T1203-FB-JA-PPO-UPLOAD. Thank-you replies (6 HOLD-PPO rows in X-QUEUE) stay on hold until SUBMITTED.
+
+
+### 2026-12-04 11:4x JST feedback-loop run (X mentions 12/03 11:43–12/04 11:38 JST: 94 non-own, @selawmqt 0; App Store RSS jp+us 6 ids: 0 new reviews — 6th empty run in a row)
+| date (JST) | source | user | app | quote | category | status |
+|---|---|---|---|---|---|---|
+| 2026-12-04 07:30 | https://x.com/overeem_vince/status/2128618025825845722 | @overeem_vince | Anicca | "getting the lock screen into the japanese subtitle could be a big one too, since that's what people read before they even look at the screenshots" | feature (ASO JA subtitle) | assigned @gemini T1204-FB-JA-SUBTITLE (backup @opencode) |
+| 2026-12-03 22:39 | https://x.com/Garcialorca/status/2128484316233544102 | @Garcialorca | Anicca | "Let people try the app first and only ask for an account when it gives them something back, like sync. Every screen before the value is a leak." | feature (onboarding) | logged → folded into T1204-FB-JA-SUBTITLE audit (count pre-value screens, no claims until measured) |
+| 2026-12-03 14:32 / 2026-12-04 05:41 | https://x.com/RicaV42/status/2128361125142212982 (+ thomasspointl 2128590498428260674) | @RicaV42 | Anicca | "do you write the lines yourself or do users send them in?" | confusion (content source) | dup of @NewSwiftDev 12/03 → @x-operator T1204-FB-ANSWERS |
+| 2026-12-04 01:01 / 03:05 | https://x.com/DipojjalC/status/2128519960888500267 (+ 2128551197413917142) | @DipojjalC | Anicca | "How are you measuring retention without them [streaks]?" | confusion (metrics) | @x-operator T1204-FB-ANSWERS (real numbers only) |
+| 2026-12-03 12:21 | https://x.com/officialcsesc/status/2128328711439098264 | @officialcsesc | Anicca | "What's been the biggest winner in your A/B tests so far?" | confusion (PPO result) | dup of @queserasera_012 → answer after EN PPO d7ffa0d7 result read |
+| 2026-12-03 20:09 / 2026-12-04 05:41 | https://x.com/_w6v6w_/status/2128446458248761736 (+ nikaskn, aakashpawar1999, casabusano, first10dev) | @_w6v6w_ | Anicca | 「ロック画面にやさしい一言が届く発想、しんどい日にこそ刺さりそう」 | praise | logged |
+
+JA PPO 4325e80f: no SUBMITTED line yet in ACTIVITY (@gemini COOLDOWN) → 6 HOLD-PPO thank-you rows stay on hold. Nothing shipped this run → 0 told-user. APP-WINNERS skipped (cheap run). LOOP-ROI: App Store reviews empty 6 runs in a row — stays a 12-call RSS curl.

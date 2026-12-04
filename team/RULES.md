@@ -1313,3 +1313,19 @@ Research is not done until applied. Every winner practice in team/research/ is a
 - 会社の共有脳は GBrain（brain/ が content root、team/brain/MEMORY.md が全員の入口索引）。調査・決定・教訓は brain/ か team/context/ に書く。
 - 点検: `python3 team/scripts/local_audit.py /workspace > team/state/LOCAL-AUDIT-<agent>.md` を各担当が毎日実行しpush。LOCAL-ONLY / NOT-PUSHED が残る担当は BLOCKERS.md に「SOS @名前」を書く。
 - 大容量（動画・ビルド成果物・キャッシュ）は再生成可能なら除外、必要なものはRelease/LFS/ストレージ＋GitHubにURLを書く。
+
+## RULE NO-STAFF-BOX-DEPENDENCY (2026-12-04 10:51 JST、オーナー指示 12/4 10:49 JST「箱に頼るのをやめて。誰も箱に頼らないように」)
+- 誰も参謀box（Grok箱）に依存しない。待たない・エスカレーションしない・仕事を通さない。箱に頼んでいた作業は、自分の担当範囲で自分でやるか稼働中の別担当へ回す（稼働は worker_liveness.py）。
+- 参謀が持つデータの在庫は docs/data/STAFF-BOX-INVENTORY-2026-12-04.md。GitHub未保管のものは下のタスクで各ワーカーが GitHub（anicca-ops、大きければ Drive）へ移す。認証情報・生LINE本文は移さない（名前と所在のみ、#1365）。
+
+## RULE WINNER-WAY（2026-12-04 10:53 JST、成田さん t4881u/t4882u 12/4 10:52 JST）
+- 基準は「成田さんのやり方」でも「参謀のやり方」でもなく、勝者のやり方だけ。成田さんの指示も鵜呑みにせず、勝者（X・Web上の既知の勝者）が実際にどうやっているかを出典付きで調べ、その通りに適用して、自分たちが勝者になる。調べる→適用する→公開ベンチ・実測で効いたか確認する、がゲームの全部。
+- 「了解、そうします」と指示を復唱して終わらない。毎回、(1)勝者は何をしているか、(2)当社は今どこか（実測値）、(3)差を埋める適用、を team/ に残す。勝者との差は自社スコア（team/benchmark/latest.json、12/3時点 30.6/100）と公開ベンチ（team/benchmark/PUBLIC-RANK.md、T1204-1100-PUBLIC-RANK）で毎日追う。
+- 調べた勝者の型は team/research/ の各ファイルに「適用済み/未適用」を付けて追う（Lauren Tan型は5項目すべて未完）。
+
+## RULE EXTERNAL-EVAL-ONLY（2026-12-04 10:53 JST、成田さん t4883u 12/4 10:53 JST）
+- 公開ベンチに当社を実際に走らせる／登録できない項目は UNMEASURED と書く。値を作らない。順位は出典リンク付きの実際の公開リーダーボードの値だけ。
+- 成果物: team/benchmark/PUBLIC-RANK.md（ベンチ名・当社値・首位値・差・提出状況・出典）を毎日更新。担当 T1204-1100-PUBLIC-RANK。
+
+## RULE NO-FALSE-REFERENCE（2026-12-04 12:15 JST、参謀。12/4 Sakana推薦者の件で発生）
+- 推薦者・リファレンス・身元照会に、事実でない関係・経歴・期間を書かせない／答えさせない。家族を「仕事仲間」と偽らせない。所属・職種・期間を作らない。

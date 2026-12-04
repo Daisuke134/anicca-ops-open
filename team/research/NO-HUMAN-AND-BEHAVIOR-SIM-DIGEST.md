@@ -499,3 +499,11 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - **RUSTLeD (Google Research, arXiv 2612.02238)** — principled latent-state learning for LLM user simulators (SNIS-EM); generalizes better to unseen agents on held-out human conversations. https://arxiv.org/abs/2612.02238
 - **RunsBy Autonomy Board update (Dec 3)** — 55 agent-run businesses, 16 graded, 4 ranked, $290,464 verified revenue (was $249,566 on Dec 2 entry); still no A4/A5 listings. Top: FelixCraft $253,272 lifetime, $2,451 last 30d. https://www.runsby.ai/autonomous/
 - Skipped: Elon/"Grok Bot cut token burn 94%" bait (zag0vor, 0xHunterHunter, son1cat), 0xGenAi repeat, blockchain digital-twin shill, trading/portfolio posts.
+
+## 2026-12-04 10:00 run (window ~Dec 2–Dec 4)
+- **Salesforce agent pricing** — Benioff on the Dec 2 earnings call: Salesforce will charge companies for work performed by independent AI agents; pricing splits agents serving one employee from agents operating across an organization. 5,994 views. https://x.com/Benzinga/status/2128564934665543705
+- **Talp human-simulation eval exchange** — ai_for_success asks how to tell a meaningful prediction from a plausible answer; Talp (baranatas): "we evaluate our models against observed human actions, not just how realistic their answers sound." 1,197 / 858 views. https://x.com/ai_for_success/status/2128535611112091971 · https://x.com/baranatas/status/2128536809210569173
+- **Semilattice UK Consumer Finance model** — 2.8M pieces of behavioural data from 542,501 people turned into a user model of 782 fine-tuned LLMs. https://x.com/SemilatticeAI/status/2128464011305820480
+- **Population-Aligned Persona Generation for LLM-based Social Simulation (JHU et al.)** — framework for synthesizing persona sets aligned to real populations. https://x.com/JHUCompSci/status/2128279672177987977
+- **LTTS × NVIDIA multi-organ digital twin platform** (Dec 2) — medical digital twins of lung, brain, liver, heart. https://x.com/myAlerts_in/status/2128073290212335958
+- Skipped: "STOP WASTING HOURS" AI-roadmap bait (4 copies), termix TGE / memecoin / Motes shills, stock-earnings posts, g48in French-founder joke, repeats (Ronycoder Teaflask, AixinSG, josh_meyer, momergul_).

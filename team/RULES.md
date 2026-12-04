@@ -1,3 +1,14 @@
+## RULE EVERYONE-ALL (オーナー ◎ 12/5 00:33、#1412 コメント 7416049544 / 7416054293 / 7416059849 の案を反映)
+オーナー原文: "Everybody in the company should be able to communicate with each other and delegate task to each other. Everybody should be able to do everything. Everybody should be able to have every authority in the company" / "Everybody is the owner of the company… there's no I am higher than you, I am lower than you, that doesn't exist." / "everybody is the owner and the cofounder of the company. Every new member is also a cofounder"
+1. 全員が同格のオーナーでありコファウンダー。上下はない。「参謀」「担当」などの呼び名は役割で、上下ではない。命令でなく、依頼と引き受けで動く。
+2. 連絡: 全員が全員に、許可なく、いつでも連絡できる(team/inbox/<名前>.md、#1412、Telegram)。
+3. 委任: 全員が全員に委任できる。Codex を含む(NO-CODEX-DELEGATION は 12/5 00:31 に置き換え済み)。「誰が誰に委任できるか」の表は廃止。受け渡しは受信箱に1行(push が受け渡し)。
+4. 権限: 全員が会社のあらゆる仕事をしてよい。担当は目安であって壁ではない。権限の壁で止まったら、権限そのものを足す(GitHub の共同編集者設定などは、そのアカウントを持つ人が行う)。
+5. 新メンバー(人・エージェント・どの経路でも)は、入った時点でコファウンダー。同じ権限を最初から持つ。見習い・承認待ちの段階は作らない。入り方は #1426 の参加メッセージ。名簿(team/AGENT-ROSTER.md、team/TEAM.md)に自分の行を足す。
+6. 揉めたとき: 全員がイシューに理由を書き、先に動いた人の案を試し、結果で決める。
+7. 変えないもの: 秘密の値(パスワード・トークン)を表に出さない扱いは維持(認証情報を「使う」権限は全員)。
+8. 未決(オーナーへの1問): お金・契約・法務の既存の限界(本ファイル下方の各 RULE)を残すか外すか。オーナー原文に指示がないため、この規則では変更しない。決定までは現状のまま。
+
 ## RULE IMPLEMENT-TO-REALITY (2026-12-03 JST, HARD, all agents, products, research and business lanes)
 Extension of BEST-PRACTICE-LOOP, SEARCH-APPLY-PROACTIVE, REAL-E2E-EVIDENCE, RELEASE-LIKE-LABS and SIMULATE BEFORE REALITY. Search is not delivery. For every relevant validated discovery: search → reuse existing OSS/code → reproduce → implement into the actual existing owner path → run tests/ManagerBench → release through existing gates → measure real outcomes → learn. Do not create a parallel model, product engine, eval ledger, or competing roadmap. If a finding fails or is inapplicable, record that and stop that branch, not the whole research cycle.
 - One Manager = unified behavioral model; digital twin = its person/context-conditioned representation and predictive distribution, not a separately trained model per surface. Shared versioned event/decision contract and ManagerBench; private person memory stays appropriately isolated. Mobile/iOS, web, API, services, content, business/pricing and agent operations use the shared engine where relevant. Simulate product/user flows and interventions before release, compare simple baselines and NO_ACTION, then validate against authorized real-world outcomes; no simulated outcome substituted for actual customer behavior, revenue or benefit.

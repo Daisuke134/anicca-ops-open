@@ -2288,3 +2288,15 @@ POST-RELEASE | 2026-12-01 21:37 JST | x-operator | x:@diceai0 | 21:00 batch done
 - POST-CLAIM | 2026-12-04 22:20 JST | x-operator | x:@diceai0 | create | https://x.com/heman10x/status/2101094328370155921 (22:00 slot batch 1204-2219: MP4 v1 card + link, 3 reply-backs, 4 outbound, 1 repost)
 - POST-CLAIM | 2026-12-04 23:22 JST | x-operator | x:@diceai0 | create | https://x.com/IamMLeclercq/status/2128843776974291375 (23:00 slot batch 1204-2316: 5 reply-backs, 5 outbound, 1 quote, 2 reposts)
 - POST-CLAIM | 2026-12-05 00:3x JST | x-operator | x:@diceai0 | create | https://x.com/masaca_dApps/status/2128871756777808332 (00:00 slot batch 1205-0025: 5 reply-backs, 7 outbound, 1 quote, 2 reposts)
+- POST-RELEASE | 2026-12-05 00:47 JST | x-operator | x:@diceai0 | batch 1205-0025 done
+- POST-CLAIM | 2026-12-05 01:24 JST | x-operator | x:@diceai0 | create | https://x.com/UsaRonnie/status/2128871968233697423 (01:00 slot batch 1205-0121: Day 25 EN + link, 9 reply-backs, 9 outbound, 2 reposts)
+- POST-RELEASE | 2026-12-05 01:57 JST | x-operator | x:@diceai0 | batch 1205-0121 done
+- POST-CLAIM | 2026-12-05 02:21 JST | x-operator | x:@diceai0 | create | https://x.com/MTLFORBRKFST/status/2128895129377222829 (02:00 slot batch 1205-0221: 6 reply-backs, 8 outbound, 1 quote, 2 reposts)
+- POST-RELEASE | 2026-12-05 02:48 JST | x-operator | x:@diceai0 | batch 1205-0221 done
+- POST-CLAIM | 2026-12-05 03:18 JST | x-operator | x:@diceai0 | create | https://x.com/PaulSolt/status/2128908001503281378 (03:00 slot batch 1205-0321: 6 reply-backs, 7 outbound, 1 quote, 2 reposts)
+- POST-RELEASE | 2026-12-05 03:44 JST | x-operator | x:@diceai0 | batch 1205-0321 done
+- POST-CLAIM | 2026-12-05 04:18 JST | x-operator | x:@diceai0 | create | https://x.com/GregorySchier/status/2128918706113884389 (04:00 slot batch 1205-0421: 3 reply-backs, 5 outbound, 1 quote, 2 reposts)
+- 2026-12-05 04:35 JST POST-RELEASE x-operator @diceai0 batch 1205-0421
+- 2026-12-05 05:24 JST POST-CLAIM x-operator @diceai0 batch 1205-0521 (8 replies, 2 reposts)
+- 2026-12-05 05:33 JST POST-RELEASE x-operator @diceai0 batch 1205-0521
+- 2026-12-05 06:25 JST POST-CLAIM x-operator @diceai0 batch 1205-0621 (2 reply-backs, 7 replies, 1 quote, 2 reposts)

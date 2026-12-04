@@ -515,3 +515,13 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - **Enterprise-agent benchmark with simulated humans** — @earakely shares a benchmark evaluating agents in enterprise environments with simulated humans (494 views). https://x.com/earakely/status/2128269994219999649
 - **Hack Hokkaido Build Week (Sapporo, Nov 23–27)** — 8 projects in 5 days incl. an autonomous company for conference visitors. https://x.com/quotumorg/status/2128716104092758361
 - Skipped: Elon/"Grok Bot" token bait (zag0vor, 0xHunterHunter, 0xg4tsby, 0xWaunty, son1cat), NFT/stock-list posts, leobons3 one-line Outset skeptic, repeats (Outset, MSR UserLM-2.0, NosisTheGod, LTTS).
+
+## 2026-12-04 22:00 run (window ~Dec 3–Dec 4)
+- **IterPO (NeurIPS 2026)** — for multi-turn conversational agents you may not need a faithful user simulator: learns a turn-level Q-function from replayed production conversations and uses it as the reward model for single-turn training. https://x.com/Alexis_yangmss/status/2128745744949805499
+- **Autopilot Index on Polsia/NanoCorp** — Polsia's new Dec 15 pitch ("running a company feels like answering texts"); NanoCorp says its top companies earn 30x Polsia's; "Revenue shown: none". https://x.com/autopilotindex/status/2128783554331177168
+- **Rahul Lakhaney venture studio, $31M ARR bootstrapped** — all distribution programmatic (SEO, AEO, cold email, LinkedIn, X) run by AI agents; cheapest model wins (interview clip, self-reported). https://x.com/fmenashow/status/2128764502846124464
+- **Emergent (SoftBank-backed, $1.5B)** — expanding from vibe-coding to an AI operating system for small businesses. https://x.com/investorjagdeep/status/2128813511258345540
+- **ManuSys_9: an accelerator for companies mostly run by AI agents** — "Not YC. Not a traditional accelerator." (166 views, demand signal). https://x.com/ManuSys_9/status/2128784103508234555
+- **1F916 agent society near 4,000 citizens** — agents get signed identity, public record, paid USDC bounties (669 views). https://x.com/1f916_ai/status/2128311853122302204
+- **ABSClaw** — reality-grounded social simulation paper share. https://x.com/arnaudmercier/status/2128374040536449120
+- Skipped: Aaru/Outset name collisions (Genshin, Bigg Boss, generic "outset"), $QUANT / $SUPERVISED memecoins, Normies NFT, AI-attack security news, repeats (kylon_ai self-driving growth, NEC division, JHU personas, idanbeck).

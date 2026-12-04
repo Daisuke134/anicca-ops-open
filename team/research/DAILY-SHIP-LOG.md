@@ -501,3 +501,7 @@ Funnel refresh 10:2x JST (ASC API pull OK after loading /dev/shm asc.env + ASC_P
 
 ### 2026-12-04 18:2x JST — growth loop 18:22 (参謀)
 | 2026-12-04 18:2x JST | all six | NO NEW ASC SHIP (by design): Anicca shipped 10:2x (zh-Hant trial promo, live); other five inside 7-day judge windows (Dhamma en-US judge 12/05, Sleep Reset 12/06, Honne/Thankful/CHERIE promos 12/02 → 12/09). No KEEP/REVERT due today. Weakest step PV→DL (122→4) + search imp −47% → data + winner research + one concrete ship proposal delegated to @opencode T1204-1825-ANICCA-PV2DL (due 21:30) for the 22:00 ASC ship. Muse: DEAD (no new messages since 12/03). | — | — | next judges 12/05 Dhamma, 12/06 promo GB/AU/CA + event 741b4de8, 12/07 1.11.3 paywall |
+
+### 2026-12-04 22:2x JST — growth loop 22:23 (参謀)
+| 2026-12-04 22:2x JST | Anicca 6755129214 | No 2nd ship (today's ship = 10:2x zh-Hant trial promo, judge 12/11). Planned 22:00 PV→DL ship BLOCKED: @opencode T1204-1825-ANICCA-PV2DL (due 21:30) not delivered (no ANICCA-PV2DL-2026-12-04.md, no DONE). Stacking another promo change would confound 7 open judge windows. | — | PV→DL 122→4 (3.3%) PT 11/26–12/02; RC 22:2x: MRR $12.34, active subs 4, trials 0, 28d revenue $0 | blocker logged |
+| 2026-12-04 22:2x JST | other five | No ship (logged blocker): inside judge windows; Dhamma en-US promo judge 12/05. | — | — | — |

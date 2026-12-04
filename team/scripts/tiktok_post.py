@@ -45,7 +45,9 @@ DEFAULT_CACHE_TTL = 300  # 5 min: 10-channel Team plan can evict channels quickl
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 API = "https://api.postiz.com/public/v1"
-OWNERS = os.path.join(ROOT, "team", "ACCOUNT-OWNERS.md")
+OWNERS = os.path.join(ROOT, "docs", "company-state", "ACCOUNT-OWNERS.md")
+if not os.path.exists(OWNERS):  # moved by #1365 (PR #1441); old path for stale checkouts
+    OWNERS = os.path.join(ROOT, "team", "ACCOUNT-OWNERS.md")
 GATE = os.path.join(HERE, "post-gate.py")
 LEDGER = os.path.join(ROOT, "team", "metrics", "tiktok-posts.jsonl")
 JST = dt.timezone(dt.timedelta(hours=9))

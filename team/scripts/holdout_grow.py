@@ -19,8 +19,14 @@ entries without one come from the already-curated metrics snapshot and are
 admitted on impressions alone.
 
 CPU only; then runs team/bench/holdout_null.py.
+
+Each emitted record also carries post_type ("original" / "reply" /
+"quote" / "retweet"), derived from the source record's
+referenced_tweets / in_reply_to fields when present, else "unknown".
+--originals-only keeps only records whose post_type is "original".
 """
 
+import argparse
 import json
 import subprocess
 import sys
@@ -55,9 +61,48 @@ def iter_source_posts(data):
                 yield str(pid) if pid is not None else "", post
 
 
-def main() -> None:
-    data = json.loads(METRICS.read_text(encoding="utf-8"))
+def _referenced_types(referenced_tweets):
+    """Normalise referenced_tweets into a set of type strings."""
+    types = set()
+    if isinstance(referenced_tweets, dict):
+        for key, value in referenced_tweets.items():
+            if isinstance(value, dict) and value.get("type"):
+                types.add(str(value["type"]))
+            else:
+                types.add(str(key))
+    elif isinstance(referenced_tweets, list):
+        for ref in referenced_tweets:
+            if isinstance(ref, dict):
+                types.add(str(ref.get("type", "")))
+            elif isinstance(ref, str):
+                types.add(ref)
+    return types
 
+
+def post_type(post: dict) -> str:
+    """Classify a source post as original/reply/quote/retweet/unknown."""
+    referenced_tweets = post.get("referenced_tweets")
+    has_reply_marker = any(
+        post.get(key)
+        for key in ("in_reply_to", "in_reply_to_status_id", "in_reply_to_user_id")
+    )
+    if referenced_tweets is None and not has_reply_marker:
+        return "unknown"
+
+    types = _referenced_types(referenced_tweets)
+    if has_reply_marker:
+        types.add("replied_to")
+
+    if types & {"retweeted", "retweet"}:
+        return "retweet"
+    if types & {"quoted", "quote"}:
+        return "quote"
+    if types & {"replied_to", "reply"}:
+        return "reply"
+    return "original"
+
+
+def build_records(data, originals_only: bool = False):
     records = []
     for pid, post in iter_source_posts(data):
         impressions = (
@@ -78,16 +123,35 @@ def main() -> None:
         else:
             created_at = ""
 
+        ptype = post_type(post)
+        if originals_only and ptype != "original":
+            continue
+
         records.append(
             {
                 "id": pid or str(post.get("id", "")),
                 "text": post.get("text") or post.get("full_text") or "",
                 "created_at": created_at,
                 "impressions": impressions,
+                "post_type": ptype,
             }
         )
 
     records.sort(key=lambda r: (r["created_at"], r["id"]))
+    return records
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--originals-only",
+        action="store_true",
+        help="keep only posts classified as original",
+    )
+    args = parser.parse_args()
+
+    data = json.loads(METRICS.read_text(encoding="utf-8"))
+    records = build_records(data, originals_only=args.originals_only)
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     with OUTPUT.open("w", encoding="utf-8") as fh:

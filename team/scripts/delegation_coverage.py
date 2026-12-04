@@ -4,7 +4,14 @@
 A task counts as real in-progress only if it is claimed ([~]) AND has fresh
 proof of activity (an ACTIVITY line naming the task id, or a claim timestamp,
 within FRESH_MIN minutes). A claimed box with no recent proof is stale, not
-progress. An unclaimed [ ] line is queued.
+progress. An unclaimed [ ] line whose task id has fresh ACTIVITY proof counts
+as in_progress_real too: work is demonstrably live and the claim line has not
+landed yet (coverage-metric finding, 2026-12-04 20:5x JST). An unclaimed [ ]
+line is queued.
+
+Timestamp convention: the team hedges minutes in shared files ("20:4x JST").
+The parser reads "MMx" as the decade midpoint (MM5, +/-5 min) instead of
+dropping the line, which made every hedged stamp invisible to the metric.
 
 This follows Linear (move to started, set a delegate, session stale after
 30 min without activity) and Factory/Anthropic/Cursor (verify artifacts and
@@ -29,13 +36,14 @@ FRESH_MIN = 30
 TASK_ID_RE = re.compile(r"\b(T\d{4}-[0-9A-Z][0-9A-Za-z-]*)\b")
 LINE_RE = re.compile(r"^-\s+\[([ xX~!])\]\s+(.*)$")
 ACT_RE = re.compile(
-    r"^-?\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})\s+JST\s+\|\s+([^|]+)\|\s+(\w+)\s+\|\s+(.*)$"
+    r"^-?\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d[x\d])\s+JST\s+\|\s+([^|]+)\|\s+(\w+)\s+\|\s+(.*)$"
 )
-CLAIM_TS_RE = re.compile(r"CLAIMED\s+\S+\s+(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})\s+JST")
+CLAIM_TS_RE = re.compile(r"CLAIMED\s+\S+\s+(\d{4}-\d{2}-\d{2}\s+\d{2}:\d[x\d])\s+JST")
 SUPERSEDED_RE = re.compile(r"\*\*SUPERSEDED\b")
 LIVE_INBOXES = (
     "command-code.md", "codex.md", "x-operator.md", "gemini.md",
     "opencode.md", "applications.md", "fucker.md", "muse.md",
+    "fo.md", "grok-sanbo.md",  # coverage-metric finding 2026-12-04 20:5x JST: these two live inboxes were never scanned
 )
 
 
@@ -47,9 +55,29 @@ def root_from(here: Path | None = None) -> Path:
     return Path.cwd()
 
 
+STAMP_RE = re.compile(r"(\d{4}-\d{2}-\d{2}\s+\d{2}:\d)(x|\d)(?=\s+JST)")
+
+
+def stamp_text(s: str) -> str | None:
+    """First JST timestamp on the line; a hedged minute ("20:4x") -> midpoint "20:45"."""
+    m = STAMP_RE.search(s)
+    if not m:
+        return None
+    return m.group(1) + ("5" if m.group(2) == "x" else m.group(2))
+
+
 def parse_ts(s: str) -> dt.datetime | None:
+    s = s.strip()
+    m = re.fullmatch(r"(\d{4}-\d{2}-\d{2})\s+(\d{2}):(\d)x", s)
+    if m:  # hedged minute ("20:4x") -> decade midpoint, +/-5 min
+        try:
+            return dt.datetime.strptime(
+                f"{m.group(1)} {m.group(2)}:{m.group(3)}5", "%Y-%m-%d %H:%M"
+            ).replace(tzinfo=JST)
+        except ValueError:
+            return None
     try:
-        return dt.datetime.strptime(s.strip(), "%Y-%m-%d %H:%M").replace(tzinfo=JST)
+        return dt.datetime.strptime(s, "%Y-%m-%d %H:%M").replace(tzinfo=JST)
     except ValueError:
         return None
 
@@ -61,16 +89,16 @@ def load_activity_times(text: str) -> dict[str, dt.datetime]:
         m = ACT_RE.match(raw)
         if not m:
             # looser: any line with a JST stamp and a task id
-            tm = re.search(r"(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})\s+JST", raw)
+            st = stamp_text(raw)
             tid = TASK_ID_RE.search(raw)
-            if tm and tid:
-                ts = parse_ts(tm.group(1))
+            if st and tid:
+                ts = parse_ts(st)
                 if ts:
                     prev = latest.get(tid.group(1))
                     if prev is None or ts > prev:
                         latest[tid.group(1)] = ts
             continue
-        ts = parse_ts(m.group(1))
+        ts = parse_ts(stamp_text(m.group(1)) or "")
         if not ts:
             continue
         for tid in TASK_ID_RE.findall(m.group(4) + " " + m.group(2)):
@@ -94,7 +122,7 @@ def iter_open_tasks(inbox_text: str, worker: str) -> list[dict]:
         tid_m = TASK_ID_RE.search(body)
         tid = tid_m.group(1) if tid_m else None
         claim = CLAIM_TS_RE.search(body)
-        claim_ts = parse_ts(claim.group(1)) if claim else None
+        claim_ts = parse_ts(stamp_text(claim.group(1)) or "") if claim else None
         out.append({
             "id": tid,
             "worker": worker,
@@ -117,6 +145,10 @@ def classify(task: dict, activity: dict[str, dt.datetime], now: dt.datetime) -> 
         if proof and proof >= fresh_cut:
             return "in_progress_real"
         return "stale_claimed"
+    if task["id"] and proof and proof >= fresh_cut:
+        # Unclaimed but provably live: the ACTIVITY line names the id inside the
+        # fresh window, so work is real and the claim line has not landed yet.
+        return "in_progress_real"
     if not task["has_owner_handle"]:
         return "unowned"
     return "queued_unclaimed"

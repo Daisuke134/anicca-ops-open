@@ -96,7 +96,11 @@ def fix_links(text, src_rel):
         return f"[{label}](https://github.com/Daisuke134/anicca-ops/blob/main/{path})"
     return re.sub(r"\[([^\]]*)\]\(([^)\s]+)\)", rep, text)
 
+_MOVED = {"team/COMPANY-ONE-LINER.md": "docs/company-state/COMPANY-ONE-LINER.md", "team/BIBLE.md": "docs/company-state/BIBLE.md", "team/ACCOUNT-OWNERS.md": "docs/company-state/ACCOUNT-OWNERS.md", "team/AGENT-ROSTER.md": "docs/company-state/AGENT-ROSTER.md"}  # moved by #1365 (PR #1441)
+
 def read(repo, rel):
+    if rel in _MOVED and os.path.exists(os.path.join(repo, _MOVED[rel])):
+        rel = _MOVED[rel]
     p = os.path.join(repo, rel)
     return open(p, encoding="utf-8").read() if os.path.exists(p) else None
 

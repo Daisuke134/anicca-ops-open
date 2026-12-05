@@ -326,7 +326,12 @@ def test_score_bias_correct_off_unchanged(tmp_path, monkeypatch):
     [(row, _)] = x_presim.score([dict(id='1', text=EN_TEXT)], 'acc', 'heuristic', 'x', write=False)
     assert row['backend'] == 'heuristic'
     raw = x_presim.aggregate(x_presim.heuristic_panel(EN_TEXT), 50.0, 'en')['pred_impr']
-    assert row['pred_impr'] == raw
+    # The presim panel is the residual arm; the default point estimate is the
+    # trailing median of the account's recent originals (50.0 with no metrics).
+    assert row['pred_impr_presim'] == raw
+    assert row['pred_impr'] == 50.0
+    assert row['presim_residual'] == pytest.approx(
+        math.log1p(raw) - math.log1p(50.0), abs=1e-3)
 
 
 def test_score_bias_correct_on(tmp_path, monkeypatch):
@@ -339,9 +344,11 @@ def test_score_bias_correct_on(tmp_path, monkeypatch):
     assert row['backend'] == 'heuristic+bc'
     raw = x_presim.aggregate(x_presim.heuristic_panel(EN_TEXT), 50.0, 'en')['pred_impr']
     expected = math.expm1(math.log1p(raw) - bias)
-    assert row['pred_impr'] == pytest.approx(expected, abs=0.2)
+    # bias correction applies to the presim residual arm, not the trailing-median default
+    assert row['pred_impr_presim'] == pytest.approx(expected, abs=0.2)
     # correction actually moved the prediction (bias is nonzero)
-    assert row['pred_impr'] != raw
+    assert row['pred_impr_presim'] != raw
+    assert row['pred_impr'] == 50.0
 
 
 # --- actual --posts-json -------------------------------------------------
@@ -687,7 +694,9 @@ def test_score_calibrated_offset_tags_and_shrinks(tmp_path, monkeypatch):
                                 write=False, calibrated_offset=1.0)
     assert row['backend'] == 'heuristic+cal'
     raw = x_presim.aggregate(x_presim.heuristic_panel(EN_TEXT), 50.0, 'en')['pred_impr']
-    assert row['pred_impr'] < raw
+    # the calibrated offset shrinks the presim residual arm; the default is the trailing median
+    assert row['pred_impr_presim'] < raw
+    assert row['pred_impr'] == 50.0
 
 
 def test_load_posts_file_plain_text(tmp_path):
@@ -751,3 +760,58 @@ def test_repo_calib_1201_offset_is_prereg_rounded():
         pytest.skip('calib-1201.json not present')
     off = x_presim.log_offset(x_presim.load_calib_rows(path))
     assert round(off, 4) == 1.0418
+
+
+# --- trailing-median default + presim residual (PRESIM baseline, T1205-1545) ---
+
+def test_trailing_median_missing_file_falls_back(tmp_path, monkeypatch):
+    monkeypatch.setattr(x_presim, 'METRICS', str(tmp_path / 'nope.csv'))
+    assert x_presim.trailing_median('anyaccount') == 50.0
+    assert x_presim.TRAILING_WINDOW == 20
+
+
+def test_trailing_median_no_qualifying_rows(tmp_path, monkeypatch):
+    csv_path = tmp_path / 'metrics.csv'
+    _write_metrics(csv_path, [
+        dict(account='acc1', format='reply', impressions='500', age_h='48'),
+        dict(account='acc1', format='post', impressions='900', age_h='1'),  # too young
+    ])
+    monkeypatch.setattr(x_presim, 'METRICS', str(csv_path))
+    assert x_presim.trailing_median('acc1') == 50.0
+
+
+def test_trailing_median_windows_to_last_20(tmp_path, monkeypatch):
+    import statistics
+    csv_path = tmp_path / 'metrics.csv'
+    # 30 chronological originals for acc1; only the last 20 count for the window.
+    rows = [dict(account='acc1', format='post', impressions=str(1000 + i), age_h='48')
+            for i in range(30)]
+    _write_metrics(csv_path, rows)
+    monkeypatch.setattr(x_presim, 'METRICS', str(csv_path))
+    last20 = [1000 + i for i in range(10, 30)]
+    assert x_presim.trailing_median('acc1') == pytest.approx(float(statistics.median(last20)))
+    # n=None means "all rows"
+    assert x_presim.trailing_median('acc1', n=None) == pytest.approx(
+        float(statistics.median([1000 + i for i in range(30)])))
+
+
+def test_trailing_median_differs_from_baseline_on_drift(tmp_path, monkeypatch):
+    csv_path = tmp_path / 'metrics.csv'
+    rows = [dict(account='acc1', format='post', impressions=str(v), age_h='48')
+            for v in [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 1000, 1100, 1200]]
+    _write_metrics(csv_path, rows)
+    monkeypatch.setattr(x_presim, 'METRICS', str(csv_path))
+    # last 4 = [100, 1000, 1100, 1200] -> median 1050 (recency pulls it far
+    # above the all-rows baseline of 70.0).
+    assert x_presim.trailing_median('acc1', n=4) == pytest.approx(1050.0)
+
+
+def test_presim_residual_sign_and_magnitude():
+    # presim above default -> positive residual; below -> negative; equal -> 0.
+    assert x_presim.presim_residual(100.0, 300.0) == pytest.approx(
+        math.log1p(300.0) - math.log1p(100.0))
+    assert x_presim.presim_residual(100.0, 300.0) > 0
+    assert x_presim.presim_residual(300.0, 100.0) < 0
+    assert x_presim.presim_residual(100.0, 100.0) == pytest.approx(0.0)
+    # non-positive inputs are clamped at 0 before log1p (no domain error)
+    assert x_presim.presim_residual(-5.0, 0.0) == pytest.approx(0.0)

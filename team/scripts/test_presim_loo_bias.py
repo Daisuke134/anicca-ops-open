@@ -91,3 +91,63 @@ def test_calib_loo_cli_missing_log(tmp_path):
     r = subprocess.run([sys.executable, SCRIPT, 'calib-loo'], capture_output=True, text=True, env=env)
     assert r.returncode == 0, r.stderr
     assert json.loads(r.stdout.strip()) == dict(n=0, mae_log=0.0, mae_log_loo=0.0)
+
+
+# --- calibration re-apply (CALIB-R3): the LOO offset must actually de-bias ---
+
+def _bias(rows):
+    return x_presim.log_offset([dict(pred_impr=p, actual_impr=a) for p, a in rows])
+
+
+def test_calib_loo_bias_offset_removes_systematic_overprediction():
+    # Every pair over-predicts by the same factor 10 -> offset == ln(10)-ish.
+    pairs = [(1000.0, 100.0), (2000.0, 200.0), (500.0, 50.0)]
+    res = x_presim.calib_loo_bias(pairs)
+    # LOO intercept correction removes almost all of the consistent bias.
+    assert res['n'] == 3
+    assert res['mae_log_loo'] < 0.05 * res['mae_log']
+
+    # Applying the full-sample log offset re-centres the residuals to ~0.
+    offset = _bias(pairs)
+    assert offset == pytest.approx(res['mae_log'], abs=1e-9)
+    cal = [(x_presim.apply_log_offset(p, offset), a) for p, a in pairs]
+    assert _bias(cal) == pytest.approx(0.0, abs=1e-9)
+
+
+def test_calib_loo_bias_zero_when_already_calibrated():
+    # pred == actual -> no bias, no LOO correction needed.
+    pairs = [(10.0, 10.0), (20.0, 20.0), (30.0, 30.0)]
+    res = x_presim.calib_loo_bias(pairs)
+    assert res['mae_log'] == pytest.approx(0.0, abs=1e-12)
+    assert res['mae_log_loo'] == pytest.approx(0.0, abs=1e-12)
+
+
+def test_calib_loo_bias_underprediction_offset_is_negative():
+    # Under-predictor (pred < actual everywhere) -> offset < 0, and applying it
+    # lifts the predictions toward the actuals.
+    pairs = [(10.0, 100.0), (20.0, 200.0)]
+    res = x_presim.calib_loo_bias(pairs)
+    offset = _bias(pairs)
+    assert offset < 0
+    # LOO correction shrinks the raw error (two pairs cannot remove it fully).
+    assert res['mae_log_loo'] < res['mae_log']
+    lifted = [x_presim.apply_log_offset(p, offset) for p, _ in pairs]
+    assert all(c > p for c, (p, _) in zip(lifted, pairs))
+
+
+def test_calib_loo_cli_reports_more_than_raw(tmp_path):
+    """The CLI must emit mae_log_loo alongside mae_log so a caller can see the gain."""
+    log_dir = tmp_path / 'team' / 'metrics'
+    log_dir.mkdir(parents=True)
+    log_path = log_dir / 'presim-log.csv'
+    with open(log_path, 'w', newline='', encoding='utf-8') as fh:
+        w = csv.DictWriter(fh, fieldnames=x_presim.FIELDS)
+        w.writeheader()
+        for p, a in [(1000, 100), (2000, 200), (500, 50)]:
+            w.writerow({'pred_impr': str(p), 'actual_impr': str(a), 'text_preview': 'x'})
+    env = dict(os.environ, ANICCA_OPS=str(tmp_path))
+    r = subprocess.run([sys.executable, SCRIPT, 'calib-loo'], capture_output=True, text=True, env=env)
+    assert r.returncode == 0, r.stderr
+    out = json.loads(r.stdout.strip().splitlines()[-1])
+    assert out['n'] == 3
+    assert out['mae_log_loo'] < out['mae_log']

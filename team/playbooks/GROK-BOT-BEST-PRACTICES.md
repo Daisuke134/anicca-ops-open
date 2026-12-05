@@ -55,3 +55,4 @@ Each entry: date, source, practice, what I changed, proof, effect (measured or U
 - 07:4x JST 12/04 no new practice (X gate skipped: weekly token usage 96.5%).
 
 - 2026-12-05 07:4x JST | source https://x.com/i/status/2128757451864318296 (author_id 1991513303018008580, 26 likes/11 bm; author self-report, no numbers) | practice: one command file per job with job/sources/schedule/output/never-alone; if the title needs 'and', split it | change: added COMMAND-FILE GATE to team/playbooks/ROUTINE-COMMAND-GATE.md (new or edited routine must name all 5 fields; '+'/'and' title = split or justify; split by editing, never by adding an overlapping routine) | proof: this file + ACTIVITY line | effect: UNKNOWN (no measurement yet). Gate also saw 2128938529564532796 (24/17, video self-report, not adopted).
+

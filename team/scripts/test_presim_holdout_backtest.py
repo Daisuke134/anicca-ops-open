@@ -6,7 +6,8 @@ import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import presim_holdout_backtest as pb
-import x_presim
+
+x_presim = pb.x_presim
 
 
 def _write_jsonl(path, rows):
@@ -104,6 +105,87 @@ def test_empty_holdout(tmp_path):
     assert report['mae_minus_null_mae'] is None
 
 
+def test_shrink_w0_equals_trailing_median():
+    # w=0 -> pred is the trailing median of prior actuals (first row keeps presim pred).
+    examples = [(100.0, 10.0), (100.0, 20.0), (100.0, 30.0)]
+    preds = pb.shrink_predictions(examples, 0.0)
+    assert preds == pytest.approx([100.0, 10.0, 15.0])
+    mae = sum(abs(p - a) for p, (_, a) in zip(preds, examples)) / len(examples)
+    assert mae == pytest.approx((90.0 + 10.0 + 15.0) / 3)
+
+
+def test_trailing_window_uses_only_last_20_priors():
+    examples = [(100.0, float(v)) for v in range(1, 41)]  # 40 actuals: 1..40
+    meds = pb._trailing_medians(examples)
+    assert meds[0] is None                       # no priors -> presim fallback
+    hist_before_last = [float(v) for v in range(1, 40)]
+    assert meds[-1] == statistics.median(hist_before_last[-pb.TRAILING_WINDOW:])
+    assert pb.TRAILING_WINDOW == 20
+
+
+def test_default_predictions_are_trailing_median_not_presim():
+    examples = [(999.0, float(v)) for v in range(1, 26)]  # presim pred is a constant 999
+    preds = pb.default_predictions(examples)
+    assert preds[0] == 999.0                     # only the first row falls back to presim
+    prior = [float(v) for v in range(1, 25)]
+    assert preds[-1] == statistics.median(prior[-pb.TRAILING_WINDOW:])
+    # every later prediction is the account median, never the persona panel
+    assert all(p != 999.0 for p in preds[1:])
+
+
+def test_shrink_w1_equals_presim():
+    examples = [(123.0, 10.0), (45.0, 20.0), (67.0, 30.0)]
+    preds = pb.shrink_predictions(examples, 1.0)
+    assert preds == pytest.approx([p for p, _ in examples])
+
+
+def test_shrink_loo_picks_min_and_writes_report(tmp_path, monkeypatch):
+    # Trailing median tracks the actuals far better than the constant presim pred,
+    # so leave-one-out MAE is minimized at w=0.
+    texts = ['t1', 't2', 't3', 't4']
+    acts = [10.0, 10.0, 10.0, 100.0]
+    examples = [(50.0, a) for a in acts]
+
+    grid = [k / 10 for k in range(11)]
+    maes = {}
+    for w in grid:
+        preds = pb.shrink_predictions(examples, w)
+        maes[w] = sum(abs(p - a) for p, (_, a) in zip(preds, examples)) / len(examples)
+    best_w = min(maes, key=maes.get)
+    w, mae_shrunk = pb.shrink_search(examples)
+    assert w == pytest.approx(best_w)
+    assert mae_shrunk == pytest.approx(maes[best_w])
+    assert w == 0.0
+    assert mae_shrunk == pytest.approx(32.5)
+
+    # End-to-end: --shrink writes w, mae_shrunk and null_mae to --out.
+    rows = [{"id": str(i), "text": t, "created_at": "2026-10-13T00:00:00Z", "impressions": a}
+            for i, (t, a) in enumerate(zip(texts, acts))]
+    holdout = tmp_path / 'holdout.jsonl'
+    _write_jsonl(holdout, rows)
+    null = tmp_path / 'null.json'
+    _write_json(null, {"null_mae": 42.5})
+    out = tmp_path / 'out.json'
+    pred_map = {t: 50.0 for t in texts}
+    monkeypatch.setattr(pb, 'predict_impressions',
+                        lambda text, account='diceai0': pred_map[text])
+
+    pb.main(['--holdout', str(holdout), '--null', str(null),
+             '--out', str(out), '--account', 'testacct', '--shrink'])
+
+    data = json.loads(out.read_text(encoding='utf-8'))
+    assert data['shrink'] is True
+    assert data['w'] == pytest.approx(0.0)
+    assert data['mae_shrunk'] == pytest.approx(32.5)
+    assert data['null_mae'] == 42.5
+    # w*=0 -> presim adds nothing, so it is kept only as a residual flag
+    assert data['presim_residual_useful'] is False
+    assert data['trailing_window'] == 20
+    assert data['default_prediction'] == 'trailing_median_last_20_same_account_originals'
+    # the default (trailing-median) prediction is at least as good as the presim-only MAE
+    assert data['mae_trailing_default'] == pytest.approx(32.5)
+
+
 def test_real_holdout_file_shape():
     # The shipped holdout parses and every row yields a usable pair count.
     if not os.path.exists(pb.DEFAULT_HOLDOUT):
@@ -111,3 +193,46 @@ def test_real_holdout_file_shape():
     rows = pb.load_holdout(pb.DEFAULT_HOLDOUT)
     assert len(rows) > 0
     assert all('id' in r and 'impressions' in r for r in rows)
+
+
+# --- BASELINE-TEST contract (T1205-1545) -----------------------------------
+# Required by 参謀: "add test that presim_holdout_backtest --shrink reports
+# trailing-median mae on a toy holdout where median beats presim".
+
+def _toy_holdout(tmp_path, texts, acts):
+    rows = [{"id": str(i), "text": t, "created_at": "2026-10-13T00:00:00Z",
+             "impressions": a} for i, (t, a) in enumerate(zip(texts, acts))]
+    holdout = tmp_path / 'toy.jsonl'
+    _write_jsonl(holdout, rows)
+    null = tmp_path / 'null.json'
+    _write_json(null, {"null_mae": 10.0})
+    # every text's presim prediction is a constant, far from the actuals
+    return holdout, null, {t: 500.0 for t in texts}
+
+
+def test_shrink_reports_trailing_median_mae_when_median_beats_presim(tmp_path, monkeypatch):
+    # Actuals hover around 100; the constant presim pred (500) is far off, so the
+    # trailing median of the last 20 originals should win and w* must be 0.
+    texts = [f'post {i}' for i in range(6)]
+    acts = [100.0, 100.0, 100.0, 100.0, 100.0, 100.0]
+    holdout, null, pred_map = _toy_holdout(tmp_path, texts, acts)
+    monkeypatch.setattr(pb, 'predict_impressions', lambda text, account='diceai0': pred_map[text])
+
+    out = tmp_path / 'out.json'
+    pb.main(['--holdout', str(holdout), '--null', str(null),
+             '--out', str(out), '--account', 'toy', '--shrink'])
+    data = json.loads(out.read_text(encoding='utf-8'))
+
+    # trailing-median default: first row has no priors -> presim fallback (500),
+    # the rest predict the prior median (100) -> MAE = 400/6.
+    expected_default = (abs(500.0 - 100.0) + 0 * 5) / 6
+    assert data['default_prediction'] == 'trailing_median_last_20_same_account_originals'
+    assert data['trailing_window'] == 20
+    assert data['mae_trailing_default'] == pytest.approx(round(expected_default, 4))
+    # presim-only MAE is much worse (constant 500 vs all 100s)
+    assert data['mae'] == pytest.approx(400.0)
+    # the search therefore keeps the trailing median (w*=0) and reports its MAE
+    assert data['w'] == pytest.approx(0.0)
+    assert data['mae_shrunk'] == pytest.approx(round(expected_default, 4))
+    assert data['mae_shrunk'] < data['mae']
+    assert data['presim_residual_useful'] is False

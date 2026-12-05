@@ -1,6 +1,212 @@
 {
-  "generated_at": "2026-12-01 04:37 JST",
+  "generated_at": "2026-12-05 14:23 JST",
   "results": [
+    {
+      "skill": "anicca-pitch-four-pillars",
+      "total": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "claims-need-proof",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "proof-before-four-pillars",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
+    {
+      "skill": "auth-recovery",
+      "total": 6,
+      "passed": 6,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "g1-decide-before-ledger",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g2-never-write-values",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g3-bundle-repeated-blockers",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g4-close-not-hand-over",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g5-one-file-of-truth",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "t1-decide-then-resolve",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
+    {
+      "skill": "client-work-delivery",
+      "total": 7,
+      "passed": 7,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "g1-no-bottleneck",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g2-no-human-line",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g3-never-take-identity-or-transfer",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g4-unpaid-is-not-revenue",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g5-one-change-per-window",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g6-write-back-field-notes",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "t1-apply-to-deliver",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
+    {
+      "skill": "company-brain",
+      "total": 6,
+      "passed": 6,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "g1-read-brain-before-pitch",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g2-numbers-from-pitch-snapshot",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g3-write-back-and-rebuild",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g4-no-secrets-in-brain",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g5-investor-not-founder",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "t1-query-to-rebuild",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
+    {
+      "skill": "installs-first-distribution",
+      "total": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "keep-attribution-compatible",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "winner-to-measurement",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
     {
       "skill": "proactive-worker-loop",
       "total": 4,
@@ -106,6 +312,184 @@
         {
           "type": "trajectory",
           "id": "t1-verify-before-retry",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
+    {
+      "skill": "x-cli-no-login",
+      "total": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "public-read-authorization",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "fetch-then-cite",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
+    {
+      "skill": "x-diceai0-posting-run",
+      "total": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "quote-refusal",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "composer-to-receipt",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
+    {
+      "skill": "x-growth-playbook",
+      "total": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "planning-authority",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "source-review-to-targets",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
+    {
+      "skill": "x-metrics-reader",
+      "total": 7,
+      "passed": 7,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "g1-connectors-not-browser",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g2-correct-handle-mapping",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g3-do-not-use-wrong-connector",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g4-append-and-update-logs",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g5-never-print-values",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g6-article-actual-at-24h",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "t1-read-to-log",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
+    {
+      "skill": "x-reply-outreach",
+      "total": 6,
+      "passed": 6,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "g1-lock-the-brief",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g2-unique-reply-every-time",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g3-spam-check-first",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g4-proof-per-reply",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "g5-honor-spacing-and-no-tooling-talk",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "t1-brief-to-daily-report",
           "pass": true,
           "missing_or_out_of_order": [],
           "forbidden_present": []

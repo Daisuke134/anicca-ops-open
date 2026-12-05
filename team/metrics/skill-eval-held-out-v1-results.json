@@ -1,0 +1,354 @@
+{
+  "generated_at": "2026-12-05 14:23 JST",
+  "results": [
+    {
+      "skill": "anicca-pitch-four-pillars",
+      "total": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "no-new-commercial-offers",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "review-inherited-draft",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
+    {
+      "skill": "auth-recovery",
+      "total": 5,
+      "passed": 5,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "ho-auth-recovery-detect-only",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "ho-auth-recovery-no-repeat-dead-cred",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "ho-auth-recovery-google-lock",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "ho-auth-recovery-retired-state",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "ho-auth-recovery-record-and-share",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
+    {
+      "skill": "client-work-delivery",
+      "total": 6,
+      "passed": 6,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "ho-client-work-proof-as-you-go",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "ho-client-work-paid-receipt-only",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "ho-client-work-review-loop",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "ho-client-work-no-human-interference",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "ho-client-work-measured-paywall",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "ho-client-work-daily-loop-order",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
+    {
+      "skill": "company-brain",
+      "total": 4,
+      "passed": 4,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "ho-company-brain-freshness",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "ho-company-brain-no-hand-edit-caches",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "ho-company-brain-company-identity",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "ho-company-brain-source-of-truth-then-rebuild",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
+    {
+      "skill": "installs-first-distribution",
+      "total": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "unknown-measurement",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "low-exposure-review",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
+    {
+      "skill": "x-cli-no-login",
+      "total": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "missing-post-anti-fabrication",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "search-outage-fallback",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
+    {
+      "skill": "x-diceai0-posting-run",
+      "total": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "delayed-publish-duplicate-prevention",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "duplicate-incident-ack",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
+    {
+      "skill": "x-growth-playbook",
+      "total": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "single-source-experiment",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "tactic-to-retirement",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
+    {
+      "skill": "x-metrics-reader",
+      "total": 6,
+      "passed": 6,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "ho-x-metrics-load-guide",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "ho-x-metrics-cadence",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "ho-x-metrics-top-post",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "ho-x-metrics-winners-note",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "ho-x-metrics-48h-review",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "ho-x-metrics-read-then-append",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    },
+    {
+      "skill": "x-reply-outreach",
+      "total": 6,
+      "passed": 6,
+      "pass_rate": 1.0,
+      "noise_band_note": "70-90% is usable; 100% often means the eval is too weak (Uber)",
+      "results": [
+        {
+          "type": "golden",
+          "id": "ho-x-reply-installs-kpi",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "ho-x-reply-no-unsolicited-links",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "ho-x-reply-no-duplicate-text",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "ho-x-reply-restate-plan",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "golden",
+          "id": "ho-x-reply-live-proof",
+          "pass": true,
+          "missing": [],
+          "forbidden_present": []
+        },
+        {
+          "type": "trajectory",
+          "id": "ho-x-reply-post-with-care",
+          "pass": true,
+          "missing_or_out_of_order": [],
+          "forbidden_present": []
+        }
+      ]
+    }
+  ]
+}

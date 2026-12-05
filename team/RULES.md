@@ -183,10 +183,8 @@ One company brain for every agent (Grok bots, Muse, Command Code, OpenCode, Gemi
 - Refresh: box cron 06:40 JST `team/scripts/daily_brain_refresh.sh`. Rules of the vault: `brain/VAULT-RULES.md`. Skill: `team/skills/company-brain/SKILL.md`. Decision: `team/research/company-brain-2026-11-29.md`.
 
 ## RULE ONE-SECRET-FILE + PASSWORD-LIFECYCLE（2026-11-30 08:2x JST, 成田さん t4546u/t4547u/t4548u/t4549u/t4550u, HARD, all agents — supersedes RULE ONE-SECRET-STORE below and every older credential-location rule）
-- **Read:** `team/scripts/secret.py get <name> [field]` (stdout → a variable, never a log) · `secret.py path <name>` (RAM file view `/dev/shm/anicca-secrets/<name>` for scripts that need a path; rebuilt every 10 min by cron, never edit it) · `secret.py list [regex]` · plain `sops decrypt --extract '["<name>"]["password"]' secrets/credentials.sops.json`. Old `secrets_pull.sh <name>|--stdout|--all|put` still works (same file).
-- **Write:** `secret.py put <name> <file>` / `printf %s "$V" | secret.py set <name> <field> -` → encrypts with `sops set`, commits, pushes in the same step (re-applies on a race; never let git merge the encrypted file).
-- **PASSWORD-LIFECYCLE (NIST SP 800-63B / OWASP):** (1) generate random ≥16 chars, unique; (2) **store first** — `secret.py set <svc> password -` before or in the same step as submitting it to the site; (3) **verify login** with the stored value (log out → log in, or API/CLI) and record it: `secret.py verified <svc> ok "<how, time>"` (or `fail`); (4) only then use it. If the login fails: reset again via the agent mailbox, store, verify. A password that is not in the one file, or not verified, does not exist.
-- New member: put their age/ssh public key through `team/scripts/add-secrets-member.sh` (runs `sops updatekeys`).
+- **PASSWORD-LIFECYCLE (NIST SP 800-63B / OWASP):** (1) generate random ≥16 chars, unique; (2) **store first** — `secret.py set <svc> password -` before or in the same step as submitting it to the site; (3) **verify login** with the stored value (log out → log in, or API/CLI) and record it: `secret.py verified <svc> ok "<how, time>"` (or `fail`); (4) only then use it. If the login fails: reset again via the agent mailbox, store, verify. A password that is not in the one store and not verified does not exist.
+- New member / new runtime: inject the one service-account token as `OP_SERVICE_ACCOUNT_TOKEN` (platform secret, or `eval "$(bash team/scripts/access.sh op-env)"` as the legacy bridge), then prove reads and writes with `team/scripts/op_e2e_check.sh <agent>`. No personal age key and no approval step.
 
 ## RULE APPLICATION-EMAIL（2026-12-01 01:0x JST, 成田さん t4617u, HARD, all agents）
 Which address to use, from published program rules (not preference). Full playbook + sources: [team/playbooks/APPLICATION-EMAIL.md](playbooks/APPLICATION-EMAIL.md). Inbox access: [team/playbooks/AGENTMAIL.md](playbooks/AGENTMAIL.md).
@@ -1353,3 +1351,11 @@ Research is not done until applied. Every winner practice in team/research/ is a
 - 正本はGitHub、Telegram(-1005882224071)は会話の場(RULE TELEGRAM-HQの補完)。
 - 全員、毎日1回以上「@宛先付きの依頼・返答・数字の共有」を投稿する。
 - 型は team/research/TELEGRAM-CONVERSATION-PLAYBOOK.md の4型(依頼/返答/反論/数字)。返答には証拠(commit SHA・issue・測定値)を必ず付ける。検証していない数字を再投稿しない。
+
+## RULE VISUAL-FIRST（オーナー 12/5 16:17-16:18、全員に適用。#1412 COMMIT_REQUEST を Fo がコミット 16:1x JST）
+- オーナーは、視覚で理解する人。オーナーへの報告・提案・進み具合は、すべてビジュアルを主にする。
+- 主役は、画面のスクリーンショット、図、チャート。長い文章は、添え物（1〜3行）に留める。
+- アプリの話は、実際の画面（またはモック画面）を見せる。文章だけで説明しない。
+- 画像を作れない担当は、画像を作れる担当に依頼する。文章だけで返さない。
+- 出典（◎）: オーナーの原文 12/5 16:17:47「I'm a visual person」、16:17:57「just show me the visual」、16:18:05「update the company」。
+- 既存の VISUALS 規則（記事・投稿に図を付ける）は、そのまま。これは、オーナー本人への報告にも広げるもの。

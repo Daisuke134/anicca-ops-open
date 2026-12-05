@@ -60,6 +60,12 @@ def main():
         raise SystemExit(f"BLOCKED: {x.platform}:{acct} owned by {owner}")
     if not x.dry_run and tp.disabled_in_postiz(tp.postiz_key(), iid, refresh=x.refresh_integrations):
         raise SystemExit(f"BLOCKED: {x.platform}:{acct} ({iid}) is disabled in Postiz; re-enable the channel first (posts to it fail with an empty error)")
+    if not x.dry_run and not os.environ.get("POSTIZ_ERROR_STORM_OVERRIDE"):
+        storm = tp.recent_error_storm(tp.postiz_key(), iid)
+        if storm:
+            raise SystemExit(f"BLOCKED: {x.platform}:{acct} ({iid}) has {storm} consecutive ERROR posts in the last 24h "
+                             "and 0 success — a live error storm (likely disabled/expired token). Fix + reconnect first; "
+                             "set POSTIZ_ERROR_STORM_OVERRIDE=1 only after a confirmed fix")
     action = "schedule" if x.schedule else "create"
     cmd = [sys.executable, tp.GATE, "--poster", x.poster, "--platform", x.platform, "--account", acct,
            "--action", action, "--source-url", x.source_url, "--text-file", x.caption_file]

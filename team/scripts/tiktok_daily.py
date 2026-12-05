@@ -59,6 +59,7 @@ def main() -> int:
     a.add_argument("--claim", action="store_true", help="write POST-CLAIM rows and push before posting")
     a.add_argument("--push", action="store_true", help="commit + push queue/ACTIVITY after posting")
     a.add_argument("--account", default="", help="only this account")
+    a.add_argument("--poster", default="opencode", help="owner in post-gate-owners; 2026-12-05 参謀: grok-sanbo backup owns most TikTok rows")
     args = a.parse_args()
 
     today = now().strftime("%Y-%m-%d")
@@ -110,6 +111,7 @@ def main() -> int:
         cmd = [sys.executable, POST, "--account", item["account"], "--caption-file", cap,
                "--source-url", item["source_url"], "--title", item.get("title", ""),
                "--media", *media]
+        cmd[2:2] = ["--poster", args.poster]  # 2026-12-05 参謀
         if item.get("photo"):
             cmd.append("--photo")
         if item.get("cover_ms"):

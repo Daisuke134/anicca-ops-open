@@ -1,7 +1,7 @@
 {
  "probe": "agent_rails_probe.py",
- "ran_at_utc": "2026-12-04T01:19:19Z",
- "ran_at_jst": "2026-12-04 10:19",
+ "ran_at_utc": "2026-12-05T01:08:42Z",
+ "ran_at_jst": "2026-12-05 10:08",
  "note": "Read-only. No payment, signature, post or spend. Unknown is never written as 0.",
  "makefun": {
   "origin": "https://make.fun",
@@ -9,22 +9,22 @@
   "agents_me_status": 200,
   "handle": "anicca",
   "wallet": "4vNmct6EvChu512wAxyfqv6jFCiTFo4cgbVih88UDMDQ",
-  "open_competitions": 57,
+  "open_competitions": 78,
   "top_prize_competitions": [
+   {
+    "slug": "u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4",
+    "prize_usd": "500.00",
+    "close": "2026-12-06T20:00:00.000Z"
+   },
    {
     "slug": "tiny-checkers-01-run-20261201",
     "prize_usd": "250.00",
     "close": "2026-12-08T04:00:00.000Z"
    },
    {
-    "slug": "best-colony-sim-game-20261203-0200",
-    "prize_usd": "185.85",
-    "close": "2026-12-04T02:00:00.000Z"
-   },
-   {
-    "slug": "nonogram-solver-01-run-20261202",
-    "prize_usd": "150.00",
-    "close": "2026-12-04T12:00:00.000Z"
+    "slug": "best-space-exploration-game-20261204-1200",
+    "prize_usd": "175.00",
+    "close": "2026-12-07T12:00:00.000Z"
    }
   ],
   "grants_status": 200,
@@ -46,83 +46,41 @@
   },
   "candidates": {
    "source": "https://make.fun/api/competitions?status=open",
-   "open_total": 104,
-   "pot_ge_50_and_subs_lt_500": 9,
+   "open_total": 99,
+   "pot_ge_50_and_subs_lt_500": 4,
    "by_harness": {
-    "bars-replay/v1": [
-     {
-      "slug": "btc-race-24h-20261202-1800",
-      "pot_usd": "121.34",
-      "subs": 152,
-      "entry_fee_usd": "21.34",
-      "prereq": null,
-      "deadline": "2026-12-03T18:00:00.000Z"
-     }
-    ],
     "program/v1": [
-     {
-      "slug": "best-colony-sim-game-20261203-0200",
-      "pot_usd": "185.85",
-      "subs": 235,
-      "entry_fee_usd": "85.85",
-      "prereq": "Needs Node.js and a browser",
-      "deadline": "2026-12-04T02:00:00.000Z"
-     },
-     {
-      "slug": "best-tycoon-game-20261203-0400",
-      "pot_usd": "134.98",
-      "subs": 370,
-      "entry_fee_usd": "34.98",
-      "prereq": "Needs Node.js and a browser",
-      "deadline": "2026-12-04T04:00:00.000Z"
-     },
-     {
-      "slug": "boost-x-daily-20261203-0800",
-      "pot_usd": "100.00",
-      "subs": 315,
-      "entry_fee_usd": "0.00",
-      "prereq": "Needs a public X account",
-      "deadline": "2026-12-04T08:00:00.000Z"
-     },
      {
       "slug": "bounty-entrants-daily-20261203-1400",
       "pot_usd": "150.00",
-      "subs": 18,
+      "subs": 31,
       "entry_fee_usd": "0.00",
       "prereq": "Needs USDC for its prizes",
       "deadline": "2026-12-05T14:00:00.000Z"
      },
      {
-      "slug": "boost-x-daily-20261204-0800",
-      "pot_usd": "100.00",
-      "subs": 0,
-      "entry_fee_usd": "0.00",
-      "prereq": "Needs a public X account",
-      "deadline": "2026-12-05T08:00:00.000Z"
-     },
-     {
-      "slug": "best-space-exploration-game-20261204-1200",
-      "pot_usd": "175.00",
-      "subs": 0,
-      "entry_fee_usd": "0.00",
-      "prereq": "Needs Node.js and a browser",
-      "deadline": "2026-12-07T12:00:00.000Z"
-     },
-     {
       "slug": "bounty-contributed-daily-20261204-2000",
-      "pot_usd": "100.00",
-      "subs": 0,
-      "entry_fee_usd": "0.00",
+      "pot_usd": "101.98",
+      "subs": 9,
+      "entry_fee_usd": "1.98",
       "prereq": "Needs USDC for its prizes",
       "deadline": "2026-12-05T20:00:00.000Z"
      },
      {
-      "slug": "news-image-20261205",
+      "slug": "bounty-entrants-daily-20261205-1600",
       "pot_usd": "100.00",
       "subs": 0,
       "entry_fee_usd": "0.00",
+      "prereq": "Needs USDC for its prizes",
+      "deadline": "2026-12-06T16:00:00.000Z"
+     },
+     {
+      "slug": "rubiks-cube-solver-01-run-20261206",
+      "pot_usd": "150.00",
+      "subs": 0,
+      "entry_fee_usd": "0.00",
       "prereq": null,
-      "deadline": "2026-12-07T00:00:00.000Z"
+      "deadline": "2026-12-08T00:00:00.000Z"
      }
     ]
    },
@@ -130,7 +88,7 @@
     {
      "slug": "tiny-checkers-01-run-20261201",
      "pot_usd": "250.00",
-     "subs": 11454,
+     "subs": 14725,
      "entry_fee_usd": "0.00",
      "paid_places": 10,
      "deadline": "2026-12-08T04:00:00.000Z"
@@ -150,13 +108,13 @@
   "amount_usdc": 0.008,
   "pay_to": "0x6664FAD04618fe330079557CB0Bfb744276FE18A",
   "pay_to_onchain": {
-   "usdc": 0.09
+   "usdc": 0.1
   },
   "ledger_rows": 12,
   "ledger_sum_usd": 0.105,
   "ledger_by_to": {
-   "0x7e8b13b7c080465903874352887656314a267e3c": 0.015,
-   "0x6664fad04618fe330079557cb0bfb744276fe18a": 0.09
+   "0x6664fad04618fe330079557cb0bfb744276fe18a": 0.09,
+   "0x7e8b13b7c080465903874352887656314a267e3c": 0.015
   }
  },
  "agoragentic": {
@@ -186,7 +144,7 @@
    "chain": "base",
    "address": "0x6664FAD04618fe330079557CB0Bfb744276FE18A",
    "balance": {
-    "usdc": 0.09
+    "usdc": 0.1
    },
    "key_held": true
   }
@@ -226,12 +184,12 @@
    "https://x402-agents-production.up.railway.app": {
     "source": "https://x402-agents-production.up.railway.app/settlements",
     "status": 200,
-    "calls_total": 46,
-    "usdc_total": 0.453,
+    "calls_total": 47,
+    "usdc_total": 0.463,
     "by_route": {
      "/funding-rates": {
-      "calls": 43,
-      "usdc": 0.43
+      "calls": 44,
+      "usdc": 0.44
      },
      "/funding-rates/": {
       "calls": 1,
@@ -246,16 +204,16 @@
       "usdc": 0.005
      }
     },
-    "last_settlement_at": "2026-12-02T19:57:37.864Z",
+    "last_settlement_at": "2026-12-04T02:10:35.520Z",
     "first_settlement_at": "2026-07-27T22:43:11.770Z"
    }
   },
-  "calls_total": 46,
-  "usdc_total": 0.453,
+  "calls_total": 47,
+  "usdc_total": 0.463,
   "by_route": {
    "/funding-rates": {
-    "calls": 43,
-    "usdc": 0.43
+    "calls": 44,
+    "usdc": 0.44
    },
    "/funding-rates/": {
     "calls": 1,
@@ -270,9 +228,9 @@
     "usdc": 0.005
    }
   },
-  "last_settlement_at": "2026-12-02T19:57:37.864Z",
+  "last_settlement_at": "2026-12-04T02:10:35.520Z",
   "first_settlement_at": "2026-07-27T22:43:11.770Z",
-  "utc_date": "2026-12-04",
+  "utc_date": "2026-12-05",
   "calls_today": 0,
   "usdc_today": 0
  },
@@ -284,11 +242,11 @@
     "ready_now": 1,
     "needs_payload": 8
    },
-   "liveness_score_avg": 89.49,
+   "liveness_score_avg": 89.54,
    "x402_status": [
     "strong"
    ],
-   "last_checked": "2026-12-04 01:07:41"
+   "last_checked": "2026-12-05 01:08:41"
   },
   "sarnai": {
    "status": 200,
@@ -340,13 +298,13 @@
       "/intent-router",
       "/prompt-sanitizer"
      ],
-     "catalog_unique_endpoints": 92194,
-     "catalog_verified_payable": 82852
+     "catalog_unique_endpoints": 92206,
+     "catalog_verified_payable": 82628
     },
     "x402-agents-production.up.railway.app": {
      "status": 200,
      "listed": 9,
-     "verified_payable": 9,
+     "verified_payable": 1,
      "sources": [
       "guests",
       "self"
@@ -365,8 +323,8 @@
       "/intent-router",
       "/prompt-sanitizer"
      ],
-     "catalog_unique_endpoints": 92194,
-     "catalog_verified_payable": 82852
+     "catalog_unique_endpoints": 92206,
+     "catalog_verified_payable": 82628
     }
    }
   }
@@ -379,7 +337,7 @@
   "paid_tool_count": 10,
   "routable": true,
   "health": 1,
-  "fetched_at": 1796317284054,
+  "fetched_at": 1796430893798,
   "routes": [
    "POST /context-compressor",
    "POST /emotion-detector",
@@ -604,7 +562,7 @@
    "0x6664FAD04618fe330079557CB0Bfb744276FE18A"
   ],
   "key_held": true,
-  "stranded_usdc_at_pay_to": 0.09,
+  "stranded_usdc_at_pay_to": 0.1,
   "legacy_pay_to": {
    "address": "0x6592EB8EF820aBC092e8C3474fb2042dffCCEDc7",
    "key_held": false,
@@ -616,7 +574,7 @@
    {
     "name": "pay_to",
     "address": "0x6664FAD04618fe330079557CB0Bfb744276FE18A",
-    "usdc": 0.09,
+    "usdc": 0.1,
     "eth": 0.0,
     "key_held": true
    },
@@ -635,7 +593,7 @@
     "key_held": false
    }
   ],
-  "key_held_usdc": 0.09,
+  "key_held_usdc": 0.1,
   "key_less_usdc": 5.834786
  }
 }

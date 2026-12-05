@@ -570,6 +570,28 @@ def probe_directory_coverage():
     return out
 
 
+def probe_inflow_scan():
+    """Run the read-only x402 inflow scan so today's chain transfers reach the ledger before
+    probe_x402 reads it, then prove per-address balance == recorded inflow.
+
+    Incremental only (from the persisted cursor) so it stays inside this probe's runtime; the
+    full-window reconcile is a separate, occasional run. Never fatal: an RPC hiccup is recorded,
+    not raised, so the rest of the daily probe still produces its report."""
+    import subprocess
+    scan = os.path.join(REPO, "team", "agent-economy", "x402_inflow_scan.py")
+    out = {"script": "team/agent-economy/x402_inflow_scan.py"}
+    for mode, timeout in ((["--apply"], 240), (["--balance"], 120)):
+        try:
+            p = subprocess.run([sys.executable, scan] + mode, capture_output=True, text=True, timeout=timeout)
+            out["scan" if mode == ["--apply"] else "balance"] = {
+                "rc": p.returncode, "stdout": p.stdout.strip().splitlines()[-6:],
+                "stderr": p.stderr.strip().splitlines()[-3:]}
+        except Exception as e:  # noqa: BLE001 - probe must not fail on a scan problem
+            out["scan" if mode == ["--apply"] else "balance"] = {"rc": None, "error": str(e)[:200]}
+    out["ok"] = out.get("scan", {}).get("rc") == 0 and out.get("balance", {}).get("rc") == 0
+    return out
+
+
 def main():
     creds = load_credentials()
     agora = next((c for c in creds.get("credentials", [])
@@ -580,6 +602,7 @@ def main():
         "ran_at_jst": time.strftime("%Y-%m-%d %H:%M", time.gmtime(time.time() + 9 * 3600)),
         "note": "Read-only. No payment, signature, post or spend. Unknown is never written as 0.",
         "makefun": probe_makefun(),
+        "x402_inflow_scan": probe_inflow_scan(),
         "x402": probe_x402(),
         "agoragentic": probe_agoragentic(agora.get("api_key")),
         "agent_wallets": probe_agent_wallets(creds),

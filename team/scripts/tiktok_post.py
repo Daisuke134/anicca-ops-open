@@ -211,6 +211,30 @@ def recent_ledger_duplicate(account: str, caption: str, *, days: int = 7, ledger
     return None
 
 
+def recent_error_storm(key: str, iid: str, *, n: int = 3, window_h: int = 24) -> int:
+    """Count the posts to `iid` in the last `window_h` hours when they are ALL in state ERROR and there
+    are at least `n` of them; else 0.
+
+    2026-12-05 T1203-0940-OBOU-TIKTOK-ERR: a channel disabled in Postiz keeps returning an empty error
+    (`error: null`), and every scheduled post to it lands in ERROR without publishing. A loop that keeps
+    firing 3-5/day produced 16+ error rows and 0 successes over a week. Before a poster adds another row,
+    this reads one Postiz /posts window and refuses when the account is in a live error storm. Because the
+    window is short (24h) and only counts >= n, a channel that is fixed / re-enabled recovers on the next
+    attempt (old errors fall outside the window, or a PUBLISHED row breaks the all-ERROR streak). Override
+    with POSTIZ_ERROR_STORM_OVERRIDE=1 after a confirmed fix."""
+    import urllib.parse  # noqa: PLC0415
+    now = dt.datetime.now(dt.timezone.utc)
+    start = now - dt.timedelta(hours=window_h)
+    query = urllib.parse.urlencode({"startDate": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                    "endDate": now.strftime("%Y-%m-%dT%H:%M:%SZ")})
+    data = req("GET", "/posts?" + query, key)
+    posts = data.get("posts", data) if isinstance(data, dict) else data
+    mine = [p for p in posts if (p.get("integration") or {}).get("id") == iid]
+    if len(mine) < n:
+        return 0
+    return len(mine) if all((p.get("state") or "") == "ERROR" for p in mine) else 0
+
+
 def main() -> int:
     a = argparse.ArgumentParser()
     a.add_argument("--account", required=True, help="@handle of the TikTok account")
@@ -246,6 +270,13 @@ def main() -> int:
         raise SystemExit(f"BLOCKED: {platform}:{account} is owned by {owner}, not {args.poster}")
     if not args.dry_run and disabled_in_postiz(postiz_key(), iid, refresh=args.refresh_integrations):
         raise SystemExit(f"BLOCKED: {platform}:{account} ({iid}) is disabled in Postiz; re-enable the channel first (posts to it fail with an empty error)")
+    # circuit breaker: stop re-firing into a channel whose last N posts in 24h are ALL errors (T1203-0940)
+    if not args.dry_run and not os.environ.get("POSTIZ_ERROR_STORM_OVERRIDE"):
+        storm = recent_error_storm(postiz_key(), iid)
+        if storm:
+            raise SystemExit(f"BLOCKED: {platform}:{account} ({iid}) has {storm} consecutive ERROR posts in the last 24h "
+                             "and 0 success — a live error storm (likely disabled/expired token). Fix + reconnect first; "
+                             "set POSTIZ_ERROR_STORM_OVERRIDE=1 only after a confirmed fix")
 
     # gate #1: CLI (reads claims/holds from GitHub main)
     gate_cmd = [sys.executable, GATE, "--poster", args.poster, "--platform", platform,

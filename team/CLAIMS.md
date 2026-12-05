@@ -2300,3 +2300,10 @@ POST-RELEASE | 2026-12-01 21:37 JST | x-operator | x:@diceai0 | 21:00 batch done
 - 2026-12-05 05:24 JST POST-CLAIM x-operator @diceai0 batch 1205-0521 (8 replies, 2 reposts)
 - 2026-12-05 05:33 JST POST-RELEASE x-operator @diceai0 batch 1205-0521
 - 2026-12-05 06:25 JST POST-CLAIM x-operator @diceai0 batch 1205-0621 (2 reply-backs, 7 replies, 1 quote, 2 reposts)
+- 2026-12-05 06:40 JST POST-RELEASE x-operator @diceai0 batch 1205-0621
+- 2026-12-05 07:16 JST POST-CLAIM x-operator @diceai0 batch 1205-0715 (1 reply-back, 7 replies, 1 quote, 2 reposts)
+- 2026-12-05 07:31 JST POST-RELEASE x-operator @diceai0 batch 1205-0715
+- 2026-12-05 08:23 JST POST-CLAIM x-operator @diceai0 batch 1205-0820 (JA connect AM + link, 3 reply-backs, 8 replies, 1 quote, 2 reposts)
+- 2026-12-05 08:48 JST POST-RELEASE x-operator @diceai0 batch 1205-0820
+- 2026-12-05 09:18 JST POST-CLAIM x-operator @diceai0 batch 1205-0920 (5 reply-backs, 7 replies, 2 reposts)
+- 2026-12-05 09:37 JST POST-RELEASE x-operator @diceai0 batch 1205-0920 done (12 replies, 2 reposts)

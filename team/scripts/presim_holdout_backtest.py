@@ -11,7 +11,7 @@ team/bench/holdout-1202-null.json.
 Output: files/eval/presim/holdout-backtest-1204.json
 
 Usage:
-  python3 team/scripts/presim_holdout_backtest.py [--holdout P] [--null P] [--out P] [--account A] [--shrink]
+  python3 team/scripts/presim_holdout_backtest.py [--holdout P] [--null P] [--out P] [--account A] [--shrink] [--since YYYY-MM-DDTHH:MM]
 """
 import argparse, datetime, json, math, os, statistics, sys
 
@@ -91,12 +91,39 @@ def predict_impressions(text, account='diceai0'):
     return float(x_presim.aggregate(panel, base, x_presim.feats(text)['lang'])['pred_impr'])
 
 
-def _pairs(holdout_path, account):
-    """(pred, actual) impression pairs for every holdout row with usable numbers."""
+def _naive_utc(dt):
+    """Normalize a datetime to naive UTC (aware -> convert; naive -> as-is)."""
+    if dt.tzinfo is not None:
+        dt = dt.astimezone(datetime.timezone.utc).replace(tzinfo=None)
+    return dt
+
+
+def _parse_ts(value):
+    """Parse an ISO timestamp to naive UTC; None when missing or unparseable."""
+    if not isinstance(value, str):
+        return None
+    try:
+        dt = datetime.datetime.fromisoformat(value.strip().replace('Z', '+00:00'))
+    except ValueError:
+        return None
+    return _naive_utc(dt)
+
+
+def _pairs(holdout_path, account, since=None):
+    """(pred, actual) impression pairs for every holdout row with usable numbers.
+
+    When `since` is given (ISO timestamp, naive values treated as UTC), only rows
+    whose created_at is strictly after it are scored.
+    """
+    since_dt = _parse_ts(since) if since else None
     pairs = []
     for r in load_holdout(holdout_path):
         if not isinstance(r, dict):
             continue
+        if since_dt is not None:
+            ts = _parse_ts(r.get('created_at'))
+            if ts is None or ts <= since_dt:
+                continue
         try:
             act = float(r.get('impressions'))
         except (TypeError, ValueError):
@@ -150,10 +177,12 @@ def shrink_search(examples, window=TRAILING_WINDOW):
     return best_w, best_mae
 
 
-def backtest(holdout_path=DEFAULT_HOLDOUT, null_path=DEFAULT_NULL, account='diceai0', shrink=False):
+def backtest(holdout_path=DEFAULT_HOLDOUT, null_path=DEFAULT_NULL, account='diceai0', shrink=False, since=None):
     """Score the heuristic over the holdout and compare to the null baseline. Returns the report dict."""
+    if since and _parse_ts(since) is None:
+        raise ValueError('invalid --since timestamp: %r' % since)
     null = json.load(open(null_path, encoding='utf-8'))
-    pairs = _pairs(holdout_path, account)
+    pairs = _pairs(holdout_path, account, since=since)
     n = len(pairs)
     errs = [abs(math.log(p / a)) for p, a in pairs]
     mae = sum(abs(p - a) for p, a in pairs) / n if n else 0.0
@@ -163,6 +192,7 @@ def backtest(holdout_path=DEFAULT_HOLDOUT, null_path=DEFAULT_NULL, account='dice
         holdout=os.path.basename(holdout_path),
         null=os.path.basename(null_path),
         account=account, backend='heuristic', model_version=x_presim.MODEL_VERSION,
+        since=since,
         n=n,
         median_abs_ln_ratio=round(statistics.median(errs), 6) if n else 0.0,
         mean_abs_ln_ratio=round(statistics.mean(errs), 6) if n else 0.0,
@@ -208,8 +238,12 @@ def main(argv=None):
     ap.add_argument('--account', default='diceai0')
     ap.add_argument('--shrink', action='store_true',
                     help='shrink predictions toward the trailing median of prior posts; w chosen by leave-one-out MAE')
+    ap.add_argument('--since', default=None, metavar='YYYY-MM-DDTHH:MM',
+                    help='score only rows posted after this timestamp (naive values treated as UTC)')
     args = ap.parse_args(argv)
-    report = backtest(args.holdout, args.null, args.account, shrink=args.shrink)
+    if args.since and _parse_ts(args.since) is None:
+        ap.error('invalid --since timestamp: %r' % args.since)
+    report = backtest(args.holdout, args.null, args.account, shrink=args.shrink, since=args.since)
     write_report(report, args.out)
     keys = ['n', 'median_abs_ln_ratio', 'mean_abs_ln_ratio', 'mae', 'null_mae', 'mae_minus_null_mae']
     if args.shrink:

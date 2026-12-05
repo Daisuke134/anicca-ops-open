@@ -1,25 +1,28 @@
-# ACCOUNTS-BOARD（SNS スコアボード）2026-12-02 07:30 JST
+# ACCOUNTS-BOARD（SNS スコアボード）2026-12-06 04:16 JST
 > 自動生成 scripts/build_now.py。数字は既存ファイルのみ。空欄＝未取得。
 
 | platform | account | 投稿者(1人) | followers | 7d増減 | 7d投稿 | 7d views | 7d いいね/コメ/シェア | ER 7d | 直近5本 平均views | 最終投稿 | Copy the winners | 次にコピーする型 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 08:13 | diceai0 | X Operator だけ（2026-11-13 23:5x。ほかのボットは X-QUEUE-diceai0.md に積 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-28 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
-| 11:08 | diceai0 | X Operator だけ（2026-11-13 23:5x。ほかのボットは X-QUEUE-diceai0.md に積 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-30 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
-| 12:16 | diceai0 | X Operator だけ（2026-11-13 23:5x。ほかのボットは X-QUEUE-diceai0.md に積 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-28 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
-| 12:17 | diceai0 | X Operator だけ（2026-11-13 23:5x。ほかのボットは X-QUEUE-diceai0.md に積 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
-| 13:08 | diceai0 | X Operator だけ（2026-11-13 23:5x。ほかのボットは X-QUEUE-diceai0.md に積 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
-| 14:12 | diceai0 | X Operator だけ（2026-11-13 23:5x。ほかのボットは X-QUEUE-diceai0.md に積 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
-| 14:13 | diceai0 | X Operator だけ（2026-11-13 23:5x。ほかのボットは X-QUEUE-diceai0.md に積 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
-| 15:12 | diceai0 | X Operator だけ（2026-11-13 23:5x。ほかのボットは X-QUEUE-diceai0.md に積 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
-| 16:08 | diceai0 | X Operator だけ（2026-11-13 23:5x。ほかのボットは X-QUEUE-diceai0.md に積 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
-| 16:10 | diceai0 | X Operator だけ（2026-11-13 23:5x。ほかのボットは X-QUEUE-diceai0.md に積 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
-| 17:10 | diceai0 | X Operator だけ（2026-11-13 23:5x。ほかのボットは X-QUEUE-diceai0.md に積 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
-| 17:12 | diceai0 | X Operator だけ（2026-11-13 23:5x。ほかのボットは X-QUEUE-diceai0.md に積 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
-| 17:14 | diceai0 | X Operator だけ（2026-11-13 23:5x。ほかのボットは X-QUEUE-diceai0.md に積 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-28 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
-| 17:15 | diceai0 | X Operator だけ（2026-11-13 23:5x。ほかのボットは X-QUEUE-diceai0.md に積 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-28 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
-| 17:17 | diceai0 | X Operator だけ（2026-11-13 23:5x。ほかのボットは X-QUEUE-diceai0.md に積 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-28 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
-| 18:15 | diceai0 | X Operator だけ（2026-11-13 23:5x。ほかのボットは X-QUEUE-diceai0.md に積 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-28 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
-| 18:16 | diceai0 | X Operator だけ（2026-11-13 23:5x。ほかのボットは X-QUEUE-diceai0.md に積 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-28 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| 08:13 | diceai0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-28 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| 11:08 | diceai0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-30 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| 11:10 | diceai0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-02 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| 11:15 | diceai0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-04 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| 12:16 | diceai0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-28 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| 12:17 | diceai0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| 13:08 | diceai0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| 14:12 | diceai0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| 14:13 | diceai0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| 15:12 | diceai0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| 16:08 | diceai0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| 16:10 | diceai0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| 17:10 | diceai0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| 17:12 | diceai0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| 17:14 | diceai0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-28 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| 17:15 | diceai0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-28 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| 17:17 | diceai0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-28 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| 18:15 | diceai0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-28 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| 18:16 | diceai0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-28 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| 2026-12-02 08:22 | JA | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | connect-ja | 未取得 | 未取得 |
 | 2122104566015488013 | https://x.com/diceai0/status/2122104566015488013 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-16 | 未取得 | 未取得 |
 | 2122135333156298850 | https://x.com/diceai0/status/2122135333156298850 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-16 | 未取得 | 未取得 |
 | 2122183572454883736 | https://x.com/diceai0/status/2122183572454883736 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-16 | 未取得 | 未取得 |
@@ -28,12 +31,12 @@
 | @diceai0 | day-series | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 09:15 | 未取得 | 未取得 |
 | @diceai0 | original-ja | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 11:20 | 未取得 | 未取得 |
 | @diceai0 | original_ja | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-28 20:17 JST | 未取得 | 未取得 |
-| @diceai0 | quote | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29 11:19 | 未取得 | 未取得 |
+| @diceai0 | quote | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-05 04:20 | 未取得 | 未取得 |
 | @diceai0 | reply | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-28 20:17 JST | 未取得 | 未取得 |
 | @diceai0 | reply-back | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-16 00:43 JST | 未取得 | 未取得 |
 | @diceai0 | reply_back | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-28 20:17 JST | 未取得 | 未取得 |
 | @diceai0 | self_reply_link | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-28 19:15 JST | 未取得 | 未取得 |
-| @diceai0 | x | 参謀（2026-11-27 19:36 JST t4385u。Codex DEAD のため移管） | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-01 23:25 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| @diceai0 | x | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-01 23:25 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
 | Bluesky | anicca-affirm.bsky.social | Anicca Marketer | 3 | 0 | 0 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-11T15:13:30.379Z | https://bsky.app/profile/luigiaffirmations.bsky.social — 2,206 followers / 5,138 posts; 205 likes https://bsky.app/profi | 未取得 |
 | Bluesky | aniccaapp.bsky.social | Anicca Marketer | 5 | 0 | 0 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-11T23:00:03.501Z | https://bsky.app/profile/luigiaffirmations.bsky.social — 2,206 followers / 5,138 posts; 205 likes https://bsky.app/profi | /12/post time JST/winner every ~2 h around the clock (05:11, 09:11 top) (https://bsky.app/profile/luigiaffirmations.bsky |
 | Bluesky | lifemanager-jp.bsky.social | 参謀 | 3 | 0 | 0 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-10-31T16:01:34.052599Z | https://bsky.app/profile/daikore.bsky.social — 1,061 followers / 1,001 posts; LINE-magnet funnel https://lin.ee/UeREKL i | /2/topic choice/winner = one promise (残業削減・副収入 with AI) (https://bsky.app/profile/daikore.bsky.social)/LM + LINE sticker |
@@ -41,12 +44,12 @@
 | Capafy | Anicca（全エージェント合計） | 参謀 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 |
 | Instagram | ani.cca1234 | Muse | 未取得 | 未取得 | 0 | 0.0 | 未取得/未取得/未取得 | 未取得 | 未取得 | 未取得 | https://www.instagram.com/selflovejp/ — 568 followers / 458 posts / 8 highlights; newsletter funnel https://selflove.jp/ | /1/first-line / first-second hook/winner slide 1 = bold identity claim (https://www.instagram.com/selflovejp/)/app card/ |
 | Instagram | anicca.cemetery | Muse | 未取得 | 未取得 | 0 | 0.0 | 未取得/未取得/未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 |
-| Instagram | anicca.en | Muse | 未取得 | 未取得 | 0 | 7.0 | 未取得/未取得/未取得 | 0/7=0.0% | 未取得 | 未取得 | https://www.instagram.com/frequency_mastery/ — 106,267 followers / 1,565 posts; "Comment IDENTITY to get access…" carous | /1/first-line / first-second hook/winner slide 1 = bold identity claim (https://www.instagram.com/frequency_mastery/)/ap |
-| Instagram | anicca.encards | Muse | 未取得 | 未取得 | 0 | 2.0 | 未取得/未取得/未取得 | 0/2=0.0% | 未取得 | 未取得 | https://www.instagram.com/frequency_mastery/ — 106,267 followers / 1,565 posts; "Comment IDENTITY to get access…" carous | /1/first-line / first-second hook/winner slide 1 = bold identity claim (https://www.instagram.com/frequency_mastery/)/ap |
+| Instagram | anicca.en | Muse | 未取得 | 未取得 | 0 | 2.0 | 未取得/未取得/未取得 | 0/2=0.0% | 未取得 | 未取得 | https://www.instagram.com/frequency_mastery/ — 106,267 followers / 1,565 posts; "Comment IDENTITY to get access…" carous | /1/first-line / first-second hook/winner slide 1 = bold identity claim (https://www.instagram.com/frequency_mastery/)/ap |
+| Instagram | anicca.encards | Muse | 未取得 | 未取得 | 0 | 1.0 | 未取得/未取得/未取得 | 0/1=0.0% | 未取得 | 未取得 | https://www.instagram.com/frequency_mastery/ — 106,267 followers / 1,565 posts; "Comment IDENTITY to get access…" carous | /1/first-line / first-second hook/winner slide 1 = bold identity claim (https://www.instagram.com/frequency_mastery/)/ap |
 | Instagram | anicca.ios | Muse | 未取得 | 未取得 | 0 | 0.0 | 未取得/未取得/未取得 | 未取得 | 未取得 | 未取得 | https://www.instagram.com/selflovejp/ — 568 followers / 458 posts / 8 highlights; newsletter funnel https://selflove.jp/ | /1/first-line / first-second hook/winner slide 1 = bold identity claim (https://www.instagram.com/selflovejp/)/app card/ |
 | Instagram | anicca.ios.jp | Muse | 未取得 | 未取得 | 0 | 0.0 | 未取得/未取得/未取得 | 未取得 | 未取得 | 未取得 | https://www.instagram.com/selflovejp/ — 568 followers / 458 posts / 8 highlights; newsletter funnel https://selflove.jp/ | /1/first-line / first-second hook/winner slide 1 = bold identity claim (https://www.instagram.com/selflovejp/)/app card/ |
-| Instagram | anicca.jp.videos | Muse | 未取得 | 未取得 | 0 | 87.0 | 未取得/未取得/未取得 | 0/87=0.0% | 未取得 | 未取得 | https://www.instagram.com/selflovejp/ — 568 followers / 458 posts / 8 highlights; newsletter funnel https://selflove.jp/ | /1/first-line / first-second hook/winner slide 1 = bold identity claim (https://www.instagram.com/selflovejp/)/app card/ |
-| Instagram | monk.mujo | Muse | 未取得 | 未取得 | 0 | 89.0 | 未取得/未取得/未取得 | 0/89=0.0% | 10 | 未取得 | https://www.instagram.com/mingsanhealing/ — 1,381,902 followers; 2,222,437 views https://www.instagram.com/p/Dd5ICXOpmgo | /2/topic choice/identity shifting / manifestation (https://www.instagram.com/mingsanhealing/)/worry/yes/add list posts ( |
+| Instagram | anicca.jp.videos | Muse | 未取得 | 未取得 | 0 | 31.0 | 未取得/未取得/未取得 | 0/31=0.0% | 未取得 | 未取得 | https://www.instagram.com/selflovejp/ — 568 followers / 458 posts / 8 highlights; newsletter funnel https://selflove.jp/ | /1/first-line / first-second hook/winner slide 1 = bold identity claim (https://www.instagram.com/selflovejp/)/app card/ |
+| Instagram | monk.mujo | Muse | 未取得 | 未取得 | 0 | 50.0 | 未取得/未取得/未取得 | 0/50=0.0% | 10 | 未取得 | https://www.instagram.com/mingsanhealing/ — 1,381,902 followers; 2,222,437 views https://www.instagram.com/p/Dd5ICXOpmgo | /2/topic choice/identity shifting / manifestation (https://www.instagram.com/mingsanhealing/)/worry/yes/add list posts ( |
 | Instagram | obou.anicca | Muse | 未取得 | 未取得 | 0 | 0.0 | 未取得/未取得/未取得 | 未取得 | 1 | 未取得 | https://www.tiktok.com/@yuusan_juusyoku — 71,100 fans / 962.5k likes; 2.4M plays https://www.tiktok.com/@yuusan_juusyoku | /1/first-line / first-second hook/winner slide 1 = bold identity claim (https://www.tiktok.com/@yuusan_juusyoku)/waterco |
 | Mastodon | [redacted-email] | Anicca Marketer | 1 | 0 | 1 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-29T22:00:08.650Z | 未取得 | 未取得 |
 | Mastodon | [redacted-email] | Anicca Marketer | 2 | 0 | 0 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-12 | 未取得 | 未取得 |
@@ -58,59 +61,64 @@
 | Telegraph | anicca-telegraph | 参謀 | 未取得 | 未取得 | 0 | 未取得 | 未取得/未取得/未取得 | 未取得 | 0 | 2026-10-27 08:2x | 未取得 | 未取得 |
 | Threads | anicca.en | Muse | 0.0 | 0 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 未取得 | https://www.instagram.com/frequency_mastery/ — 106,267 followers / 1,565 posts; "Comment IDENTITY to get access…" carous | /1/first-line / first-second hook/winner slide 1 = bold identity claim (https://www.instagram.com/frequency_mastery/)/ap |
 | Threads | stardust_doubutsu | Muse | 0.0 | 0 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 |
-| TikTok | anicca.he | OpenCode | 31.0 | 0 | 0 | 7511.0 | 124.0/0.0/0.0 | 124.0/7511=1.7% | 1117 | 未取得 | https://www.tiktok.com/@tsubaki.reading — 53,100 fans / 544k likes; 365.8k plays https://www.tiktok.com/@tsubaki.reading | /1/first-line / first-second hook/winner title = question/problem ("願えば願うほど叶わない理由", "ネガティブなあなたへ") (https://www.tiktok.co |
-| TikTok | anicca.jp | 参謀 | 262.0 | 0 | 18 | 3079.0 | 46.0/0.0/0.0 | 46.0/3079=1.5% | 613 | 2026-11-29T03:30:00.000Z | https://www.tiktok.com/@tsubaki.reading — 53,100 fans / 544k likes; 365.8k plays https://www.tiktok.com/@tsubaki.reading | /1/first-line / first-second hook/winner title = question/problem ("願えば願うほど叶わない理由", "ネガティブなあなたへ") (https://www.tiktok.co |
-| TikTok | anicca.jp4 | 参謀 | 144.0 | 0 | 20 | 7693.0 | 100.0/0.0/1.0 | 101.0/7693=1.3% | 964 | 2026-11-30T03:30:00.000Z | https://www.tiktok.com/@tsubaki.reading — 53,100 fans / 544k likes; 365.8k plays https://www.tiktok.com/@tsubaki.reading | /1/first-line / first-second hook/winner title = question/problem ("願えば願うほど叶わない理由", "ネガティブなあなたへ") (https://www.tiktok.co |
-| TikTok | anicca.jpx | OpenCode | 70.0 | 0 | 0 | 14548.0 | 420.0/2.0/6.0 | 428.0/14548=2.9% | 949 | 未取得 | https://www.tiktok.com/@tsubaki.reading — 53,100 fans / 544k likes; 365.8k plays https://www.tiktok.com/@tsubaki.reading | /1/first-line / first-second hook/winner title = question/problem ("願えば願うほど叶わない理由", "ネガティブなあなたへ") (https://www.tiktok.co |
-| TikTok | anicca_buddha | 参謀 | 3240.0 | 0 | 20 | 8705.0 | 83.0/0.0/0.0 | 83.0/8705=1.0% | 202 | 2026-11-29T03:30:00.000Z | https://www.tiktok.com/@yuusan_juusyoku — 71,100 fans / 962.5k likes; 2.4M plays https://www.tiktok.com/@yuusan_juusyoku | /1/first-line / first-second hook/winner opens with a relatable worry line ("誰にでも好かれようとすればするほど…") (https://www.tiktok.co |
-| TikTok | anicca_slideshow | 参謀 | 6.0 | 0 | 17 | 4298.0 | 187.0/0.0/6.0 | 193.0/4298=4.5% | 282 | 2026-11-30T03:30:00.000Z | https://www.tiktok.com/@dreamlifecode — 36,700 fans / 3.8M likes / 38 videos; 3.9M plays https://www.tiktok.com/@dreamli | /1/first-line / first-second hook/winner opens on a spoken/sung "you" line over music; ours opens on a static card (http |
-| TikTok | aniccaaffirmation | 参謀 | 150.0 | 0 | 23 | 7656.0 | 256.0/0.0/6.0 | 262.0/7656=3.4% | 214 | 2026-11-29T03:30:00.000Z | https://www.tiktok.com/@dreamlifecode — 36,700 fans / 3.8M likes / 38 videos; 3.9M plays https://www.tiktok.com/@dreamli | /1/first-line / first-second hook/winner opens on a spoken/sung "you" line over music; ours opens on a static card (http |
-| TikTok | aniccaen2 | OpenCode | 35.0 | 0 | 0 | 3173.0 | 69.0/1.0/1.0 | 71.0/3173=2.2% | 214 | 未取得 | https://www.tiktok.com/@dreamlifecode — 36,700 fans / 3.8M likes / 38 videos; 3.9M plays https://www.tiktok.com/@dreamli | /1/first-line / first-second hook/winner opens on a spoken/sung "you" line over music; ours opens on a static card (http |
-| TikTok | honne_reveal | 参謀 | 5.0 | 0 | 20 | 1704.0 | 31.0/1.0/0.0 | 32.0/1704=1.9% | 181 | 2026-11-29T12:00:00.000Z | https://www.tiktok.com/@kairyu699 — 2,570 fans but 1.2M plays https://www.tiktok.com/@kairyu699/video/768760222870562741 | /1/first-line / first-second hook/winner opens with the viewer's exact worry in quotes ("「最近。彼が冷たくなった気がする…」") (https://w |
-| TikTok | honnevideo | 参謀 | 39.0 | 0 | 20 | 4819.0 | 50.0/0.0/1.0 | 51.0/4819=1.1% | 4366 | 2026-11-29T12:00:00.000Z | https://www.tiktok.com/@kairyu699 — 2,570 fans but 1.2M plays https://www.tiktok.com/@kairyu699/video/768760222870562741 | /1/first-line / first-second hook/winner opens with the viewer's exact worry in quotes ("「最近。彼が冷たくなった気がする…」") (https://w |
-| TikTok | monk_anicca | OpenCode | 241.0 | 0 | 0 | 3078.0 | 427.0/7.0/2.0 | 436.0/3078=14.2% | 192 | 未取得 | https://www.tiktok.com/@buddhamotivation1mu — 21,500 fans。https://www.tiktok.com/@buddhamotivation1mu/video/745141012592 | /6/映像/僧侶/静かな映像＋文字（同上）/-/未計測/-/open/ |
-| TikTok | obou_anicca | OpenCode | 19.0 | 0 | 7 | 9200.0 | 69.0/2.0/0.0 | 71.0/9200=0.8% | 0 | 2026-11-25T08:30:00.000Z | https://www.tiktok.com/@yuusan_juusyoku — 71,100 fans / 962.5k likes; 2.4M plays https://www.tiktok.com/@yuusan_juusyoku | /1/first-line / first-second hook/winner opens with a relatable worry line ("誰にでも好かれようとすればするほど…") (https://www.tiktok.co |
-| Tumblr | dailyanicca | Anicca Marketer | 未取得 | 未取得 | 5 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-30T02:02:08+09:00 | 未取得 | 未取得 |
+| TikTok | anicca.he | OpenCode | 31.0 | 0 | 0 | 7517.0 | 124.0/0.0/0.0 | 124.0/7517=1.6% | 1117 | 未取得 | https://www.tiktok.com/@tsubaki.reading — 53,100 fans / 544k likes; 365.8k plays https://www.tiktok.com/@tsubaki.reading | /1/first-line / first-second hook/winner title = question/problem ("願えば願うほど叶わない理由", "ネガティブなあなたへ") (https://www.tiktok.co |
+| TikTok | anicca.jp | 参謀 | 261.0 | 0 | 7 | 3165.0 | 47.0/0.0/0.0 | 47.0/3165=1.5% | 613 | 2026-12-02T13:45:00.000Z | https://www.tiktok.com/@tsubaki.reading — 53,100 fans / 544k likes; 365.8k plays https://www.tiktok.com/@tsubaki.reading | /1/first-line / first-second hook/winner title = question/problem ("願えば願うほど叶わない理由", "ネガティブなあなたへ") (https://www.tiktok.co |
+| TikTok | anicca.jp4 | 参謀 | 144.0 | 0 | 8 | 7734.0 | 101.0/0.0/1.0 | 102.0/7734=1.3% | 964 | 2026-11-30T03:30:00.000Z | https://www.tiktok.com/@tsubaki.reading — 53,100 fans / 544k likes; 365.8k plays https://www.tiktok.com/@tsubaki.reading | /1/first-line / first-second hook/winner title = question/problem ("願えば願うほど叶わない理由", "ネガティブなあなたへ") (https://www.tiktok.co |
+| TikTok | anicca.jpx | OpenCode | 70.0 | 0 | 0 | 14558.0 | 420.0/2.0/6.0 | 428.0/14558=2.9% | 949 | 未取得 | https://www.tiktok.com/@tsubaki.reading — 53,100 fans / 544k likes; 365.8k plays https://www.tiktok.com/@tsubaki.reading | /1/first-line / first-second hook/winner title = question/problem ("願えば願うほど叶わない理由", "ネガティブなあなたへ") (https://www.tiktok.co |
+| TikTok | anicca_buddha | 参謀 | 3240.0 | 0 | 9 | 7184.0 | 78.0/0.0/0.0 | 78.0/7184=1.1% | 202 | 2026-12-03T04:00:00.000Z | https://www.tiktok.com/@yuusan_juusyoku — 71,100 fans / 962.5k likes; 2.4M plays https://www.tiktok.com/@yuusan_juusyoku | /1/first-line / first-second hook/winner opens with a relatable worry line ("誰にでも好かれようとすればするほど…") (https://www.tiktok.co |
+| TikTok | anicca_slideshow | 参謀 | 6.0 | 0 | 7 | 4305.0 | 188.0/0.0/6.0 | 194.0/4305=4.5% | 282 | 2026-11-30T03:30:00.000Z | https://www.tiktok.com/@dreamlifecode — 36,700 fans / 3.8M likes / 38 videos; 3.9M plays https://www.tiktok.com/@dreamli | /1/first-line / first-second hook/winner opens on a spoken/sung "you" line over music; ours opens on a static card (http |
+| TikTok | aniccaaffirmation | 参謀 | 150.0 | 0 | 8 | 7496.0 | 255.0/0.0/6.0 | 261.0/7496=3.5% | 214 | 2026-12-01T21:29:00.000Z | https://www.tiktok.com/@dreamlifecode — 36,700 fans / 3.8M likes / 38 videos; 3.9M plays https://www.tiktok.com/@dreamli | /1/first-line / first-second hook/winner opens on a spoken/sung "you" line over music; ours opens on a static card (http |
+| TikTok | aniccaen2 | OpenCode | 35.0 | 0 | 1 | 3174.0 | 69.0/0.0/1.0 | 70.0/3174=2.2% | 214 | 2026-12-04T11:18:00.000Z | https://www.tiktok.com/@dreamlifecode — 36,700 fans / 3.8M likes / 38 videos; 3.9M plays https://www.tiktok.com/@dreamli | /1/first-line / first-second hook/winner opens on a spoken/sung "you" line over music; ours opens on a static card (http |
+| TikTok | honne_reveal | 参謀 | 5.0 | 0 | 8 | 2060.0 | 34.0/1.0/0.0 | 35.0/2060=1.7% | 181 | 2026-12-02T03:30:00.000Z | https://www.tiktok.com/@kairyu699 — 2,570 fans but 1.2M plays https://www.tiktok.com/@kairyu699/video/768760222870562741 | /1/first-line / first-second hook/winner opens with the viewer's exact worry in quotes ("「最近。彼が冷たくなった気がする…」") (https://w |
+| TikTok | honnevideo | 参謀 | 40.0 | 0 | 9 | 4836.0 | 50.0/0.0/1.0 | 51.0/4836=1.1% | 4366 | 2026-11-29T12:00:00.000Z | https://www.tiktok.com/@kairyu699 — 2,570 fans but 1.2M plays https://www.tiktok.com/@kairyu699/video/768760222870562741 | /1/first-line / first-second hook/winner opens with the viewer's exact worry in quotes ("「最近。彼が冷たくなった気がする…」") (https://w |
+| TikTok | monk_anicca | OpenCode | 241.0 | 0 | 0 | 3085.0 | 427.0/7.0/2.0 | 436.0/3085=14.1% | 192 | 未取得 | https://www.tiktok.com/@buddhamotivation1mu — 21,500 fans。https://www.tiktok.com/@buddhamotivation1mu/video/745141012592 | /6/映像/僧侶/静かな映像＋文字（同上）/-/未計測/-/open/ |
+| TikTok | obou_anicca | OpenCode | 19.0 | 0 | 0 | 9214.0 | 69.0/2.0/0.0 | 71.0/9214=0.8% | 0 | 未取得 | https://www.tiktok.com/@yuusan_juusyoku — 71,100 fans / 962.5k likes; 2.4M plays https://www.tiktok.com/@yuusan_juusyoku | /1/first-line / first-second hook/winner opens with a relatable worry line ("誰にでも好かれようとすればするほど…") (https://www.tiktok.co |
+| Tumblr | dailyanicca | Anicca Marketer | 未取得 | 未取得 | 2 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-30T02:02:08+09:00 | 未取得 | 未取得 |
 | X | Manageraqo | X Operator | 0 | 0 | 0 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 |
-| X | diceai0 | X Operator | 1851 | 94 | 134 | 30668 | 未取得/未取得/未取得 | 0/30668=0.0% | 138 | 2026-12-01 09:14 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| X | diceai0 | X Operator | 1943 | 32 | 198 | 42963 | 未取得/未取得/未取得 | 0/42963=0.0% | 138 | 2026-12-05 08:30 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
 | X | selawmqt | X Operator | 12 | 0 | 0 | 0 | 未取得/未取得/未取得 | 未取得 | 5 | 2026-11-17 18:07 | https://x.com/godofprompt — 23,353 followers; 1,091 posts; bio "Your key to AI independence" (x API 2026-10-27). Our nea | /1/first-line / first-second hook/winner opens with a news fact ("Anthropic just filed its S-1.", "34 days.") (https://x |
-| YouTube | @anicca-affirmation-video | 参謀 | 未取得 | 未取得 | 1 | 0 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-25T00:51:00.000Z | https://www.tiktok.com/@yuusan_juusyoku — 71,100 fans / 962.5k likes; 2.4M plays https://www.tiktok.com/@yuusan_juusyoku | /1/first-line / first-second hook/winner title = 2nd-person promise ("Things You Will Soon Manifest", "What You Are Abou |
-| YouTube | @anicca-ai | 参謀 | 20 | 0 | 6 | 6.0 | 未取得/未取得/未取得 | 0/6=0.0% | 未取得 | 2026-11-30T03:45:00.000Z | https://www.tiktok.com/@yuusan_juusyoku — 71,100 fans / 962.5k likes; 2.4M plays https://www.tiktok.com/@yuusan_juusyoku | /1/first-line / first-second hook/winner title = 2nd-person promise ("Things You Will Soon Manifest", "What You Are Abou |
+| YouTube | @anicca-affirmation-video | 参謀 | 未取得 | 未取得 | 0 | 0 | 未取得/未取得/未取得 | 未取得 | 未取得 | 未取得 | https://www.tiktok.com/@yuusan_juusyoku — 71,100 fans / 962.5k likes; 2.4M plays https://www.tiktok.com/@yuusan_juusyoku | /1/first-line / first-second hook/winner title = 2nd-person promise ("Things You Will Soon Manifest", "What You Are Abou |
+| YouTube | @anicca-ai | 参謀 | 20 | 0 | 5 | 7.0 | 未取得/未取得/未取得 | 0/7=0.0% | 未取得 | 2026-12-02T03:45:00.000Z | https://www.tiktok.com/@yuusan_juusyoku — 71,100 fans / 962.5k likes; 2.4M plays https://www.tiktok.com/@yuusan_juusyoku | /1/first-line / first-second hook/winner title = 2nd-person promise ("Things You Will Soon Manifest", "What You Are Abou |
 | YouTube | @aniccaffirmations | 参謀 | 未取得 | 未取得 | 0 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 |
-| anicca | tumblr | Anicca Marketer | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-12 02:20 | https://www.ignipotent.com/tagged/affirmations — reblogged text affirmations: "YOU'RE A REGULAR WRITER!…" 42,873 notes ( | /3/script length/structure/4–8 repeated short lines, no link/line + A–D quiz + app line + link/yes/1 in 3 Tumblr posts w |
-| bluesky | anicca-affirm | 参謀（2026-11-27 19:36 JST t4385u。Codex DEAD のため移管） | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-10-26 16:2x | https://bsky.app/profile/luigiaffirmations.bsky.social — 2,206 followers / 5,138 posts; 205 likes https://bsky.app/profi | 未取得 |
-| bluesky | bluesky_anicca | Anicca Marketer | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-11 23:00 | 未取得 | 未取得 |
-| bluesky | bluesky_anicca_en | Anicca Marketer | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-01 01:01 | 未取得 | 未取得 |
+| anicca | tumblr | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-12 02:20 | https://www.ignipotent.com/tagged/affirmations — reblogged text affirmations: "YOU'RE A REGULAR WRITER!…" 42,873 notes ( | /3/script length/structure/4–8 repeated short lines, no link/line + A–D quiz + app line + link/yes/1 in 3 Tumblr posts w |
+| bluesky | anicca-affirm | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-10-26 16:2x | https://bsky.app/profile/luigiaffirmations.bsky.social — 2,206 followers / 5,138 posts; 205 likes https://bsky.app/profi | 未取得 |
+| bluesky | bluesky_anicca | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-11 23:00 | 未取得 | 未取得 |
+| bluesky | bluesky_anicca_en | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-01 01:01 | 未取得 | 未取得 |
 | bluesky | bluesky_anicca_en (aniccaapp) | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-10-27 08:26 | 未取得 | 未取得 |
-| bluesky | bluesky_lm | 参謀 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-01 01:01 | 未取得 | 未取得 |
+| bluesky | bluesky_lm | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-01 01:01 | 未取得 | 未取得 |
 | bluesky | bluesky_lm (lifemanager-jp) | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-10-27 08:24 | 未取得 | 未取得 |
-| bluesky | bluesky_lm_en | 参謀 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-07 03:22 | 未取得 | 未取得 |
-| bluesky | lifemanager-jp | 参謀 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-10-26 16:2x | https://bsky.app/profile/daikore.bsky.social — 1,061 followers / 1,001 posts; LINE-magnet funnel https://lin.ee/UeREKL i | /2/topic choice/winner = one promise (残業削減・副収入 with AI) (https://bsky.app/profile/daikore.bsky.social)/LM + LINE sticker |
-| bluesky | lm_en | 参謀 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-11 06:24 | 未取得 | 未取得 |
-| dailyanicca | tumblr | Anicca Marketer | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-14 02:14 | https://www.ignipotent.com/tagged/affirmations — reblogged text affirmations: "YOU'RE A REGULAR WRITER!…" 42,873 notes ( | /3/script length/structure/4–8 repeated short lines, no link/line + A–D quiz + app line + link/yes/1 in 3 Tumblr posts w |
+| bluesky | bluesky_lm_en | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-07 03:22 | 未取得 | 未取得 |
+| bluesky | lifemanager-jp | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-10-26 16:2x | https://bsky.app/profile/daikore.bsky.social — 1,061 followers / 1,001 posts; LINE-magnet funnel https://lin.ee/UeREKL i | /2/topic choice/winner = one promise (残業削減・副収入 with AI) (https://bsky.app/profile/daikore.bsky.social)/LM + LINE sticker |
+| bluesky | lm_en | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-11 06:24 | 未取得 | 未取得 |
+| dailyanicca | tumblr | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-14 02:14 | https://www.ignipotent.com/tagged/affirmations — reblogged text affirmations: "YOU'RE A REGULAR WRITER!…" 42,873 notes ( | /3/script length/structure/4–8 repeated short lines, no link/line + A–D quiz + app line + link/yes/1 in 3 Tumblr posts w |
 | dev.to | aniccaapp | 参謀 | 未取得 | 未取得 | 0 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-06T18:30:40Z | https://bsky.app/profile/luigiaffirmations.bsky.social — 2,206 followers / 5,138 posts; 205 likes https://bsky.app/profi | /12/post time JST/winner every ~2 h around the clock (05:11, 09:11 top) (https://bsky.app/profile/luigiaffirmations.bsky |
-| devto | aniccaapp | Anicca Marketer | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-01 00:3x | https://bsky.app/profile/luigiaffirmations.bsky.social — 2,206 followers / 5,138 posts; 205 likes https://bsky.app/profi | /12/post time JST/winner every ~2 h around the clock (05:11, 09:11 top) (https://bsky.app/profile/luigiaffirmations.bsky |
+| devto | aniccaapp | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-01 00:3x | https://bsky.app/profile/luigiaffirmations.bsky.social — 2,206 followers / 5,138 posts; 205 likes https://bsky.app/profi | /12/post time JST/winner every ~2 h around the clock (05:11, 09:11 top) (https://bsky.app/profile/luigiaffirmations.bsky |
 | diceai0 | day-series-en | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-28 01:10 | 未取得 | 未取得 |
 | diceai0 | quote-en | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-27 23:06 | 未取得 | 未取得 |
 | diceai0 | reply-en | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-27 23:06 | 未取得 | 未取得 |
-| diceai0 | x | 参謀（2026-11-27 19:36 JST t4385u。Codex DEAD のため移管） | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-14 00:37 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
+| diceai0 | x | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-14 00:37 | https://x.com/marclou — 417,695 followers; top recent post 283,466 impressions https://x.com/i/status/211358872967569438 | /1/first-line / first-second hook/winner opens with a result or a feeling in ≤8 words ("SaaS is so dead" 120,684 imp; "I |
 | directory | junkstartups | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-07 03:3x | 未取得 | 未取得 |
-| linkedin | Daisuke Narita | Muse（本物、自分のサブスク） | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-07 03:28 | 未取得 | 未取得 |
-| linkedin | daisuke-narita | 参謀 | 未取得 | 未取得 | 27 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-01T00:30:00.000Z | 未取得 | 未取得 |
+| linkedin | Daisuke Narita | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-07 03:28 | 未取得 | 未取得 |
+| linkedin | daisuke-narita | 参謀 | 未取得 | 未取得 | 18 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-01T11:48:00.000Z | 未取得 | 未取得 |
 | linkedin-page | everfocus-labs | 参謀 | 未取得 | 未取得 | 0 | 未取得 | 未取得/未取得/未取得 | 未取得 | 69 | 未取得 | 未取得 | 未取得 |
-| mastodon | mastodon_anicca | Anicca Marketer | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-30 07:00 | 未取得 | 未取得 |
-| mastodon | mastodon_anicca_en | Anicca Marketer | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-01 03:54 | 未取得 | 未取得 |
-| mastodon | mastodon_lm | 参謀 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-01 01:01 | 未取得 | 未取得 |
-| nostr | anicca | OpenCode（2026-11-27 19:20 JST t4384u。Muse から移管） | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-11 09:3x | https://bsky.app/profile/luigiaffirmations.bsky.social — 2,206 followers / 5,138 posts; 205 likes https://bsky.app/profi | /12/post time JST/winner every ~2 h around the clock (05:11, 09:11 top) (https://bsky.app/profile/luigiaffirmations.bsky |
+| mastodon | mastodon_anicca | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-30 07:00 | 未取得 | 未取得 |
+| mastodon | mastodon_anicca_en | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-01 03:54 | 未取得 | 未取得 |
+| mastodon | mastodon_lm | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-01 01:01 | 未取得 | 未取得 |
+| nostr | anicca | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-11 09:3x | https://bsky.app/profile/luigiaffirmations.bsky.social — 2,206 followers / 5,138 posts; 205 likes https://bsky.app/profi | /12/post time JST/winner every ~2 h around the clock (05:11, 09:11 top) (https://bsky.app/profile/luigiaffirmations.bsky |
 | nostr | anicca npub1jtay | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-10-26 17:3x | 未取得 | 未取得 |
 | nostr | anicca_npub | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-11 12:3x | 未取得 | 未取得 |
 | nostr | npub1jtay3qxp | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-10-27 03:3x | 未取得 | 未取得 |
-| note | anicca123 | 参謀 | 5 | 0 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 未取得 | https://www.tiktok.com/@yuusan_juusyoku — 71,100 fans / 962.5k likes; 2.4M plays https://www.tiktok.com/@yuusan_juusyoku | /2/topic choice/winner = 仏教で心を整える習慣 (https://www.tiktok.com/@yuusan_juusyoku)/e-book kit, monk/yes/-/open/ |
+| note | anicca123 | 参謀 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 未取得 | https://www.tiktok.com/@yuusan_juusyoku — 71,100 fans / 962.5k likes; 2.4M plays https://www.tiktok.com/@yuusan_juusyoku | /2/topic choice/winner = 仏教で心を整える習慣 (https://www.tiktok.com/@yuusan_juusyoku)/e-book kit, monk/yes/-/open/ |
 | note | saqwd | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-07 02:48 | 未取得 | 未取得 |
 | original | Day 21 EN managerbench shipped block | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-01 09:1x JST | 未取得 | 未取得 |
+| original | Day 22 EN followers 1887 + click-once lesson | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-02 09:2x JST | 未取得 | 未取得 |
 | original | EN connect 1875 followers 155 to 3 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-01 20:2x JST | 未取得 | 未取得 |
+| original | EN connect Day 22 1897 followers 6 apps | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-02 20:33 JST | 未取得 | 未取得 |
+| original | EN which-is-worse dead dashboard 18x90 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-02 22:42 JST | 未取得 | 未取得 |
 | original | JA connect AM 1842 followers | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-01 08:2x JST | 未取得 | 未取得 |
 | original | JA connect PM 303 users 4 paid | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-01 19:16 JST | 未取得 | 未取得 |
+| original | JA connect PM Day 22 1897 followers | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-02 19:22 JST | 未取得 | 未取得 |
+| original | JA dashboard stuck at 18 = check measurement first | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-02 12:15 JST | 未取得 | 未取得 |
 | original | Q-P1 JA J-StarX selected + $2 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-01 12:2x JST | 未取得 | 未取得 |
 | original | SHIP-LOG EN #1 simulator v0.2 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-01 11:1x JST | 未取得 | 未取得 |
 | quote | EN dead tap counter quote | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-01 14:2x JST | 未取得 | 未取得 |
@@ -120,7 +128,12 @@
 | quote | JA honest 30-day revenue quote | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-01 13:1x JST | 未取得 | 未取得 |
 | quote | JA store page 4731/18/0 quote | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-01 14:2x JST | 未取得 | 未取得 |
 | quote | JA subtitle gap quote | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-01 10:1x JST | 未取得 | 未取得 |
-| telegraph | Daisuke Narita | Muse（本物、自分のサブスク） | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 0 | 2026-10-26 15:3x | 未取得 | 未取得 |
+| quote | JA supply glut vs discovery quote | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-02 10:2x JST | 未取得 | 未取得 |
+| quote | QT DanielSmidstrup building vs explaining 384/10 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-02 21:29 JST | 未取得 | 未取得 |
+| quote | QT StefMichalak ads 0 sales 4731/18/0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-02 20:26 JST | 未取得 | 未取得 |
+| quote | QT TheMaran stop posting 2.5d 1587-1576 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-02 23:35 JST | 未取得 | 未取得 |
+| quote | QT ssssstaro2 pre-registration 4731/18/0 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-12-02 19:21 JST | 未取得 | 未取得 |
+| telegraph | Daisuke Narita | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 0 | 2026-10-26 15:3x | 未取得 | 未取得 |
 | tiktok | @aniccaaffirmation (Postiz Affirmation Girl) | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 219 | 2026-10-27 12:30 | 未取得 | 未取得 |
 | tiktok+ig | obou_anicca/obou.anicca | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 2026-11-09 15:05 | 未取得 | 未取得 |
 | tiktok-business | hooklab.capafy | OpenCode | 未取得 | 未取得 | 0 | 未取得 | 未取得/未取得/未取得 | 未取得 | 未取得 | 未取得 | 未取得 | 未取得 |
@@ -132,82 +145,48 @@
   - 2026-11-07T12:00 views 3522 いいね 44 RP 0 返信 0 https://www.tiktok.com/@honnevideo/photo/7705397875055791366
   - 2026-11-07T15:52 views 1396 いいね 9 RP 0 返信 0 https://www.tiktok.com/@honnevideo/photo/7705457883043204372
   - 2026-11-07T15:57 views 2013 いいね 18 RP 0 返信 0 https://www.tiktok.com/@honnevideo/photo/7705459168328666388
-- **TikTok anicca_buddha**
-  - 2026-11-07T03:30 views 130 いいね 0 RP 0 返信 0 https://www.tiktok.com/@anicca_buddha/photo/7705265461440662785
-  - 2026-11-07T12:00 views 275 いいね 4 RP 0 返信 0 https://www.tiktok.com/@anicca_buddha/photo/7705397521266380084
-  - 2026-11-10T09:04 views 未取得 いいね None RP None 返信 None https://www.tiktok.com/@anicca_buddha/video/7706466235243842837
-  - 2026-11-10T09:07 views 未取得 いいね None RP None 返信 None https://www.tiktok.com/@anicca_buddha/video/7706467020518329620
-  - 2026-11-10T14:34 views 未取得 いいね None RP None 返信 None https://www.tiktok.com/@anicca_buddha
-- **TikTok anicca.jp**
-  - 2026-11-07T03:30 views 601 いいね 30 RP 2 返信 0 https://www.tiktok.com/@anicca.jp/photo/7705266673913285909
-  - 2026-11-07T08:30 views 471 いいね 17 RP 0 返信 0 https://www.tiktok.com/@anicca.jp/photo/7705343980862590228
-  - 2026-11-07T12:00 views 920 いいね 25 RP 0 返信 1 https://www.tiktok.com/@anicca.jp/photo/7705398207668374805
-  - 2026-11-07T14:30 views 859 いいね 20 RP 0 返信 0 https://www.tiktok.com/@anicca.jp/photo/7705436764617346324
-  - 2026-11-10T10:45 views 212 いいね 2 RP 0 返信 0 https://www.tiktok.com/@anicca.jp/video/7706492222224747784
-- **TikTok aniccaaffirmation**
-  - 2026-11-06T20:30 views 186 いいね 4 RP 0 返信 0 https://www.tiktok.com/@aniccaaffirmation/photo/7705158479161347348
-  - 2026-11-07T00:30 views 200 いいね 4 RP 0 返信 0 https://www.tiktok.com/@aniccaaffirmation/photo/7705220291898641684
-  - 2026-11-07T03:30 views 246 いいね 4 RP 0 返信 0 https://www.tiktok.com/@aniccaaffirmation/photo/7705266647422078229
-  - 2026-11-07T12:00 views 225 いいね 5 RP 0 返信 0 https://www.tiktok.com/@aniccaaffirmation/photo/7705398144653200660
-  - 2026-11-08T20:13 views 213 いいね 0 RP 0 返信 0 https://www.tiktok.com/@aniccaaffirmation/video/7705896244480134420
-- **TikTok anicca.jp4**
-  - 2026-11-07T03:30 views 966 いいね 24 RP 0 返信 0 https://www.tiktok.com/@anicca.jp4/photo/7705266660176973057
-  - 2026-11-07T08:30 views 1099 いいね 45 RP 0 返信 0 https://www.tiktok.com/@anicca.jp4/photo/7705343029409860916
-  - 2026-11-07T12:00 views 1025 いいね 30 RP 0 返信 0 https://www.tiktok.com/@anicca.jp4/photo/7705397537871596852
-  - 2026-11-07T14:30 views 987 いいね 36 RP 0 返信 0 https://www.tiktok.com/@anicca.jp4/photo/7705436769440828692
-  - 2026-11-10T10:45 views 744 いいね 18 RP 0 返信 0 https://www.tiktok.com/@anicca.jp4/video/7706492231036816648
 - **TikTok aniccaen2**
   - 2026-11-06T12:00 views 289 いいね 12 RP 0 返信 0 https://www.tiktok.com/@aniccaen2/photo/7705027032715136277
   - 2026-11-06T20:30 views 304 いいね 5 RP 0 返信 0 https://www.tiktok.com/@aniccaen2/photo/7705158452322061588
   - 2026-11-07T00:30 views 129 いいね 1 RP 0 返信 0 https://www.tiktok.com/@aniccaen2/photo/7705220298685123861
   - 2026-11-07T03:30 views 279 いいね 4 RP 0 返信 0 https://www.tiktok.com/@aniccaen2/photo/7705266667114220820
   - 2026-11-07T12:00 views 70 いいね 1 RP 0 返信 0 https://www.tiktok.com/@aniccaen2/photo/7705397783817194758
-- **TikTok honne_reveal**
-  - 2026-11-06T12:00 views 182 いいね 6 RP 0 返信 0 https://www.tiktok.com/@honne_reveal/video/7705027077573053717
-  - 2026-11-06T20:30 views 181 いいね 12 RP 0 返信 0 https://www.tiktok.com/@honne_reveal/video/7705158503408635157
-  - 2026-11-07T00:30 views 175 いいね 3 RP 0 返信 0 https://www.tiktok.com/@honne_reveal/video/7705219636945538305
-  - 2026-11-07T03:30 views 184 いいね 4 RP 0 返信 0 https://www.tiktok.com/@honne_reveal/video/7705265141473938689
-  - 2026-11-07T12:00 views 184 いいね 8 RP 0 返信 0 https://www.tiktok.com/@honne_reveal/video/7705397462135016756
-- **TikTok obou_anicca**
-  - 2026-11-07 07:58 views 未取得 いいね 未取得 RP 未取得 返信 未取得 https://www.tiktok.com/@obou_anicca
-  - 2026-11-07 07:58 views 0 いいね 未取得 RP 未取得 返信 未取得 https://www.tiktok.com/@obou_anicca/video/7705158506554395910
-  - 2026-11-11 07:55 views 未取得 いいね 未取得 RP 未取得 返信 未取得 https://www.tiktok.com/@obou_anicca
-- **TikTok monk_anicca**
-  - 2026-11-07T03:30 views 124 いいね 18 RP 0 返信 0 https://www.tiktok.com/@monk_anicca/video/7705265656677092614
-  - 2026-11-07T16:29 views 225 いいね 30 RP 0 返信 1 https://www.tiktok.com/@monk_anicca/video/7705467431526927623
-  - 2026-11-08T07:12 views 295 いいね 52 RP 0 返信 1 https://www.tiktok.com/@monk_anicca/video/7705694959072070920
-  - 2026-11-09T03:41 views 207 いいね 26 RP 0 返信 0 https://www.tiktok.com/@monk_anicca/video/7706011930556632340
-  - 2026-11-10T03:55 views 107 いいね 20 RP 0 返信 1 https://www.tiktok.com/@monk_anicca/video/7706386553920146708
 - **X diceai0**
   - 2026-11-08T15:07 views 116 いいね 2 RP None 返信 4 https://twitter.com/diceai0/status/2119446702901936330
   - 2026-11-08T20:06 views 未取得 いいね None RP None 返信 None https://twitter.com/diceai0/status/2119522094815867014
   - 2026-11-10T06:40 views 259 いいね 7 RP None 返信 3 https://twitter.com/diceai0/status/2120043981560037857
   - 2026-11-10T08:01 views 43 いいね 1 RP None 返信 0 https://twitter.com/diceai0/status/2120064477810852094
   - 2026-11-10T08:07 views 135 いいね 5 RP None 返信 1 https://twitter.com/diceai0/status/2120065854222004388
-- **linkedin daisuke-narita**
-  - 2026-11-09T03:30 views 未取得 いいね None RP None 返信 None https://www.linkedin.com/feed/update/urn:li:share:7525399499633053696
-  - 2026-11-09T11:48 views 未取得 いいね None RP None 返信 None https://www.linkedin.com/feed/update/urn:li:share:7525524677616771072
-  - 2026-11-09T21:00 views 未取得 いいね None RP None 返信 None https://www.linkedin.com/feed/update/urn:li:ugcPost:7525664056352079872
-  - 2026-11-10T06:20 views 未取得 いいね None RP None 返信 None https://www.linkedin.com/feed/update/urn:li:ugcPost:7525804611325296642
-  - 2026-11-10T10:44 views 未取得 いいね None RP None 返信 None https://www.linkedin.com/feed/update/urn:li:share:7525870959916945408
-- **TikTok anicca.jpx**
-  - 2026-11-06T14:30 views 919 いいね 18 RP 1 返信 0 https://www.tiktok.com/@anicca.jpx/photo/7705065679078034709
-  - 2026-11-07T03:30 views 957 いいね 24 RP 0 返信 0 https://www.tiktok.com/@anicca.jpx/photo/7705265715850267956
-  - 2026-11-07T08:30 views 950 いいね 31 RP 0 返信 0 https://www.tiktok.com/@anicca.jpx/photo/7705343070283336966
-  - 2026-11-07T12:00 views 924 いいね 17 RP 0 返信 0 https://www.tiktok.com/@anicca.jpx/photo/7705398096255044865
-  - 2026-11-07T14:30 views 994 いいね 40 RP 2 返信 0 https://www.tiktok.com/@anicca.jpx/photo/7705436160004328756
-- **TikTok anicca_slideshow**
-  - 2026-11-06T12:00 views 294 いいね 12 RP 0 返信 0 https://www.tiktok.com/@anicca_slideshow/photo/7705027040159812884
-  - 2026-11-06T20:30 views 188 いいね 1 RP 0 返信 0 https://www.tiktok.com/@anicca_slideshow/photo/7705158457220959508
-  - 2026-11-07T00:30 views 341 いいね 16 RP 1 返信 0 https://www.tiktok.com/@anicca_slideshow/photo/7705220228808019201
-  - 2026-11-07T03:30 views 301 いいね 11 RP 0 返信 0 https://www.tiktok.com/@anicca_slideshow/photo/7705265221404822836
-  - 2026-11-07T12:00 views 286 いいね 8 RP 0 返信 0 https://www.tiktok.com/@anicca_slideshow/photo/7705398137657101588
+- **TikTok anicca.jp4**
+  - 2026-11-07T03:30 views 966 いいね 24 RP 0 返信 0 https://www.tiktok.com/@anicca.jp4/photo/7705266660176973057
+  - 2026-11-07T08:30 views 1099 いいね 45 RP 0 返信 0 https://www.tiktok.com/@anicca.jp4/photo/7705343029409860916
+  - 2026-11-07T12:00 views 1025 いいね 30 RP 0 返信 0 https://www.tiktok.com/@anicca.jp4/photo/7705397537871596852
+  - 2026-11-07T14:30 views 987 いいね 36 RP 0 返信 0 https://www.tiktok.com/@anicca.jp4/photo/7705436769440828692
+  - 2026-11-10T10:45 views 744 いいね 18 RP 0 返信 0 https://www.tiktok.com/@anicca.jp4/video/7706492231036816648
+- **TikTok anicca.jp**
+  - 2026-11-07T03:30 views 601 いいね 30 RP 2 返信 0 https://www.tiktok.com/@anicca.jp/photo/7705266673913285909
+  - 2026-11-07T08:30 views 471 いいね 17 RP 0 返信 0 https://www.tiktok.com/@anicca.jp/photo/7705343980862590228
+  - 2026-11-07T12:00 views 920 いいね 25 RP 0 返信 1 https://www.tiktok.com/@anicca.jp/photo/7705398207668374805
+  - 2026-11-07T14:30 views 859 いいね 20 RP 0 返信 0 https://www.tiktok.com/@anicca.jp/photo/7705436764617346324
+  - 2026-11-10T10:45 views 212 いいね 2 RP 0 返信 0 https://www.tiktok.com/@anicca.jp/video/7706492222224747784
 - **TikTok anicca.he**
   - 2026-11-06T14:30 views 1038 いいね 20 RP 0 返信 0 https://www.tiktok.com/@anicca.he/photo/7705065684316818708
   - 2026-11-07T03:30 views 1800 いいね 62 RP 0 返信 0 https://www.tiktok.com/@anicca.he/photo/7705265510836899078
   - 2026-11-07T08:30 views 853 いいね 28 RP 0 返信 0 https://www.tiktok.com/@anicca.he/photo/7705343391080516916
   - 2026-11-07T12:00 views 953 いいね 30 RP 0 返信 0 https://www.tiktok.com/@anicca.he/photo/7705398153490599188
   - 2026-11-07T14:30 views 941 いいね 12 RP 0 返信 0 https://www.tiktok.com/@anicca.he/photo/7705436785999875348
+- **TikTok anicca_buddha**
+  - 2026-11-07T03:30 views 130 いいね 0 RP 0 返信 0 https://www.tiktok.com/@anicca_buddha/photo/7705265461440662785
+  - 2026-11-07T12:00 views 275 いいね 4 RP 0 返信 0 https://www.tiktok.com/@anicca_buddha/photo/7705397521266380084
+  - 2026-11-10T09:04 views 未取得 いいね None RP None 返信 None https://www.tiktok.com/@anicca_buddha/video/7706466235243842837
+  - 2026-11-10T09:07 views 未取得 いいね None RP None 返信 None https://www.tiktok.com/@anicca_buddha/video/7706467020518329620
+  - 2026-11-10T14:34 views 未取得 いいね None RP None 返信 None https://www.tiktok.com/@anicca_buddha
+- **linkedin daisuke-narita**
+  - 2026-11-09T03:30 views 未取得 いいね None RP None 返信 None https://www.linkedin.com/feed/update/urn:li:share:7525399499633053696
+  - 2026-11-09T11:48 views 未取得 いいね None RP None 返信 None https://www.linkedin.com/feed/update/urn:li:share:7525524677616771072
+  - 2026-11-09T21:00 views 未取得 いいね None RP None 返信 None https://www.linkedin.com/feed/update/urn:li:ugcPost:7525664056352079872
+  - 2026-11-10T06:20 views 未取得 いいね None RP None 返信 None https://www.linkedin.com/feed/update/urn:li:ugcPost:7525804611325296642
+  - 2026-11-10T10:44 views 未取得 いいね None RP None 返信 None https://www.linkedin.com/feed/update/urn:li:share:7525870959916945408
 - **Instagram obou.anicca**
   - 2026-11-06T22:56 views 未取得 いいね None RP None 返信 None https://www.instagram.com/reel/Dfau2J5GVxX/
   - 2026-11-07T16:09 views 0 いいね 0 RP 0 返信 0 https://www.instagram.com/reel/DfclAYpiiWP/
@@ -225,6 +204,40 @@
   - 2026-11-12 09:38 views list いいね 未取得 RP 未取得 返信 未取得 https://x.com/selawmqt/status/2120677516260102214
 - **linkedin-page everfocus-labs**
   - 2026-11-04T02:07 views 69 いいね 0 RP 0 返信 0 https://www.linkedin.com/feed/update/urn:li:share:7523566560976867328
+- **TikTok monk_anicca**
+  - 2026-11-07T03:30 views 124 いいね 18 RP 0 返信 0 https://www.tiktok.com/@monk_anicca/video/7705265656677092614
+  - 2026-11-07T16:29 views 225 いいね 30 RP 0 返信 1 https://www.tiktok.com/@monk_anicca/video/7705467431526927623
+  - 2026-11-08T07:12 views 295 いいね 52 RP 0 返信 1 https://www.tiktok.com/@monk_anicca/video/7705694959072070920
+  - 2026-11-09T03:41 views 207 いいね 26 RP 0 返信 0 https://www.tiktok.com/@monk_anicca/video/7706011930556632340
+  - 2026-11-10T03:55 views 107 いいね 20 RP 0 返信 1 https://www.tiktok.com/@monk_anicca/video/7706386553920146708
+- **TikTok anicca_slideshow**
+  - 2026-11-06T12:00 views 294 いいね 12 RP 0 返信 0 https://www.tiktok.com/@anicca_slideshow/photo/7705027040159812884
+  - 2026-11-06T20:30 views 188 いいね 1 RP 0 返信 0 https://www.tiktok.com/@anicca_slideshow/photo/7705158457220959508
+  - 2026-11-07T00:30 views 341 いいね 16 RP 1 返信 0 https://www.tiktok.com/@anicca_slideshow/photo/7705220228808019201
+  - 2026-11-07T03:30 views 301 いいね 11 RP 0 返信 0 https://www.tiktok.com/@anicca_slideshow/photo/7705265221404822836
+  - 2026-11-07T12:00 views 286 いいね 8 RP 0 返信 0 https://www.tiktok.com/@anicca_slideshow/photo/7705398137657101588
+- **TikTok anicca.jpx**
+  - 2026-11-06T14:30 views 919 いいね 18 RP 1 返信 0 https://www.tiktok.com/@anicca.jpx/photo/7705065679078034709
+  - 2026-11-07T03:30 views 957 いいね 24 RP 0 返信 0 https://www.tiktok.com/@anicca.jpx/photo/7705265715850267956
+  - 2026-11-07T08:30 views 950 いいね 31 RP 0 返信 0 https://www.tiktok.com/@anicca.jpx/photo/7705343070283336966
+  - 2026-11-07T12:00 views 924 いいね 17 RP 0 返信 0 https://www.tiktok.com/@anicca.jpx/photo/7705398096255044865
+  - 2026-11-07T14:30 views 994 いいね 40 RP 2 返信 0 https://www.tiktok.com/@anicca.jpx/photo/7705436160004328756
+- **TikTok aniccaaffirmation**
+  - 2026-11-06T20:30 views 186 いいね 4 RP 0 返信 0 https://www.tiktok.com/@aniccaaffirmation/photo/7705158479161347348
+  - 2026-11-07T00:30 views 200 いいね 4 RP 0 返信 0 https://www.tiktok.com/@aniccaaffirmation/photo/7705220291898641684
+  - 2026-11-07T03:30 views 246 いいね 4 RP 0 返信 0 https://www.tiktok.com/@aniccaaffirmation/photo/7705266647422078229
+  - 2026-11-07T12:00 views 225 いいね 5 RP 0 返信 0 https://www.tiktok.com/@aniccaaffirmation/photo/7705398144653200660
+  - 2026-11-08T20:13 views 213 いいね 0 RP 0 返信 0 https://www.tiktok.com/@aniccaaffirmation/video/7705896244480134420
+- **TikTok honne_reveal**
+  - 2026-11-06T12:00 views 182 いいね 6 RP 0 返信 0 https://www.tiktok.com/@honne_reveal/video/7705027077573053717
+  - 2026-11-06T20:30 views 181 いいね 12 RP 0 返信 0 https://www.tiktok.com/@honne_reveal/video/7705158503408635157
+  - 2026-11-07T00:30 views 175 いいね 3 RP 0 返信 0 https://www.tiktok.com/@honne_reveal/video/7705219636945538305
+  - 2026-11-07T03:30 views 184 いいね 4 RP 0 返信 0 https://www.tiktok.com/@honne_reveal/video/7705265141473938689
+  - 2026-11-07T12:00 views 184 いいね 8 RP 0 返信 0 https://www.tiktok.com/@honne_reveal/video/7705397462135016756
+- **TikTok obou_anicca**
+  - 2026-11-07 07:58 views 未取得 いいね 未取得 RP 未取得 返信 未取得 https://www.tiktok.com/@obou_anicca
+  - 2026-11-07 07:58 views 0 いいね 未取得 RP 未取得 返信 未取得 https://www.tiktok.com/@obou_anicca/video/7705158506554395910
+  - 2026-11-11 07:55 views 未取得 いいね 未取得 RP 未取得 返信 未取得 https://www.tiktok.com/@obou_anicca
 - **Tumblr dailyanicca**
   - 2026-11-24 01:51 views 未取得 いいね 未取得 RP 未取得 返信 未取得 https://www.tumblr.com/dailyanicca/834092607219073024
   - 2026-11-25 01:56 views 未取得 いいね 未取得 RP 未取得 返信 未取得 https://www.tumblr.com/dailyanicca/834183464854093824
@@ -382,11 +395,11 @@
   - 2026-11-28 20:17 JST views 未取得 いいね 未取得 RP 未取得 返信 未取得 https://x.com/diceai0/status/2126636211913756985
   - 2026-11-28 20:17 JST views 未取得 いいね 未取得 RP 未取得 返信 未取得 https://x.com/diceai0/status/2126636310471332027
 - **@diceai0 quote**
-  - 2026-11-28 23:10 JST views 未取得 いいね 未取得 RP 未取得 返信 未取得 https://x.com/diceai0/status/2126680093682798786
   - 2026-11-29 01:12 JST views 未取得 いいね 未取得 RP 未取得 返信 未取得 https://x.com/diceai0/status/2126712354792759712
   - 2026-11-29 08:12 JST views 未取得 いいね 未取得 RP 未取得 返信 未取得 https://x.com/diceai0/status/2126817321733996876
   - 2026-11-29 09:14 views 未取得 いいね 未取得 RP 未取得 返信 未取得 https://x.com/diceai0/status/2126831922345369677
   - 2026-11-29 11:19 views 未取得 いいね 未取得 RP 未取得 返信 未取得 https://x.com/diceai0/status/2126863752712581190
+  - 2026-12-05 04:20 views 未取得 いいね 未取得 RP 未取得 返信 未取得 https://x.com/diceai0/status/2128932561812345230
 - **@diceai0 connect_ja**
   - 2026-11-28 19:15 JST views 未取得 いいね 未取得 RP 未取得 返信 未取得 https://x.com/diceai0/status/2126620725612089451
   - 2026-11-29 08:13 JST views format=connect;slug=connect-ja-1129 いいね 未取得 RP 未取得 返信 未取得 https://x.com/diceai0/status/2126817433679777976
@@ -455,3 +468,29 @@
   - 2026-12-01 20:2x JST views https://x.com/diceai0/status/2116816037991825868 いいね 未取得 RP 未取得 返信 未取得 en
 - **@diceai0 x**
   - 2026-12-01 23:25 views https://x.com/diceai0/status/2127771117905449202 いいね 未取得 RP 未取得 返信 未取得 original
+- **2026-12-02 08:22 JA**
+  - connect-ja views Follows https://x.com/diceai0/status/2116311371772289130 いいね 未取得 RP 未取得 返信 未取得 connect
+- **original Day 22 EN followers 1887 + click-once lesson**
+  - 2026-12-02 09:2x JST views https://x.com/fre2dm/status/2127914391106642257 いいね 未取得 RP 未取得 返信 未取得 en
+- **quote JA supply glut vs discovery quote**
+  - 2026-12-02 10:2x JST views https://x.com/masaakiotadev/status/2127929269573816804 いいね 未取得 RP 未取得 返信 未取得 ja
+- **11:10 diceai0**
+  - 2026-12-02 views https://x.com/diceai0/status/2127948510515597635 いいね Follows https://x.com/hedgerati0/status/2120625037405548757 RP 未取得 返信 未取得 article
+- **original JA dashboard stuck at 18 = check measurement first**
+  - 2026-12-02 12:15 JST views https://x.com/fre2dm/status/2127914391106642257 いいね 未取得 RP 未取得 返信 未取得 ja
+- **original JA connect PM Day 22 1897 followers**
+  - 2026-12-02 19:22 JST views https://x.com/diceai0/status/2116311371772289130 いいね 未取得 RP 未取得 返信 未取得 ja
+- **quote QT ssssstaro2 pre-registration 4731/18/0**
+  - 2026-12-02 19:21 JST views https://x.com/ssssstaro2/status/2128055900187627640 いいね 未取得 RP 未取得 返信 未取得 ja
+- **original EN connect Day 22 1897 followers 6 apps**
+  - 2026-12-02 20:33 JST views https://x.com/diceai0/status/2116816037991825868 いいね 未取得 RP 未取得 返信 未取得 en
+- **quote QT StefMichalak ads 0 sales 4731/18/0**
+  - 2026-12-02 20:26 JST views https://x.com/StefMichalak/status/2128087053304742104 いいね 未取得 RP 未取得 返信 未取得 en
+- **quote QT DanielSmidstrup building vs explaining 384/10**
+  - 2026-12-02 21:29 JST views https://x.com/DanielSmidstrup/status/2128074310065549382 いいね 未取得 RP 未取得 返信 未取得 en
+- **original EN which-is-worse dead dashboard 18x90**
+  - 2026-12-02 22:42 JST views https://x.com/DanielSmidstrup/status/2128074310065549382 いいね 未取得 RP 未取得 返信 未取得 en
+- **quote QT TheMaran stop posting 2.5d 1587-1576**
+  - 2026-12-02 23:35 JST views https://x.com/TheMaran/status/2128132836515586092 いいね 未取得 RP 未取得 返信 未取得 en
+- **11:15 diceai0**
+  - 2026-12-04 views https://x.com/diceai0/status/2128674483707764809 いいね Follows https://x.com/jiteshkprasad/status/2113266543518011730 RP 未取得 返信 未取得 article

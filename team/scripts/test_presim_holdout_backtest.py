@@ -278,3 +278,57 @@ def test_shrink_reports_trailing_median_mae_when_median_beats_presim(tmp_path, m
     assert data['mae_shrunk'] == pytest.approx(round(expected_default, 4))
     assert data['mae_shrunk'] < data['mae']
     assert data['presim_residual_useful'] is False
+
+
+# --- --since filter (T1205-2145-FWD-MAE) -------------------------------------
+
+def test_since_filters_rows_and_reports_n_and_mae_trailing_default(tmp_path, monkeypatch):
+    # Toy holdout: one row before the cutoff, one exactly at it (excluded:
+    # "after" is strict), two after it. Constant presim pred 500 vs actuals 100.
+    rows = [
+        {"id": "0", "text": "old",   "created_at": "2026-10-13T00:00:00Z", "impressions": 100},
+        {"id": "1", "text": "edge",  "created_at": "2026-10-13T01:30:00Z", "impressions": 100},
+        {"id": "2", "text": "new1",  "created_at": "2026-10-13T02:00:00Z", "impressions": 100},
+        {"id": "3", "text": "new2",  "created_at": "2026-10-13T03:00:00Z", "impressions": 100},
+    ]
+    holdout = tmp_path / 'toy.jsonl'
+    _write_jsonl(holdout, rows)
+    null = tmp_path / 'null.json'
+    _write_json(null, {"null_mae": 10.0})
+    out = tmp_path / 'out.json'
+    monkeypatch.setattr(pb, 'predict_impressions',
+                        lambda text, account='diceai0': 500.0)
+
+    # Naive --since is treated as UTC; row timestamps carry 'Z'.
+    pb.main(['--holdout', str(holdout), '--null', str(null),
+             '--out', str(out), '--account', 'toy',
+             '--since', '2026-10-13T01:30'])
+    data = json.loads(out.read_text(encoding='utf-8'))
+
+    # only the two rows strictly after 01:30 are scored
+    assert data['n'] == 2
+    # trailing-median default over the filtered rows: first has no priors ->
+    # presim fallback (500 vs 100 -> err 400); second predicts median 100 -> 0.
+    assert data['mae_trailing_default'] == pytest.approx(200.0)
+    # presim-only MAE: both filtered rows predict 500 vs actual 100 -> 400.
+    assert data['mae'] == pytest.approx(400.0)
+    assert data['since'] == '2026-10-13T01:30'
+
+    # without --since all four rows score
+    report_all = pb.backtest(str(holdout), str(null), account='toy')
+    assert report_all['n'] == 4
+    # trailing default over all rows: [500, 100, 100, 100] -> MAE 100
+    assert report_all['mae_trailing_default'] == pytest.approx(100.0)
+
+
+def test_invalid_since_is_rejected(tmp_path):
+    rows = [{"id": "0", "text": "x", "created_at": "2026-10-13T00:00:00Z", "impressions": 100}]
+    holdout = tmp_path / 'toy.jsonl'
+    _write_jsonl(holdout, rows)
+    null = tmp_path / 'null.json'
+    _write_json(null, {"null_mae": 10.0})
+    with pytest.raises(SystemExit):
+        pb.main(['--holdout', str(holdout), '--null', str(null),
+                 '--out', str(tmp_path / 'out.json'), '--since', 'not-a-date'])
+    with pytest.raises(ValueError):
+        pb.backtest(str(holdout), str(null), account='toy', since='not-a-date')

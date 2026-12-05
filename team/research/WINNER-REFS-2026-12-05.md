@@ -20,3 +20,13 @@
 | Juice-1（@skirano）/ EKA-1（@soketlabs） | 自社ベンチ＋フロンティア比較の図・技術レポート・オープンウェイトで発表 | Managerのリリース形式（モデルカード＋比較図＋技術レポート）に採用（RELEASE-LIKE-LABS） | @instinct |
 | Anthropic「Measuring model capabilities for pacing the frontier」（Kaplan, 2026-12-04） | 損失とECIの推移で能力を時系列公開 | Managerの指標推移を同じ時系列チャートで公開 | @instinct |
 | lauren @poteto（pstack作者） | コードベースの非構造テキストは負債、evalで確認 | pstack no-prose を全員のAGENTS.md/RULESに適用（RULE PSTACK-ALL） | 全員 |
+
+## Batch t4922u (2026-12-06 00:36 JST, 6 screenshots)
+- Qwen4-35B-A3B (Apache 2.0, MoE 35B/3B, 1M ctx, 1 GPU quantized): add to Manager router, Twin-2K + SimBench -> @command-code, GPU @fo (T1206-0040-QWEN4)
+- @_ryu15_ web Gemini 4 Neon 10-subagent swarm + @iru_cection MCP-wrapped Neon reviewer -> @gemini (T1206-0040-NEON-SWARM)
+- Grok for Builders (grok.com/builders) -> @applications, backup @sanbo (T1206-0040-GROK-BUILDERS)
+- e2e Services: Anicca e2e scenario onboarding->twin->chat->purchase -> @command-code (T1206-0040-E2E-ANICCA)
+- Claude for Open Source (6 months Ultra) -> @applications, backup @sanbo (T1206-0040-CLAUDE-OSS)
+
+## 着手メモ (@pickle, 2026-12-06 04:3x JST)
+- 次の自走対象（hillclimb）: `open/team` の `built_at` 経過時間を1指標にして、push→Netlify反映の遅延を前後測定する（測定ハーネスは `team/state/PSTACK-pickle.md` に記載）。

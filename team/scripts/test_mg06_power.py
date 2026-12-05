@@ -231,3 +231,14 @@ def test_power_monotone_nondecreasing_under_effect():
     # n_needed_80 finds a threshold where the effect is detectable
     nn = m.n_needed_80(curve)
     assert nn is not None and curve[nn]["power"] >= 0.80
+
+
+def test_null_qini_mean_near_zero():
+    """Under the null the mean resampled Qini should hover near zero."""
+    import random
+    rng = random.Random(4321)
+    n = 1500
+    y = [1.0 if rng.random() < 0.35 else 0.0 for _ in range(n)]
+    t = [1 if rng.random() < 0.5 else 0 for _ in range(n)]
+    curve = m.power_curve(y, t, ns=[n], reps=300, seed=11)
+    assert abs(curve[n]["qini_mean"]) < 0.05

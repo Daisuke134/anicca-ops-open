@@ -1,3 +1,5 @@
+> **North star (成田さん t4897u, 2026-12-05 19:11 JST):** 世界一のデジタルツイン・プロダクトを作る。最も正確で、最も自己改善するデジタルツインを、世界中の誰もが自分で作れるようにする。そのために世界一の行動シミュレーション・モデル（Manager）と世界一のシミュレーション・プロダクト（Anicca mobile）を作る。精度と自己改善は公開ベンチの実測でのみ示す（RULE EXTERNAL-EVAL-ONLY）。
+
 # Anicca's mission (成田さん, 2026-10-27; identity updated 2026-12-01 t4615u)
 
 **WHAT IS ANICCA (成田さん t4769u, 2026-12-02 — supersedes older mission wording below; full text, loop and diagram: [COMPANY-ONE-LINER.md](COMPANY-ONE-LINER.md)):** Anicca builds an AI that ends suffering. It is called Manager. Manager is a behavioral foundation model that simulates any response to any stimulus (humans, behaviors, emotions, memories, anger, comedy, rumors, imitation, populations, societies, culture, nations; in the end, the universe), learns from stimulus→response and cause→effect (karma), simulates inside the model, and chooses the stimulus (the intervention) that elicits the desired response: laughter, calm, mindfulness, accountability, equanimity, wisdom. The pinnacle response is enlightenment / nirvana, a response of equanimity. Manager = product = model; Anicca = brand.

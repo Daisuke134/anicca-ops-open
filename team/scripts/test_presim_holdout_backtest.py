@@ -186,6 +186,48 @@ def test_shrink_loo_picks_min_and_writes_report(tmp_path, monkeypatch):
     assert data['mae_trailing_default'] == pytest.approx(32.5)
 
 
+def test_shrink_reports_trailing_median_mae_when_median_beats_presim(tmp_path, monkeypatch):
+    # Constant presim predictions (50) are far from the actuals; the trailing
+    # median of prior posts tracks them, so --shrink must pick w=0 and report
+    # a shrunk MAE below the plain presim MAE.
+    acts = [20.0, 20.0, 20.0, 80.0]
+    texts = ['t1', 't2', 't3', 't4']
+    rows = [{"id": str(i), "text": t, "created_at": "2026-10-13T00:00:00Z", "impressions": a}
+            for i, (t, a) in enumerate(zip(texts, acts))]
+    holdout = tmp_path / 'holdout.jsonl'
+    _write_jsonl(holdout, rows)
+    null = tmp_path / 'null.json'
+    _write_json(null, {"null_mae": 100.0})
+    out = tmp_path / 'out.json'
+    monkeypatch.setattr(pb, 'predict_impressions',
+                        lambda text, account='diceai0': 50.0)
+
+    pb.main(['--holdout', str(holdout), '--null', str(null),
+             '--out', str(out), '--account', 'testacct', '--shrink'])
+
+    data = json.loads(out.read_text(encoding='utf-8'))
+    # presim MAE: |50-20|*3 + |50-80| over 4 rows.
+    assert data['mae'] == pytest.approx(30.0)
+    # w=0 -> shrunk preds are trailing medians: [50, 20, 20, 20].
+    # errors: 30, 0, 0, 60 -> mae 22.5, which beats the presim MAE of 30.
+    assert data['w'] == pytest.approx(0.0)
+    assert data['mae_shrunk'] == pytest.approx(22.5)
+    assert data['mae_shrunk'] < data['mae']
+
+
+def test_load_holdout_roundtrip(tmp_path):
+    # load_holdout parses JSONL lines, skips blanks, keeps dict rows.
+    holdout = tmp_path / 'h.jsonl'
+    holdout.write_text(
+        json.dumps({"id": "1", "text": "a", "impressions": 5}) + '\n'
+        '\n'
+        + json.dumps({"id": "2", "text": "b", "impressions": 9}) + '\n',
+        encoding='utf-8')
+    rows = pb.load_holdout(str(holdout))
+    assert [r['id'] for r in rows] == ['1', '2']
+    assert rows[0]['impressions'] == 5
+
+
 def test_real_holdout_file_shape():
     # The shipped holdout parses and every row yields a usable pair count.
     if not os.path.exists(pb.DEFAULT_HOLDOUT):

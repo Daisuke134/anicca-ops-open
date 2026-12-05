@@ -4,10 +4,12 @@
 #
 #   youtube_live.sh --dry-run                # validate token/scopes/ffmpeg, record a # note, no writes
 #   youtube_live.sh --dry-run --json
+#   youtube_live.sh --consent-url            # print the OAuth URL to re-consent the live scope
+#   youtube_live.sh --exchange-code CODE     # exchange the code; write the live-scoped token back
 #   youtube_live.sh --go-live --file live.mp4 --title "Anicca daily live" [--privacy public]
 #
-# Going live is a HANDOFF to 参謀 (owner of YouTube): they re-consent the OAuth token with the
-# youtube scope, then run the --go-live form below. This script never asks a human to do it.
+# Going live is a HANDOFF to 参謀 (owner of YouTube): they run --consent-url, approve in the
+# Google account, --exchange-code the returned code, then run the --go-live form. Never a human.
 #
 # Exit: 0 ok, 1 error, 2 usage.
 set -euo pipefail
@@ -16,11 +18,11 @@ PY="$ROOT/team/scripts/youtube_live.py"
 CSV="$ROOT/team/benchmark/youtube-lives.csv"
 JST="$(TZ=Asia/Tokyo date +%Y-%m-%d\ %H:%M)"
 
-usage() { sed -n '2,12p' "$0"; exit 2; }
+usage() { sed -n '2,13p' "$0"; exit 2; }
 [ $# -eq 0 ] && usage
 
 case " $* " in
-  *" --go-live "*) exec python3 "$PY" "$@" ;;          # real run: handoff output only
+  *" --go-live "*|*" --consent-url "*|*" --exchange-code "*) exec python3 "$PY" "$@" ;;
 esac
 
 # dry-run: refresh the RAM secret view, run the plan once, record provenance in the notes

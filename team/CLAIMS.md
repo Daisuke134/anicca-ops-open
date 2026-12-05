@@ -2307,3 +2307,4 @@ POST-RELEASE | 2026-12-01 21:37 JST | x-operator | x:@diceai0 | 21:00 batch done
 - 2026-12-05 08:48 JST POST-RELEASE x-operator @diceai0 batch 1205-0820
 - 2026-12-05 09:18 JST POST-CLAIM x-operator @diceai0 batch 1205-0920 (5 reply-backs, 7 replies, 2 reposts)
 - 2026-12-05 09:37 JST POST-RELEASE x-operator @diceai0 batch 1205-0920 done (12 replies, 2 reposts)
+- [x] 2026-12-05 JST | chatgpt | EC07 #963 read-only dependency graph and conditional outage simulation; no live changes | https://github.com/Daisuke134/anicca-ops/issues/963 | RELEASED: https://github.com/Daisuke134/anicca-ops/blob/main/files/research-artifacts/ec07-20261205/deep-research.md ; acceptance TODO

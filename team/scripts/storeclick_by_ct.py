@@ -83,11 +83,25 @@ def hogql(key: str, sql: str):
     return d.get("results") or []
 
 
+# HogQL caps an unqualified GROUP BY at 100 rows by default. app_store_click_nonhuman
+# has >100 distinct ct values, so a bare GROUP BY silently drops the tail and the
+# per-ct sum (604) disagreed with the per-referrer sum (698) — the 2026-12-05 Q
+# audit. Every aggregate must state a LIMIT high enough to return all groups.
+GROUP_LIMIT = 100000
+
+
 def window_clause(start_utc: str, end_utc: str) -> str:
     return (
         f"timestamp >= toDateTime('{start_utc}') "
         f"AND timestamp <= toDateTime('{end_utc}')"
     )
+
+
+def total_count(key: str, event: str, where: str) -> int:
+    """Authoritative, ungrouped event count for the window (no GROUP BY limit)."""
+    sql = f"SELECT count() FROM events WHERE event = '{event}' AND {where}"
+    rows = hogql(key, sql)
+    return int(rows[0][0]) if rows else 0
 
 
 def fetch_counts(key: str, prop: str, where: str):
@@ -97,12 +111,12 @@ def fetch_counts(key: str, prop: str, where: str):
     sql_h = (
         f"SELECT properties.{prop} AS g, count() AS c FROM events "
         f"WHERE event = 'app_store_click' AND {where} "
-        "GROUP BY g"
+        f"GROUP BY g ORDER BY c DESC LIMIT {GROUP_LIMIT}"
     )
     sql_n = (
         f"SELECT properties.{prop} AS g, count() AS c FROM events "
         f"WHERE event = 'app_store_click_nonhuman' AND {where} "
-        "GROUP BY g"
+        f"GROUP BY g ORDER BY c DESC LIMIT {GROUP_LIMIT}"
     )
     for g, c in hogql(key, sql_h):
         human[g] += int(c)
@@ -175,11 +189,35 @@ def build(key: str, start_utc: str, end_utc: str):
     ref_keys = sorted(
         set(h_ref) | set(n_ref), key=lambda k: (-h_ref.get(k, 0), str(k))
     )
-    total_h = sum(h_ct.values())
-    total_n = sum(n_ct.values())
+    # Authoritative totals come from ungrouped count() so a truncated GROUP BY can
+    # never define the headline number.
+    total_h = total_count(key, "app_store_click", where)
+    total_n = total_count(key, "app_store_click_nonhuman", where)
+    # Reconciliation: every grouped view must sum to the authoritative total. If a
+    # group is still dropped (a future HogQL cap, a new property shape) this raises
+    # instead of shipping an internally inconsistent report.
+    recon = {
+        "ct_human": sum(h_ct.values()),
+        "ct_nonhuman": sum(n_ct.values()),
+        "ref_human": sum(h_ref.values()),
+        "ref_nonhuman": sum(n_ref.values()),
+    }
+    for label, got, want in (
+        ("ct human", recon["ct_human"], total_h),
+        ("ct nonhuman", recon["ct_nonhuman"], total_n),
+        ("referrer human", recon["ref_human"], total_h),
+        ("referrer nonhuman", recon["ref_nonhuman"], total_n),
+    ):
+        if got != want:
+            raise SystemExit(
+                f"HogQL reconciliation FAILED: {label} groups sum to {got} but the "
+                f"ungrouped count is {want}. A GROUP BY row limit is dropping groups; "
+                f"raise GROUP_LIMIT (currently {GROUP_LIMIT})."
+            )
     return {
         "total_human": total_h,
         "total_nonhuman": total_n,
+        "reconciles": True,
         "by_ct": [
             {
                 "ct": k if k not in (None, "null") else "(none)",
@@ -249,9 +287,23 @@ def top_channel(data):
     return chs[0] if chs else ("(none)", {"human": 0, "nonhuman": 0})
 
 
+UNATTRIBUTED = "direct (no referrer)"
+
+
+def top_attributable_channel(data):
+    """Top channel that is actually attributable to a traffic source. 'direct (no
+    referrer)' is real but cannot be doubled on purpose (no channel to buy/repeat),
+    so it is never the doubling recommendation — Q audit 2026-12-05."""
+    for ch, v in channel_totals(data["by_referrer"]):
+        if ch != UNATTRIBUTED:
+            return ch, v
+    return "(none attributable)", {"human": 0, "nonhuman": 0}
+
+
 def render_report_md(data, start_jst, end_jst, days_label):
     tc = top_ct(data)
     tch, tcv = top_channel(data)
+    tach, tacv = top_attributable_channel(data)
     out = []
     out.append("# App Store clicks by channel (ct / referrer) — human vs nonhuman")
     out.append("")
@@ -263,10 +315,25 @@ def render_report_md(data, start_jst, end_jst, days_label):
     out.append(f"- Window: **{start_jst} .. {end_jst} JST** ({days_label})")
     out.append(f"- **Human taps: {data['total_human']}** · nonhuman/bot: {data['total_nonhuman']}")
     out.append(
+        f"- Reconciliation: ✅ every grouped view sums to the ungrouped count "
+        f"(ct human/nonhuman = {sum(r['human'] for r in data['by_ct'])}/"
+        f"{sum(r['nonhuman'] for r in data['by_ct'])}, "
+        f"referrer human/nonhuman = {sum(r['human'] for r in data['by_referrer'])}/"
+        f"{sum(r['nonhuman'] for r in data['by_referrer'])}; GROUP_LIMIT={GROUP_LIMIT})."
+    )
+    out.append(
         f"- Winner to DOUBLE (Superwall/Copia: measure per channel, then double the winner): "
-        f"ct **`{tc['ct']}`** ({tc['human']} human) · channel **{tch}** ({tcv['human']} human)."
+        f"ct **`{tc['ct']}`** ({tc['human']} human) · attributable channel "
+        f"**{tach}** ({tacv['human']} human)."
         if tc
         else "- Winner to DOUBLE: no human clicks in window."
+    )
+    out.append(
+        f"- Top channel overall is **{tch}** ({tcv['human']} human), but 'direct (no "
+        f"referrer)' has no source to repeat, so the doubling target is the top "
+        f"*attributable* channel above."
+        if tch == UNATTRIBUTED and tc
+        else ""
     )
     out.append("")
     out.append("## Per-channel (from referrer)")
@@ -339,10 +406,12 @@ def render_funnel_block(data, start_jst, end_jst):
             f"{pct(r['human'], data['total_human'])} | {action} |"
         )
     tch, tcv = top_channel(data)
+    tach, tacv = top_attributable_channel(data)
     lines.append("")
     lines.append(
         f"Human total **{data['total_human']}** · nonhuman {data['total_nonhuman']} · "
-        f"top channel **{tch}** ({tcv['human']} human)."
+        f"top channel **{tch}** ({tcv['human']} human) · double the top *attributable* "
+        f"channel **{tach}** ({tacv['human']} human)."
     )
     lines.append("")
     lines.append(END)

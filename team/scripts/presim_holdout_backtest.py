@@ -201,7 +201,7 @@ def backtest(holdout_path=DEFAULT_HOLDOUT, null_path=DEFAULT_NULL, account='dice
         null_mae_mean=null.get('null_mae_mean'),
         null_mae_median=null.get('null_mae_median'),
         mae_minus_null_mae=round(mae - float(null_mae), 4) if n and null_mae is not None else None,
-        note='median/mean over |ln(pred_impr/actual_impressions)|; mae=mean |pred-actual| impressions; null from team/bench/holdout-1202-null.json.',
+        note='median/mean over |ln(pred_impr/actual_impressions)|; mae=mean |pred-actual| impressions; null from %s.' % os.path.basename(null_path),
     )
     if n:
         default_preds = default_predictions(pairs)

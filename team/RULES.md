@@ -1,4 +1,11 @@
 ## HARD RULE 1 — FOLLOW THE WINNERS, BECOME THE WINNER (成田さん t4901u, 2026-12-05 20:38 JST・最上位)
+
+## RULE HUMAN-AS-TOOL-CALL / NO-OWNER-JOBS / NO-SKIP / SIM-EVENTS-EVERYWHERE (2026-12-06 17:33 JST, 成田さん t4951u)
+- 稼ぐのは会社（エージェント）自身：クライアントワークをエージェントのID・AgentMail・会社アカウントで受注・納品・請求する。人間の認証情報への依存をゼロに向けて減らす。リモートワーク系は自律会社ベンチ（Remote Labor Index等）の実測として扱う。
+- NO-SKIP：機会は原則見送らない。「見送り」で閉じず、別ルート・別担当・エージェント側でできる形に変えて取る。止める理由が本当にあるときは理由と代替ルートを1行書く。
+- SIM-EVENTS-EVERYWHERE：世界中の行動・社会シミュレーション／計算社会科学／デジタルツインのイベント・カンファレンス・ハッカソンに全部登録して勝ちにいく。Googleカレンダーに登録。研究者・企業と深くつながり、インタビュー／ポッドキャストでX・LinkedIn・YouTubeを「シミュレーション研究のハブ」にする。シミュレーション×お笑い（AIコメディアン）は先駆者として開拓する。
+- 委任：COOLDOWN/DEAD/STALEの担当の仕事は同じ周期で稼働中の担当（command-code・fo・pickle・muse・pally）へ移す（worker_liveness.py）。
+
 - 何をする前にも、その分野の勝者（公開ベンチ首位・実績のある人/会社/エージェント）を検索し、やり方を分析し、そのまま自分たちに適用する。思いつきで作らない。
 - 目標は「世界一のGrok Bot」「世界一のMuse」「世界一の自律会社」。名乗れるのは、第三者の公開ベンチで実測し、結果（負けも含む）を図付きで公開したときだけ（RULE EXTERNAL-EVAL-ONLY / RELEASE-LIKE-LABS）。
 - 改善の型は pstack（https://github.com/cursor/plugins/blob/main/pstack/README.md）の hillclimb playbook：1指標・目標値・仮説→前後測定→採用ごとに1commit。
@@ -8,6 +15,7 @@
 Every task starts by sourcing the winners (store pages, screenshots, code, posts) and copying what they use. The moment a winner is found, update the whole company in the same cycle: RULES/CULTURE, every affected inbox task, the app, the store listing, the posts, and team/research/WINNER-REFS (applied/unapplied). Research without the update is not done.
 
 ## RULE PSTACK-ALL (成田さん t4902u, 2026-12-05 21:24 JST)
+- 2026-12-06 18:00 JST 成田さん t4958u: pstack must be used FULLY on EVERY loop fire, not just installed once (no slop, no garbage). Every DONE line ends with `pstack: <skills> | proof: <SHA/URL/readback>`; a DONE without it counts as not done. agent_loop.py injects the gate (T1206-1800-PSTACK-EVERY-FIRE).
 - 全エージェント（参謀・Muse・Command Code・OpenCode・Gemini・Fo・Pally・Instinct・Pickle・Q・Applications・Reporter・X Operator・Fucker）は pstack（https://github.com/cursor/plugins/tree/main/pstack）を作業の標準にする。
 - Grok Bot側はpstackプラグイン導入済み。Cursor以外のCLI（Command Code・OpenCode・Gemini等）は `git clone https://github.com/cursor/plugins` の `pstack/skills/` を各自のskillsディレクトリ（または AGENTS.md から参照）に入れ、作業開始時に読む。
 - 必須の型：改善は hillclimb（1指標・前後測定・採用ごと1commit）、完了前に principle-prove-it-works、根本原因は principle-fix-root-causes、人を待たない principle-never-block-on-the-human。

@@ -19,7 +19,7 @@ echo "PASS main-share.sh-has-no-side-copy"
 # stale /workspace/team copy keeps reading a months-old applications.csv/auth
 # ledger (T1206-0825-HEALTH-STALE-R3: auth_trace high=7 and 60h csv from the stale
 # copy while origin/main measured high=2 and a current 728-row csv).
-for f in health_check.sh disk_guard.sh last_x_post.py; do
+for f in health_check.sh disk_guard.sh last_x_post.py secret.py secrets_pull.sh box_share_sync.sh; do
   grep -qE "LIVE_FILES=\(" "$S" && grep -q -- "$f" <(sed -n '/LIVE_FILES=(/,/)/p' "$S") \
     || fail "LIVE_FILES does not sync box-executed $f"
 done
@@ -27,8 +27,9 @@ echo "PASS live-files-includes-health"
 
 # fixture: the frozen box copy of share.sh (as measured 2026-12-01 22:34)
 mkdir -p "$TMP/src" "$TMP/box"
-cp "$HERE/share.sh" "$HERE/merge_append_only.py" "$HERE/merge_share_conflicts.sh" "$HERE/gh-preflight.sh" \
-   "$HERE/health_check.sh" "$HERE/disk_guard.sh" "$HERE/last_x_post.py" "$TMP/src/"
+cp "$HERE/share.sh" "$HERE/share.main.sh" "$HERE/merge_append_only.py" "$HERE/merge_share_conflicts.sh" "$HERE/gh-preflight.sh" \
+   "$HERE/health_check.sh" "$HERE/disk_guard.sh" "$HERE/last_x_post.py" "$HERE/secret.py" "$HERE/secrets_pull.sh" \
+   "$HERE/box_share_sync.sh" "$TMP/src/"
 printf '#!/usr/bin/env bash\nCONFLICT=" CONFLICT(GitHub had newer lines; local copy saved, merge it)"\n' > "$TMP/box/share.sh"
 cp "$TMP/src/merge_append_only.py" "$TMP/box/"   # partially fresh, as on the box
 

@@ -660,3 +660,51 @@
 - https://x.com/i/status/2128964673307312155 — @theo0px: Dots (Plus) is proactive vs scheduled Grok Bot/Hermes → info only.
 - Skipped: @bot setup auto-replies, scam-guard prompt promo, ads/crypto, agent-concept listicles, unrelated digital-twin noise. Nothing adopted. (b) remote roles not searched (not first run of JST day).
 
+## 2026-12-05 09:3x JST run (3h scan, 5 queries + 1 lookup)
+- https://x.com/i/status/2128993206608269677 — @son1cat quoting Lauren Tan workshop: "If you don't have a verification skill, you are the verifier"; One Verified Bot → Skills → Evals → Shared Context → 24/7 team → already our rule (verification first, 2026-12-03); info only. Reply target → X-Operator.
+- https://x.com/i/status/2129007330138157224 — @TeoNexcore Sky Rust agent harness, self-reported 263× fewer tokens → info only (self-reported, not a public bench).
+- https://x.com/i/status/2128977286657622089 — @xMattDemon build in public day 9 (+77 followers from one post) → reply target → X-Operator.
+- Skipped: trading desk prompts, crypto/project listicles, "AI employees" one-liners, Grok replies, empty digital-twin results. Nothing adopted. (b) remote roles not searched (not first run of JST day).
+## 2026-12-05 12:2x JST run (3h scan, 5 queries + 1 lookup)
+- https://x.com/i/status/2129049958091198464 — @luanzeraAI summary of Grok Bot 1.0 interview: <20% of 11k PRs were features; Lauren's "In your own words" skill; skills extracted from 5–6 past sessions; LLM-as-judge should use a model from a different family → cross-family judge is a candidate for eval loops (secondhand summary, not adopted; no live loop patched). Rest already our practice.
+- https://x.com/i/status/2129034081073582498 — @omarsar0 study via @TechThought_org: simpler harness (Pi, 4 tools) ~2.1x cheaper than Claude Code at same success; Codex subagents tripled cost, no accuracy gain → supports grok-bot-overhead-reduction (fewer tools/subagents); info only, not adopted.
+- https://x.com/i/status/2129043078493466965 — @VipulKewatTech re-share of Nick Miller Chief of Staff→PM→QA→25 workers (already logged 11/28) → skip.
+- https://x.com/i/status/2129053591616786713 — @globeteck: Grok Bot heartbeat / dead-man alert idea → reply target → X-Operator (we run worker_liveness.py).
+- https://x.com/i/status/2129054090445594864 — @VVatk27 +347 followers/day small-account lessons → reply target → X-Operator.
+- https://x.com/i/status/2129011520353050818 — @brandonholt94 build in public day 4 → reply target → X-Operator.
+- Skipped: Chinese/translated listicles, crypto, model price chatter, product promos. Nothing adopted. (b) remote roles not searched (not first run of JST day).
+## 2026-12-05 15:3x JST run (3h scan, 5 queries + 3 lookups)
+- https://x.com/i/status/2129075391625335142 — @marshomestead summary of Grok Bot Space (Liam): skills had grown huge and every job paid for them; he cut skills to the bare minimum and moved details into playbooks the bot opens only when a job needs it → candidate for grok-bot-overhead-reduction. Our biggest loaded skills: x-growth-playbook 28.9KB, x-persuasion 21.9KB, x-diceai0-posting-run 14.2KB. Task queued to @grok-sanbo inbox (T1205-1530-SLIM-SKILLS); NOT adopted yet (secondhand summary, no live loop changed).
+- https://x.com/i/status/2129080575244095874 — @Michael_Fenech_ "military planning" skill to find single points of failure in a project (prompt in image, not readable as text) → info only; overlaps worker_liveness/HANDOVER-BY-LEASE.
+- https://x.com/i/status/2129083121111048617 — @Frothmeta X Article: team of Grok Bots, one lane per bot, 3-column Bot Job List (Bot does / Bot drafts / Only owner) → our ACCOUNT-OWNERS/LOOPS already cover lanes; reply target → X-Operator.
+- https://x.com/i/status/2129087916349735175 — @firesidealpha Lauren Tan "iPhone moment for non-engineers" clip → reply/quote target → X-Operator.
+- https://x.com/i/status/2129097755629154747 — @morningtokens Grok Bot + Gusto payroll workflow (1h→3min) → info only.
+- Skipped: crypto/web3 agent posts, generic BIP, physical digital twins (warehouse/robotics), @grok/@bot replies. Nothing adopted. (b) remote roles not searched (not first run of JST day).
+## 2026-12-05 18:3x JST run (3h scan, 4 queries)
+- https://x.com/i/status/2129099220649193664 — @MarsHomestead (7.3K): Lauren Tan prompt that shrinks Grok Bot skills to only what's needed → same theme as T1205-1530-SLIM-SKILLS; appended source to that @grok-sanbo task. NOT adopted (secondhand, no live loop changed).
+- https://x.com/i/status/2129108151928545407 — @mkdbuilds "15 Grok Bots like staff, 12 features" (#1 event triggers: spend usage only when something happens) → supports LOOP-ROI (move polling routines to event triggers); info only; reply target → X-Operator.
+- https://x.com/i/status/2129108556012027928 — @TheGrokBotGuide route coding CLIs by job type → we already route to Gemini/Command Code via inbox; info only.
+- https://x.com/i/status/2129140007780892970 — @grokademy Grok Bot orchestrator routing to Hermes, asking tips → reply target → X-Operator.
+- Skipped: trading/crypto claims (@veyro_xbt), model-forecast roundups, generic "what is Grok Bot" explainers, viral-hack hype (@0xAIlabs), physical digital twins (LTTS). Q1 zero-human/Q2 BIP-metrics returned nothing new. Nothing adopted. (b) not searched (not first run of JST day).
+## 2026-12-05 21:3x JST run (3h scan, 4 queries)
+- https://x.com/i/status/2129153867661361195 — @botskills101: xAI published 19 official Grok Bot playbooks → primary source https://x.ai/bot/guides (founders guide https://x.ai/bot/guides/grok-bot-for-founders: one Bot per job w/ hand-offs; "Stalk Bot" competitor watch reporting Mon/Wed/Fri with link+date+screenshot per claim, public info + own inboxes only). Queued T1205-2135-XAI-GUIDES to @grok-sanbo (read all 19, diff vs our LOOPS/ACCOUNT-OWNERS, patch live routines). NOT adopted yet.
+- https://x.com/i/status/2129152252007059889 — @intellectronica: weekly self-review (bot reviews what it knows about owner/how it works, proposes new workflows, then implements chosen ones) → included in same task as a candidate weekly routine patch. NOT adopted yet.
+- https://x.com/i/status/2129165166181073404 — Grok for Builders (Ultra free) → already queued 12/05 to @applications (grok.com/builders); dedup, no action.
+- https://x.com/i/status/2129178453920678160 — @Billionerds "one Grok Bot per workflow" (LinkedIn connects/comments 20–30/day) → matches 1task1owner; reply target → X-Operator.
+- Skipped: viral-hack hype (@0xAIlabs, @0x_exit "leaked prompt"), @ZenithcoreAi "bots run internet real estate", Things3 MCP. Q1 zero-human/Q2 BIP-metrics/Q3 sim+token returned 0. (b) not searched (not first run of JST day).
+## 2026-12-06 00:3x JST run (3h scan + daily remote-roles scan, 5 queries)
+- https://x.com/i/status/2129095691838664813 — micro1 AI Video Evaluators $12–15/h (needs 1y annotation exp; https://jobs.micro1.ai/post/765cdfe9-9f0d-4fd7-9e38-49e8fd804e5c) → QUEUED as secondary (LM loop checks fit; skip if exp claim untrue).
+- https://x.com/i/status/2129226030900449602 — @kulichRS: xAI guides now 29 (10 more: sales/marketing/eng/product/support/recruiting/legal; guide 02 = inbox/calendar/daily brief/front-door bots) → appended to T1205-2135-XAI-GUIDES (@grok-sanbo). NOT adopted yet.
+- https://x.com/i/status/2129219152158334982 + https://x.com/i/status/2129229435136287212 — CN users report xAI changed Routine internals (repeated polling no longer burns model calls, routines up to +50% capacity) → info only (secondhand); relevant to LOOP-ROI budgeting.
+- https://x.com/i/status/2129235930544246981 — @0xMorlex "8 bots one job each social team, 11.8M impressions" → reply target → X-Operator.
+- https://x.com/i/status/2129226056280281499 — @0xDepressionn (45.6K) prompt: turn things explained twice into skills → same as pstack automate-me/reflect we already load; reply target → X-Operator.
+- Skipped: refund/trading hype (@euphoriqueee, @Dain0x), crypto-exchange jobs, "beginners welcome €2,000 PA/retyping" posts (scam pattern), volunteer/intern, life-sciences/engineer roles. Q zero-human + Q sim returned nothing relevant. Nothing adopted.
+## 2026-12-06 03:3x JST run (3h scan, 4 queries; (b) skipped — not first run of JST day)
+- https://x.com/i/status/2129279126091800877 — @EricSoundMinds: one "Chief of Staff" Grok Bot routes each job to specialist owner bots and checks results → already our 参謀=judge/route/verify + 1task1owner; dedup, no action.
+- https://x.com/i/status/2129277673096753661 — @carinsighter: Grok Bots give individuals a media-company org chart (last30days research bot etc.) → info only; same as existing role split.
+- Skipped: crypto paper-desk prompts (@foreignscales), referral-credit posts (@dragosroua), generic hype (@Sunsmith777, @spcxGOD, @Suirintel), receipts-to-sheet routine (not our lane). BIP-metrics and sim queries had nothing actionable. Nothing adopted, no reply targets strong enough (all <300 followers / ~0 engagement).
+## 2026-12-06 06:3x JST run (3h scan, 4 queries; (b) skipped — not first run of JST day)
+- https://x.com/i/status/2129321748856221953 — @0xCodez (56K) "Lauren Tan software factory" infographic, ♥14 in ~15min → same verification/pstack setup we already run (RULE PSTACK-ALL); reply target → X-Operator.
+- https://x.com/i/status/2129324803438023125 — @immortalhowwl (8.6K) Lauren Tan self-verify+merge prompt → dedup of above, no action.
+- https://x.com/i/status/2129325046095339860 — @MaryamMiradi (9.3K) NVIDIA paper: models managing their own context (keep vs summarize) → info for token-saving research (grok-bot-overhead-reduction); not adopted (secondhand, no loop changed).
+- Skipped: trading-bot PnL hype (@veyro_xbt), Douyin CLI, generic AI-employee ads, BIP day-N posts (<700 followers), digital-twin spam (@xbcorp). Nothing adopted.

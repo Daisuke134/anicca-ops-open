@@ -88,8 +88,8 @@ def main() -> int:
     if args.claim:  # also allowed with --dry-run, so the claim path can be tested without publishing
         with open(CLAIMS, "a", encoding="utf-8") as fh:
             for item in todo:
-                fh.write(f"- POST-CLAIM | {stamp} | opencode | tiktok:{item['account']} | create | {item['source_url']}\n")
-        if not push(f"opencode: POST-CLAIM tiktok daily loop {today}"):
+                fh.write(f"- POST-CLAIM | {stamp} | {args.poster} | tiktok:{item['account']} | create | {item['source_url']}\n")
+        if not push(f"{args.poster}: POST-CLAIM tiktok daily loop {today}"):
             print("BLOCKED: could not push POST-CLAIM")
             return 2
 
@@ -137,7 +137,7 @@ def main() -> int:
             continue
         item["used_on"] = today
         with open(ACTIVITY, "a", encoding="utf-8") as fh:
-            fh.write(f"- {stamp} | @opencode | POSTED | tiktok:{item['account']} — {item['title'] or item['id']}"
+            fh.write(f"- {stamp} | @{args.poster} | POSTED | tiktok:{item['account']} — {item['title'] or item['id']}"
                      f"（Postiz `{postiz_id}`）。勝者原典 {item['source_url']} 。loop: team/scripts/tiktok_daily.py"
                      f" | {item['source_url']}\n")
         with open(QUEUE, "w", encoding="utf-8") as fh:

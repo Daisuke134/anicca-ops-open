@@ -56,6 +56,45 @@ def wrap(d: ImageDraw.ImageDraw, text: str, font, maxw: int) -> list[str]:
     return out
 
 
+def value_card(txt: str, num: int, footer: str, path: str) -> None:
+    img = background(num)
+    d = ImageDraw.Draw(img)
+    f = ImageFont.truetype(W6, 86)
+    small = ImageFont.truetype(W3, 44)
+    d.text((96, 150), f"{num:02d}", font=ImageFont.truetype(W6, 58), fill=(120, 132, 120))
+    rows = wrap(d, txt, f, 880)
+    lh = 126
+    y = (H - lh * len(rows)) // 2 - 40
+    for r in rows:
+        d.text(((W - d.textlength(r, font=f)) / 2, y), r, font=f, fill=(46, 52, 46))
+        y += lh
+    d.text(((W - d.textlength(footer, font=small)) / 2, H - 230), footer,
+           font=small, fill=(110, 118, 110))
+    img.save(path, format="JPEG", quality=92)
+
+
+def cta_card(txt: str, footer: str, path: str) -> None:
+    """App-CTA card. Per the winner (https://x.com/julscales/status/2126737897965658193),
+    the CTA belongs on slide 3 / early, never the last slide. Rendered as an accent panel."""
+    img = background(0)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([64, 280, W - 64, H - 400], radius=48, fill=(249, 245, 237))
+    eyebrow = ImageFont.truetype(W6, 52)
+    small = ImageFont.truetype(W3, 44)
+    f = ImageFont.truetype(W6, 76)
+    d.text((120, 340), "Anicca", font=eyebrow, fill=(120, 110, 96))
+    rows = wrap(d, txt, f, 820)
+    lh = 112
+    y = (H - lh * len(rows)) // 2 + 40
+    for r in rows:
+        d.text(((W - d.textlength(r, font=f)) / 2, y), r, font=f, fill=(46, 52, 46))
+        y += lh
+    if footer:
+        d.text(((W - d.textlength(footer, font=small)) / 2, H - 300), footer,
+               font=small, fill=(110, 118, 110))
+    img.save(path, format="JPEG", quality=92)
+
+
 def main() -> int:
     a = argparse.ArgumentParser()
     a.add_argument("--lines-file", required=True)
@@ -65,24 +104,24 @@ def main() -> int:
 
     data = json.load(open(args.lines_file, encoding="utf-8"))
     lines = data["lines"]
+    footer = data.get("footer") or args.footer
+    # build the card sequence: value lines, with an optional CTA card inserted early
+    seq = [("value", t) for t in lines]
+    cta = (data.get("cta") or "").strip()
+    if cta:
+        idx = int(data.get("cta_index", 3))  # 1-based slide position; winner says slide 3
+        at = max(0, min(idx - 1, len(seq)))
+        seq.insert(at, ("cta", cta))
     os.makedirs(args.out_dir, exist_ok=True)
     paths = []
-    for i, txt in enumerate(lines, 1):
-        img = background(i)
-        d = ImageDraw.Draw(img)
-        f = ImageFont.truetype(W6, 86)
-        small = ImageFont.truetype(W3, 44)
-        d.text((96, 150), f"{i:02d}", font=ImageFont.truetype(W6, 58), fill=(120, 132, 120))
-        rows = wrap(d, txt, f, 880)
-        lh = 126
-        y = (H - lh * len(rows)) // 2 - 40
-        for r in rows:
-            d.text(((W - d.textlength(r, font=f)) / 2, y), r, font=f, fill=(46, 52, 46))
-            y += lh
-        d.text(((W - d.textlength(args.footer, font=small)) / 2, H - 230), args.footer,
-               font=small, fill=(110, 118, 110))
-        p = os.path.join(args.out_dir, f"{i:02d}.jpg")
-        img.save(p, format="JPEG", quality=92)
+    vnum = 0
+    for pos, (kind, txt) in enumerate(seq, 1):
+        p = os.path.join(args.out_dir, f"{pos:02d}.jpg")
+        if kind == "cta":
+            cta_card(txt, data.get("cta_footer", ""), p)
+        else:
+            vnum += 1
+            value_card(txt, vnum, footer, p)
         paths.append(p)
     print(json.dumps({"cards": paths, "title": data.get("title", "")}, ensure_ascii=False))
     return 0

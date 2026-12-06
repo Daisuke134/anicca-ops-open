@@ -15,9 +15,20 @@ fail(){ echo "FAIL $*" >&2; exit 1; }
 grep -q 'local copy saved' "$HERE/share.sh" && fail "share.sh on main still writes a side copy"
 echo "PASS main-share.sh-has-no-side-copy"
 
+# 0b. health_check.sh is a box-executed file, so it must be in LIVE_FILES or the
+# stale /workspace/team copy keeps reading a months-old applications.csv/auth
+# ledger (T1206-0825-HEALTH-STALE-R3: auth_trace high=7 and 60h csv from the stale
+# copy while origin/main measured high=2 and a current 728-row csv).
+for f in health_check.sh disk_guard.sh last_x_post.py; do
+  grep -qE "LIVE_FILES=\(" "$S" && grep -q -- "$f" <(sed -n '/LIVE_FILES=(/,/)/p' "$S") \
+    || fail "LIVE_FILES does not sync box-executed $f"
+done
+echo "PASS live-files-includes-health"
+
 # fixture: the frozen box copy of share.sh (as measured 2026-12-01 22:34)
 mkdir -p "$TMP/src" "$TMP/box"
-cp "$HERE/share.sh" "$HERE/merge_append_only.py" "$HERE/merge_share_conflicts.sh" "$HERE/gh-preflight.sh" "$TMP/src/"
+cp "$HERE/share.sh" "$HERE/merge_append_only.py" "$HERE/merge_share_conflicts.sh" "$HERE/gh-preflight.sh" \
+   "$HERE/health_check.sh" "$HERE/disk_guard.sh" "$HERE/last_x_post.py" "$TMP/src/"
 printf '#!/usr/bin/env bash\nCONFLICT=" CONFLICT(GitHub had newer lines; local copy saved, merge it)"\n' > "$TMP/box/share.sh"
 cp "$TMP/src/merge_append_only.py" "$TMP/box/"   # partially fresh, as on the box
 

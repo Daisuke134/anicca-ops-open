@@ -6,7 +6,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from delegation_coverage import (
-    JST, classify, iter_open_tasks, load_activity_times, parse_ts,
+    JST, classify, iter_open_tasks, load_activity_times, parse_ts, stamp_text,
 )
 
 NOW = dt.datetime(2026, 12, 1, 9, 20, tzinfo=JST)
@@ -51,6 +51,45 @@ class TestCoverage(unittest.TestCase):
         out = dedupe(rows, {"T1201-0100-OLD"})
         self.assertEqual([t["id"] for t in out], ["T1201-0945-MG06-UPLIFTRF"])
         self.assertEqual(out[0]["worker"], "command-code")
+
+    def test_bare_captured_stamp_parses(self):
+        # Regression T1206-1030-COVERAGE-CLAIM: ACT_RE / CLAIM_TS_RE capture the
+        # stamp WITHOUT the trailing "JST"; STAMP_RE used to require " JST", so
+        # every claim and ACTIVITY proof parsed to None and a live claim read as
+        # stale_claimed (in_progress_real=0 while command-code held MG06 at 10:27).
+        self.assertEqual(stamp_text("2026-12-06 10:27"), "2026-12-06 10:27")
+        self.assertEqual(stamp_text("2026-12-06 10:2x"), "2026-12-06 10:25")
+        self.assertEqual(stamp_text("… 2026-12-06 10:27 JST …"), "2026-12-06 10:27")
+        self.assertIsNotNone(parse_ts(stamp_text("2026-12-06 10:27") or ""))
+
+
+LIVE_INBOX = (
+    "- [~] @command-code T1206-0945-MG06-POWER-COMMIT-R2: reproduce the DR-learner "
+    "power sizing | from: @sanbo — CLAIMED commandcode@box 2026-12-06 10:27 JST\n"
+)
+LIVE_ACT = (
+    "- 2026-12-06 10:27 JST | @command-code (box loop) | START | "
+    "T1206-0945-MG06-POWER-COMMIT-R2 claimed by commandcode@box (self-driven loop)\n"
+)
+
+
+class TestLiveClaimIsCounted(unittest.TestCase):
+    """The exact 10:28 JST state: a box loop claim written 10:27 with a START
+    ACTIVITY line the same minute must read in_progress_real, not stale_claimed."""
+
+    NOW_1028 = dt.datetime(2026, 12, 6, 10, 28, tzinfo=JST)
+
+    def test_claimed_with_fresh_activity(self):
+        activity = load_activity_times(LIVE_ACT)
+        self.assertIsNotNone(activity.get("T1206-0945-MG06-POWER-COMMIT-R2"))
+        task = iter_open_tasks(LIVE_INBOX, "command-code")[0]
+        self.assertIsNotNone(task["claim_ts"])
+        self.assertEqual(classify(task, activity, self.NOW_1028), "in_progress_real")
+
+    def test_claim_ts_alone_is_fresh(self):
+        # Even if the ACTIVITY line has not landed, a 10:27 claim is proof at 10:28.
+        task = iter_open_tasks(LIVE_INBOX, "command-code")[0]
+        self.assertEqual(classify(task, {}, self.NOW_1028), "in_progress_real")
 
 
 if __name__ == "__main__":

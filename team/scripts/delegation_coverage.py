@@ -55,11 +55,18 @@ def root_from(here: Path | None = None) -> Path:
     return Path.cwd()
 
 
-STAMP_RE = re.compile(r"(\d{4}-\d{2}-\d{2}\s+\d{2}:\d)(x|\d)(?=\s+JST)")
+STAMP_RE = re.compile(r"(\d{4}-\d{2}-\d{2}\s+\d{2}:\d)(x|\d)(?=\s+JST|\s*$)")
 
 
 def stamp_text(s: str) -> str | None:
-    """First JST timestamp on the line; a hedged minute ("20:4x") -> midpoint "20:45"."""
+    """First JST timestamp on the line; a hedged minute ("20:4x") -> midpoint "20:45".
+
+    Accepts both a full line ("… 20:4x JST …") and an already-captured bare
+    timestamp ("2026-12-06 10:27" or "2026-12-06 10:2x") — ACT_RE and
+    CLAIM_TS_RE capture the stamp *without* the trailing "JST", so requiring
+    " JST" here silently turned every claim/ACTIVITY proof into None
+    (T1206-1030-COVERAGE-CLAIM).
+    """
     m = STAMP_RE.search(s)
     if not m:
         return None

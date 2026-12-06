@@ -1,53 +1,68 @@
 {
  "diceai0": {
-  "followers": 1911,
-  "posts_total": 6875,
-  "followers_as_of": "2026-12-04 09:3x",
-  "followers_source": "X API public_metrics via x.getUsersByUsernames 2026-12-04 09:3x JST",
-  "views_7d": 38340,
-  "posts_7d": 137,
-  "posts_24h": 11,
-  "last_post": "2026-12-04 09:32",
-  "views_7d_source": "X API search_posts_all from:diceai0 -is:reply -is:retweet impression_count, 7d window to 2026-12-04 09:3x JST (all pages); raw metrics/x/diceai0-originals-7d-2026-12-04.json",
-  "views_as_of": "2026-12-04 09:3x",
-  "posts_48h": 30,
+  "followers": 2004,
+  "posts_total": 7492,
+  "followers_as_of": "2026-12-06 09:3x",
+  "followers_source": "X API public_metrics via x.getUsersByUsernames 2026-12-06 09:3x JST",
+  "views_7d": 40647,
+  "posts_7d": 2011,
+  "posts_24h": 343,
+  "last_post": "2026-12-06 09:21",
+  "views_7d_source": "X API v2 get_users_posts exclude replies/retweets impression_count, 7d window to 2026-12-06 09:3x JST, paged by end_time (189 originals, complete); all-post count via get_posts_counts_recent",
+  "views_as_of": "2026-12-06 09:3x",
+  "posts_48h": 47,
   "double_posts_7d": [
+   {
+    "first": "https://x.com/diceai0/status/2127377515958411452",
+    "second": "https://x.com/diceai0/status/2127378279548043364",
+    "gap_s": 182,
+    "at_jst": "11-30 21:21"
+   },
    {
     "first": "https://x.com/diceai0/status/2127708869015060729",
     "second": "https://x.com/diceai0/status/2127708984840798406",
+    "gap_s": 28,
     "at_jst": "12-01 19:18"
    },
    {
     "first": "https://x.com/diceai0/status/2127921189746077867",
     "second": "https://x.com/diceai0/status/2127921269303599288",
+    "gap_s": 19,
     "at_jst": "12-02 09:22"
    },
    {
     "first": "https://x.com/diceai0/status/2128450520020816302",
     "second": "https://x.com/diceai0/status/2128450648224010567",
+    "gap_s": 30,
     "at_jst": "12-03 20:25"
    }
   ],
-  "all_posts_incl_replies_2d": 444
+  "originals_7d": 189,
+  "posts_24h_originals": 20,
+  "top_7d": {
+   "url": "https://x.com/diceai0/status/2126983593545109890",
+   "views": 2089
+  },
+  "median_views": 91
  },
  "selawmqt": {
   "followers": 12,
   "posts_total": 923,
-  "followers_as_of": "2026-12-04 09:3x",
-  "followers_source": "X API public_metrics 2026-12-02 09:4x JST",
+  "followers_as_of": "2026-12-06 09:3x",
+  "followers_source": "X API public_metrics via x.getUsersByUsernames 2026-12-06 09:3x JST",
   "views_7d": 0,
   "posts_7d": 0,
   "posts_24h": 0,
   "last_post": "2026-11-17 18:07",
-  "views_7d_source": "tweet_count 923 unchanged since 11/30 → 0 posts; last 11/17 18:07",
-  "views_as_of": "2026-11-28 09:35",
+  "views_7d_source": "X API v2 get_users_posts + get_posts_counts_recent from:selawmqt 7d to 2026-12-06 09:3x JST: 0",
+  "views_as_of": "2026-12-06 09:3x",
   "posts_48h": 0
  },
  "Manageraqo": {
   "followers": 0,
   "posts_total": 0,
-  "followers_as_of": "2026-12-04 09:3x",
-  "followers_source": "X API public_metrics via x.get_users_by_usernames 2026-11-28 09:33 JST",
+  "followers_as_of": "2026-12-06 09:3x",
+  "followers_source": "X API public_metrics 2026-12-06 09:3x JST",
   "posts_7d": 0,
   "posts_24h": 0
  }

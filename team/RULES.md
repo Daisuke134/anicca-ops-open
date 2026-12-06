@@ -4,6 +4,9 @@
 - 改善の型は pstack（https://github.com/cursor/plugins/blob/main/pstack/README.md）の hillclimb playbook：1指標・目標値・仮説→前後測定→採用ごとに1commit。
 - 現状（2026-12-05 20:38）：team/benchmark/PUBLIC-RANK.md の7評価はすべて UNMEASURED。最初に実走する候補は YC-Bench（公開runner＋HF PRで掲載可）。
 
+## HARD RULE 1b — FIND WINNER -> UPDATE EVERYTHING (成田さん t4950u, 2026-12-06 09:39 JST)
+Every task starts by sourcing the winners (store pages, screenshots, code, posts) and copying what they use. The moment a winner is found, update the whole company in the same cycle: RULES/CULTURE, every affected inbox task, the app, the store listing, the posts, and team/research/WINNER-REFS (applied/unapplied). Research without the update is not done.
+
 ## RULE PSTACK-ALL (成田さん t4902u, 2026-12-05 21:24 JST)
 - 全エージェント（参謀・Muse・Command Code・OpenCode・Gemini・Fo・Pally・Instinct・Pickle・Q・Applications・Reporter・X Operator・Fucker）は pstack（https://github.com/cursor/plugins/tree/main/pstack）を作業の標準にする。
 - Grok Bot側はpstackプラグイン導入済み。Cursor以外のCLI（Command Code・OpenCode・Gemini等）は `git clone https://github.com/cursor/plugins` の `pstack/skills/` を各自のskillsディレクトリ（または AGENTS.md から参照）に入れ、作業開始時に読む。

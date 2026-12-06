@@ -2309,3 +2309,11 @@ POST-RELEASE | 2026-12-01 21:37 JST | x-operator | x:@diceai0 | 21:00 batch done
 - 2026-12-05 09:37 JST POST-RELEASE x-operator @diceai0 batch 1205-0920 done (12 replies, 2 reposts)
 - [x] 2026-12-05 JST | chatgpt | EC07 #963 read-only dependency graph and conditional outage simulation; no live changes | https://github.com/Daisuke134/anicca-ops/issues/963 | RELEASED: https://github.com/Daisuke134/anicca-ops/blob/main/files/research-artifacts/ec07-20261205/deep-research.md ; acceptance TODO
 - [x] 2026-12-06 JST | chatgpt | EC08 #964 read-only capital governance and offline scenarios; no solicitation or funds movement | https://github.com/Daisuke134/anicca-ops/issues/964 | RELEASED: https://github.com/Daisuke134/anicca-ops/blob/main/files/research-artifacts/ec08-20261206/deep-research.md ; acceptance TODO
+- 2026-12-06 07:3x JST POST-CLAIM x-operator @diceai0 batch 1206-0719 (3 reply-backs, 8 replies, 1 quote, 2 reposts)
+- 2026-12-06 07:40 JST POST-RELEASE x-operator @diceai0 batch 1206-0719 done (10 replies, 1 quote, 1 repost)
+- 2026-12-06 08:2x JST POST-CLAIM x-operator @diceai0 batch 1206-0819 (JA connect + link, 1 reply-back, 7 replies, 2 reposts)
+- 2026-12-06 08:40 JST POST-RELEASE x-operator @diceai0 batch 1206-0819 done
+- 2026-12-06 09:2x JST POST-CLAIM x-operator @diceai0 batch 1206-0915 (2 reply-backs, 7 replies, 1 quote, 2 reposts)
+- 2026-12-06 09:35 JST POST-RELEASE x-operator @diceai0 batch 1206-0915 done
+- 2026-12-06 10:3x JST POST-CLAIM x-operator @diceai0 batch 1206-1023 (6 reply-backs, 5 replies, 2 reposts)
+- 2026-12-06 10:46 JST POST-RELEASE x-operator @diceai0 batch 1206-1023 done

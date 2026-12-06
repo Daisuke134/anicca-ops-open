@@ -551,3 +551,12 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - **Jean**: synthetic-respondent Q&A labeled as synthetic, also inside Claude (early access). https://x.com/jean_tech_ai/status/2128927629692547271
 - Adjacent: Twinspot ("real people's AI twins, not synthetic respondents") https://x.com/DawnNg93/status/2128942229435892217 ; judysun233 co-author note on OdysSim (already listed). 
 - Skipped: Aaru/Simile name collisions (Tamil TV, Italian), AI-roadmap bait, robot-company hype, crypto digital twin (Kenomic), unverified "Polsia product going away" reply, rohit_swerashi GeniOS self-promo, repeats (Micemax, Hack Hokkaido, Percio, OSim-8B, YunaElira, empyredev, ailon_build).
+
+## 2026-12-06 10:00 run (window ~Dec 4–Dec 6)
+- **Ben Broca (@Bencera, Polsia) "playbook for running a company when AI does the work"** — 8 steps: humans set direction, talk to customers and sell; agents build v1 and run repeatable ops with yes/no approval; try an agent before every hire. 3,774 views, 43 bookmarks. https://x.com/Bencera/status/2128949391222284573
+- **Markus Buehler (MIT): agent swarm that evolves in weight space** — hundreds of agents from identical weights differentiate into populations with distinct behavioral trait tensors, shared + personal adapters on a frozen base model, and collectively discover laws. 6,158 views, 112 likes. https://x.com/ProfBuehlerMIT/status/2129187884670373921
+- **NanoCorp MCP** — "domain, site, payments, email, ads, and agents that run it 24/7" from inside Claude/Cursor/Lovable/Replit/Base44, no subscription (213 views; no revenue figure). https://x.com/plsoulie/status/2128950893630652562
+- **AixinSG article "Social Science ↔ LLM User Simulation ↔ Recommender Systems: The Averaging Trap"** — follow-up to Alignment by Stereotyping (398 views). https://x.com/AixinSG/status/2128672765461016625
+- Context (news): Cognition raised $3B at $78B; Devin revenue run rate >$1.4B (from $900M in Sept), per X News summary 2026-12-05. https://x.com/i/trending/2128568071681945906
+- Adjacent: michielmv — more tech companies started in Europe than the US this year, 60%+ solo (244 views, no source given). https://x.com/michielmv/status/2128822381930250296
+- Skipped: GhostGeta777 robot-company hype, TomasMann1878 founder-dunk meme, termix/MOTES agent-token shilling, grok auto-replies, rohit_swerashi self-promo, repeats (Micemax/Hack Hokkaido, YunaElira, QME LLM market research, LinkedIn synthetic respondents, Jean, Twinspot, IterPO, Polsia Dec 15 pivot, PersonaHive).

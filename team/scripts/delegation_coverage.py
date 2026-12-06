@@ -35,11 +35,34 @@ JST = dt.timezone(dt.timedelta(hours=9))
 FRESH_MIN = 30
 TASK_ID_RE = re.compile(r"\b(T\d{4}-[0-9A-Z][0-9A-Za-z-]*)\b")
 LINE_RE = re.compile(r"^-\s+\[([ xX~!])\]\s+(.*)$")
+# A task or heading a writer emitted as one string with a literal two-character
+# "\n" instead of a real line break. Every inbox reader anchors ^ at a real line
+# start, so such a task is invisible to iter_open_tasks, pick(), claim_task(),
+# count_open_tasks and this metric (measured 2026-12-07: 13 open tasks across 4
+# live inboxes hidden behind a literal "\n"; the earlier HACKATHON-FILTER skip
+# could not land because its target line was one of them). Split only where the
+# escape precedes a checkbox or a heading, so a literal "\n" inside prose or a
+# shell snippet stays literal.
+ESCAPED_LINE_BREAK_RE = re.compile(r"(?:\\n)+(?=[ \t]*(?:[-*]\s+\[[ xX~!w-]\]|#{1,6}\s))")
+
+
+def normalize_inbox_text(text: str) -> str:
+    """Turn a literal "\\n" before a task/heading boundary into a real line break.
+
+    Idempotent and lossless: no character is dropped, the boundary the writer
+    already meant becomes real. Prose and code literals are left intact.
+    """
+    return ESCAPED_LINE_BREAK_RE.sub("\n", text)
+
+
 ACT_RE = re.compile(
     r"^-?\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d[x\d])\s+JST\s+\|\s+([^|]+)\|\s+(\w+)\s+\|\s+(.*)$"
 )
 CLAIM_TS_RE = re.compile(r"CLAIMED\s+\S+\s+(\d{4}-\d{2}-\d{2}\s+\d{2}:\d[x\d])\s+JST")
 SUPERSEDED_RE = re.compile(r"\*\*SUPERSEDED\b")
+# A line explicitly re-labelled by delegation_reconcile --unown-dead. It must
+# count as unowned even if the reason text or body names some other @handle.
+UNOWNED_MARK_RE = re.compile(r"—\s*UNOWNED:")
 LIVE_INBOXES = (
     "command-code.md", "codex.md", "x-operator.md", "gemini.md",
     "opencode.md", "applications.md", "fucker.md", "muse.md",
@@ -117,7 +140,7 @@ def load_activity_times(text: str) -> dict[str, dt.datetime]:
 
 def iter_open_tasks(inbox_text: str, worker: str) -> list[dict]:
     out = []
-    for raw in inbox_text.splitlines():
+    for raw in normalize_inbox_text(inbox_text).splitlines():
         m = LINE_RE.match(raw)
         if not m:
             continue
@@ -135,7 +158,8 @@ def iter_open_tasks(inbox_text: str, worker: str) -> list[dict]:
             "worker": worker,
             "status": "claimed" if mark == "~" else "unclaimed",
             "claim_ts": claim_ts,
-            "has_owner_handle": bool(re.search(r"@[\w-]+", body)),
+            "has_owner_handle": bool(re.search(r"@[\w-]+", body))
+            and not UNOWNED_MARK_RE.search(body),
         })
     return out
 
@@ -166,7 +190,7 @@ _RANK = {"in_progress_real": 0, "stale_claimed": 1, "queued_unclaimed": 2, "unow
 
 def closed_ids_in(text: str) -> set[str]:
     out = set()
-    for raw in text.splitlines():
+    for raw in normalize_inbox_text(text).splitlines():
         m = LINE_RE.match(raw)
         if m and m.group(1) in "xX":
             tid = TASK_ID_RE.search(m.group(2))
@@ -213,7 +237,7 @@ def compute(root: Path, now: dt.datetime | None = None, *, inbox_texts: dict[str
             text = inbox_texts.get(name, "")
         worker = name[:-3]
         waiting += sum(line.startswith("- [!] ") and " — WAIT command-code until " in line
-                       for line in text.splitlines())
+                       for line in normalize_inbox_text(text).splitlines())
         rows.extend(iter_open_tasks(text, worker))
         closed |= closed_ids_in(text)
     raw_n = len(rows)

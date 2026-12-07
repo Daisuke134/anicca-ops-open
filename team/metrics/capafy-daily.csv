@@ -54,3 +54,9 @@ date,kind,orders,new_buyers,gross_revenue_usd,refunds_usd,net_revenue_usd,listin
 2026-12-01,day,10,10,0.0,0.0,0.0,unknown (Capafy publisher API has no views endpoint),,,,,通知/計上のみ・未入金 (Capafy totalPayout basis),2026-12-02 08:30 JST,api.capafy.ai /agent/sales/trend
 2026-12-02,day,0,0,0.0,0.0,0.0,unknown (Capafy publisher API has no views endpoint),,,,,通知/計上のみ・未入金 (Capafy totalPayout basis),2026-12-02 08:30 JST,api.capafy.ai /agent/sales/trend
 2026-12-02,payout_snapshot,,,,,,,15.6,0.0,148.58,0.0,未入金 (totalPayout 0),2026-12-02 08:30 JST,api.capafy.ai /agent/developer/payout-info
+2026-12-03,day,6,6,0.00,0.00,0.00,unknown (Capafy publisher API has no views endpoint),,,,,通知/計上のみ・未入金 (Capafy totalPayout basis),2026-12-08 04:30 JST,api.capafy.ai /agent/sales/trend
+2026-12-04,day,6,6,9.99,0.00,9.99,unknown (Capafy publisher API has no views endpoint),,,,,通知/計上のみ・未入金 (Capafy totalPayout basis),2026-12-08 04:30 JST,api.capafy.ai /agent/sales/trend
+2026-12-05,day,6,6,0.00,0.00,0.00,unknown (Capafy publisher API has no views endpoint),,,,,通知/計上のみ・未入金 (Capafy totalPayout basis),2026-12-08 04:30 JST,api.capafy.ai /agent/sales/trend
+2026-12-06,day,1,1,0.00,0.00,0.00,unknown (Capafy publisher API has no views endpoint),,,,,通知/計上のみ・未入金 (Capafy totalPayout basis),2026-12-08 04:30 JST,api.capafy.ai /agent/sales/trend
+2026-12-07,day,5,5,0.00,0.00,0.00,unknown (Capafy publisher API has no views endpoint),,,,,通知/計上のみ・未入金 (Capafy totalPayout basis),2026-12-08 04:30 JST,api.capafy.ai /agent/sales/trend
+2026-12-08,payout_snapshot,,,,,,,7.60,15.60,0.00,0.00,未入金 (totalPayout 0),2026-12-08 04:30 JST,api.capafy.ai /agent/developer/payout-info

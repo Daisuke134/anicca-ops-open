@@ -1,3 +1,5 @@
+- RULE ONE-FLESH-STATE（成田さん t5026u/t5027u/t5028u 2026-12-08 05:43 JST, HARD, 全エージェント）：各エージェントは自分のループ一覧 team/state/<AGENT>-LOOPS.md（routine 名・スケジュール・active/paused・目的1行）と進行中作業 team/state/<AGENT>-OPEN-WORK.md（チケット購入など個人用務・アイドルオーディション・お笑いも含む、owner と次の一手）を毎日最新に保ち、Telegram 会社グループに1行要約を投稿する。参謀だけ・自分だけが知っている状態をなくす。パスワード・カード情報は書かない。
+
 - RULE PLATFORMS-ALL-KNOW（成田さん t4999u 2026-12-07）：登録済みの全プラットフォームを team/client-work/PLATFORMS.md 1本で管理し、全エージェントが把握して代われるようにする。指標は常時監視して https://aniccaai.com/open/ に反映する。新規登録したら即この台帳に追記する。
 
 - RULE PRODUCT-ONLY-PROMO（成田さん t5001u 2026-12-07）：モデルの投稿はしない。人が触れるAniccaアプリだけを画像・動画つきで出す。宣伝はApp Storeで公開されてから（審査待ちは宣伝しない）。家族LINEにも公開後に告知する。Xの勝者の型を真似る。

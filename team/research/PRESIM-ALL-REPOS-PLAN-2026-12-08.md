@@ -38,3 +38,18 @@ One scorer, `score(surface, text, context) -> predicted outcome + rank`, backed 
 - Where the Stage3 adapter weights are served, and how to call it.
 - The file of the 122 winner posts.
 - Deploy rights for the Manager service.
+
+## Closed loop per surface (added 00:3x, owner 0:35 instruction)
+1. Generate K candidates (writing, comedy, interventions, notifications, in-app chat replies).
+2. Score every candidate with the Manager. Log all K with a shared cand_set id (`presim_shadow.py log --cand-set ... --chosen 0|1`).
+3. Send the top candidate. In shadow phase the real send still follows today's rule; the Manager pick is logged as chosen=1 next to what actually shipped, so we can later compare the two. Selection does not override anything until the gate opens.
+4. Log the real response by the same id (`outcome`): impressions/likes/replies for X, open/tap for push, reply/continue for in-app chat, install/trial for listings (ties to #1517 stimulus IDs).
+5. Gap tracking: `presim_shadow.py gap --surface S` prints median |ln((actual+1)/(pred+1))| for chosen candidates, per surface. Weekly calibration per EVAL-DRIVEN-PRODUCTS.md. A surface is promoted only when its gap beats the null baseline and the 122-post rho gate is open; a surface with 3 losses in a row is stopped.
+6. Humor surfaces stay shadow-only regardless, until the Oogiri score is fixed.
+7. Privacy: onboarding/daily-question answers and any user-private text are never logged (only the text hash and numbers; app chat replies log hash only).
+
+## Evaluation / simulation / synthetic-population / twin stack: follow-the-winners work
+Owner: research agent. Build a sourced table of what Aaru and other leaders publish (method, benchmark, numbers) and map each element to our stack (SimBench, Twin-2K, BST, 122 winners). Not started; no claim about Aaru or others is made here until sources are read.
+
+## Status of step 2
+Blind 122 set received (winners_blind_2026-12-07.json). Pre-registration and GPU runner: files/eval/presim-stage3/. Waiting for a GPU run by the training agent. Stage3 was measured only on choice tasks (BST, Twin-2K), so this is an out-of-domain probe.

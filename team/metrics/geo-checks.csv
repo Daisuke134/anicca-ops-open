@@ -15,3 +15,4 @@ checked_at,check,key,value,detail
 2026-12-07,gv4_visible_date,ocd-guide,1,dateModified or 更新/updated visible
 2026-12-07,gv4_faqpage,ocd-guide,1,FAQPage schema present
 2026-12-07,gv4_compare_bestfor,ocd-guide,0,comparison/best-for block present
+2026-12-08,aio_citation,anicca_mentions,3,3/9 answers mention Anicca

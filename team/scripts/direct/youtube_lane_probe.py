@@ -35,6 +35,8 @@ YT_POSTIZ_ID = "cmq3u37gi005iqp0y90a2w92n"  # @anicca-ai in the host Postiz org
 QUEUE = ROOT / "team/distribution/direct-queue.json"
 TOKEN_LABELS = ("ch1", "ch2")
 AUTOMATED_CHECKOUT = Path(os.environ.get("DIRECT_RUNNER_WT", "/workspace/direct-runner-wt"))
+# Fresh-runway rule shared with check_queue_volume.py: >= this many queued items per JST day.
+MIN_PER_DAY = 2
 
 
 def secret_json(name: str) -> dict | None:
@@ -136,7 +138,16 @@ def check_studio() -> dict:
                 "error": f"{type(exc).__name__}: {str(exc)[:140]}"}
 
 
-def check_queue() -> dict:
+def check_queue(now: dt.datetime | None = None) -> dict:
+    """Content health for the next 2 JST days, not merely "is any item queued".
+
+    Root cause of the recurring dry lane (T1208-0023-TAKEOVER-YOUTUBE): the probe called the
+    queue OK whenever a queued item existed, so on 2026-12-08 four items dated 12-01/12-02 (six
+    days stale, all destined for skipped_stale by slot_runner) read as "queue ok=True". Nothing
+    measured *fresh* runway, so the lane emptied without an alarm. We now count queued YouTube
+    items due on each of the next two JST days (the same rule check_queue_volume.py enforces)
+    and require >= MIN_PER_DAY on both; a stale-only queue reads ok=False.
+    """
     try:
         items = json.loads(QUEUE.read_text(encoding="utf-8")).get("items", [])
     except (OSError, ValueError) as exc:
@@ -148,10 +159,25 @@ def check_queue() -> dict:
     if nxt:
         f = ROOT / nxt.get("file", "")
         media_ok = f.is_file() and f.stat().st_size > 0
-    return {"rail": "queue", "ok": nxt is not None, "youtube_items": len(yt),
+    today = (now or dt.datetime.now(JST)).astimezone(JST).date()
+    days = [today + dt.timedelta(days=n) for n in range(1, 3)]
+    fresh = {d: 0 for d in days}
+    for i in queued:
+        try:
+            d = dt.datetime.strptime(i["due_jst"], "%Y-%m-%d %H:%M").date()
+        except (KeyError, ValueError):
+            continue
+        if d in fresh:
+            fresh[d] += 1
+    low_days = [d.isoformat() for d in days if fresh[d] < MIN_PER_DAY]
+    return {"rail": "queue", "ok": not low_days, "youtube_items": len(yt),
             "queued": len(queued), "next": ({k: nxt.get(k) for k in
                                              ("id", "title", "file", "due_jst", "account")} if nxt else None),
-            "next_media_present": media_ok}
+            "next_media_present": media_ok,
+            "fresh_per_day": {d.isoformat(): fresh[d] for d in days},
+            "min_per_day": MIN_PER_DAY, "low_days": low_days,
+            "blocker": None if not low_days else
+                       f"fresh runway below {MIN_PER_DAY}/day on {low_days}: the queued items do not cover the next 2 JST days"}
 
 
 def _git(path: Path, *args: str) -> tuple[int, str]:
@@ -218,8 +244,12 @@ def main(argv=None) -> int:
     usable = [r["rail"] for r in publish_rails if r.get("ok")]
     report["usable_publish_rails"] = usable
     report["automated_ok"] = bool(report["automated"].get("ok"))
+    report["queue_ok"] = bool(report["queue"].get("ok"))
     report["verdict"] = "ALIVE" if usable else "DEAD (no publish rail)"
-    report["lane_self_publishing"] = bool(usable) and report["automated_ok"]
+    # Self-publishing requires all three: a usable provider rail, a healthy cron checkout, AND
+    # fresh queued inventory. A signed-in Studio + healthy cron with a dry/stale queue posts
+    # nothing, which is the second half of the recurring blackout this probe exists to catch.
+    report["lane_self_publishing"] = bool(usable) and report["automated_ok"] and report["queue_ok"]
 
     if a.json:
         print(json.dumps(report, ensure_ascii=False, indent=1))
@@ -236,11 +266,13 @@ def main(argv=None) -> int:
             print(f"  studio     : ok={st.get('ok')} channel={st.get('channel_id')} title={st.get('title')} "
                   f"{('['+st['blocker']+']') if st.get('blocker') else ''}")
         print(f"  queue      : queued={qu.get('queued')}/{qu.get('youtube_items')} "
-              f"next={((qu.get('next') or {}).get('id'))} media={qu.get('next_media_present')}")
+              f"next={((qu.get('next') or {}).get('id'))} media={qu.get('next_media_present')} "
+              f"fresh={qu.get('fresh_per_day')} "
+              f"{('['+qu['blocker']+']') if qu.get('blocker') else ''}")
         print(f"  direct-cron: ok={au.get('ok')} branch={au.get('branch')} dirty={au.get('dirty_files')} "
               f"{('['+au['blocker']+']') if au.get('blocker') else ''}")
         print(f"RESULT usable_publish_rails={usable} automated_ok={report['automated_ok']} "
-              f"self_publishing={report['lane_self_publishing']} verdict={report['verdict']}")
+              f"queue_ok={report['queue_ok']} self_publishing={report['lane_self_publishing']} verdict={report['verdict']}")
     # A usable provider rail is not enough: if the box cron's checkout is stranded, the
     # scheduled path pulls-and-aborts every 5 min and posts nothing, which is the exact
     # false-ALIVE that hid the 12-02..12-07 blackout. Exit 0 only when a rail can publish

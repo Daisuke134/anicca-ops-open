@@ -271,3 +271,4 @@ ts_jst,surface,account,post_id,text_sha,backend,baseline_impr,stop_rate,pred_imp
 2026-12-07 16:21,x,diceai0,,6f7b84c1be,heuristic,102.0,0.132,157.5,2.0,0.4,0.18,indie_hacker_en,jp_startup,end with a concrete question,,,,,,,Anicca 1.12.0 is the app you open.  The first store screen says: 30 seconds a da
 2026-12-07 16:22,x,diceai0,,71fdd1339d,heuristic,102.0,0.106,157.5,1.7,0.3,0.12,wellness_user_en,jp_startup,put a number in line 1,,,,,,,"This is the chat you open.  You type, and the twin answers from what it already "
 2026-12-07 16:22,x,diceai0,,3a71b836cf,heuristic,102.0,0.064,157.5,0.5,0.1,0.05,jp_startup,indie_hacker_en,put a number in line 1,,,,,,,はじめるを押すと、まず眠り方を聞かれます。  次に、圧倒されることがどれくらいあるか。 最後に、いま叶えたいことを書けます。空のままでも進めます。  これが今の
+2026-12-08 04:20,x,diceai0,,9824729a3b,heuristic,70.5,0.108,76.5,1.0,0.2,0.09,indie_hacker_en,jp_startup,cut line 1 under 90 chars,,,,,,,"People ran my free clip-finder 1,939 times this week. (1,504 three days earlier)"

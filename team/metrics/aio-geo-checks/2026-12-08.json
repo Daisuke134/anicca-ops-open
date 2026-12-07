@@ -1,0 +1,44 @@
+{
+  "answers_total": 9,
+  "answers_mentioning": 3,
+  "answers_linking": 3,
+  "per_query": {
+    "q1": {
+      "n": 3,
+      "mention": 0,
+      "cited": 0
+    },
+    "q2": {
+      "n": 3,
+      "mention": 3,
+      "cited": 3
+    },
+    "q3": {
+      "n": 3,
+      "mention": 0,
+      "cited": 0
+    }
+  },
+  "competitors": {
+    "Calm": 4,
+    "CBT-i": 3,
+    "Headspace": 3,
+    "Insight Timer": 3,
+    "Daily Affirm": 3,
+    "I am": 3,
+    "Clear Fear": 3,
+    "FreeCBT": 3,
+    "MindShift": 3,
+    "NOCD": 3,
+    "Aloe Bud": 2,
+    "ACT Coach": 2,
+    "Loona": 1,
+    "All Good": 1,
+    "Dewlight": 1,
+    "HiFutureSelf": 1,
+    "Thryve": 1,
+    "Dailies": 1,
+    "How We Feel": 1,
+    "MoodTools": 1
+  }
+}

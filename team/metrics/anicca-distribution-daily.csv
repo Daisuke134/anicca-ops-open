@@ -34,3 +34,8 @@ date,source,metric,value,note
 2026-12-07,revenuecat,active_subs_mrr,"4 subs / MRR 12.34","active trials 0; revenue28d 0; new customers28d 263; new trials/new paid delta unknown; unchanged"
 2026-12-07,asc,first_downloads,unknown,"ios-daily.csv now contains ASC rows through 2026-12-04; Daily Affirmations - Anicca asc_downloads=1 on 12/04. 12/05-12/07 first_downloads remain unverified; missing is not zero."
 2026-12-07,tumblr,posts_published,1,"Monday post https://www.tumblr.com/dailyanicca/835270841922125824 ct=tumblr_dailyanicca_20261207; 0 human Tumblr clicks so far (stop decision 2026-12-14)"
+2026-12-08,posthog,human_app_store_click_since_2026-12-07_00JST,37,"human; top profile 4, fb-myvowl 4, connect-ja-1207am 4, backtest-ja-1207 3; connect-ja-1207pm 0 (handoff not seen live); Tumblr ct 0"
+2026-12-08,posthog,human_app_store_click_dec_mtd_since_2026-12-01_00JST,294,"+30 vs 12-07 pass (264)"
+2026-12-08,revenuecat,active_subs_mrr,"4 subs / MRR 12.34","active trials 0; revenue28d 0; new customers28d 280 (+17 vs 263); new trials/new paid delta 0 per active_trials"
+2026-12-08,asc,first_downloads,unknown,"ios-daily.csv latest row 2026-11-28; not backfilled"
+2026-12-08,tumblr,posts_published,0,"Tuesday: no post by rule; 0 human Tumblr clicks (stop decision 2026-12-14)"

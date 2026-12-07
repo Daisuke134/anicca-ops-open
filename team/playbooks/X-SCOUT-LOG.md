@@ -793,3 +793,13 @@
 - https://x.com/i/status/2129915514465972274 — @founderish (1.2K): 20 bots, Grok Bot as ops router + CFO bot tracking cash/burn/MRR → reply target → X-Operator (multi-agent company peer).
 - https://x.com/i/status/2129914458927423947 — @gary_chengxiwn: 19→2,386 followers in 14 days with Grok Bot doing grunt work → no steps given; reply target only.
 - Skipped: crypto/trading money claims (@this_is_tasnim, @allen_lattimer), JP giveaway/engagement bait (@wad0427), generic AI news. 
+## 2026-12-08 00:3x JST run (3h scan, 4 queries + daily (b) remote-roles)
+- https://x.com/i/status/2129961719447400730 — @Rimusz (1.7K): Grok Bot crew stops at 95% of weekly limit, runs minimal mode until reset; grind moved to Grok Build cloud agents → ADOPTED: step 4e "usage-threshold minimal mode" (≥85% with >2 days to reset) added to skill grok-bot-overhead-reduction (loaded by the agent-company operating wake, next wake).
+- https://x.com/i/status/2129958975114252542 — @RD3ma13: 15 Grok Bot agents, 10 run a small business end to end + daily dashboard-auditor agent, setup open-sourced → reply target → X-Operator (zero-human-company peer).
+- https://x.com/i/status/2129955971812442500 — @codingwithroby: deterministic workflow → script, not agents → already covered (overhead skill 4d); not adopted.
+- (b) remote roles (24h): Turing Mobile AI Rater $25/h (2129835466170216793) needs a Google Pixel 8 + personal use → skip; Begun native Yoruba/Igbo (2129862096863252482) → language mismatch, skip; rest are beginner "PA/typing/translation $2-6K" spam patterns → skip. Nothing queued (also RULE t4951u: no jobs in 成田さん's name).
+- Skipped: Grok Bot beginner tips (meeting notes, sections, alarm rundown), Grok Bot university promo, SureThing shill copies, enterprise AI-agent news.
+## 2026-12-08 03:3x JST run (3h scan, 4 queries; (b) skipped — daily only)
+- Nothing adopted: no new concrete, metric-backed practice in the window.
+- Skipped: Grok Bot trading/meme-coin money claims (2130002627509301654, 2129996936803713422, 2130004721838821872), bill-negotiation hype threads (2129997535733219663, 2129994603151450376), "this is f*cking insane" engagement-bait recaps (2129993449269289378 Claude Code talk recap, 2129995662099968319 "6 Grok Bots media company" repo list), generic agent-infra/FDE promo (2130003797791715432, 2129998097971364059, 2129999958329774293), Daytona playbook news (2129994167715594699, no agent-ops step for us), Palantir reply (2129970677503381729).
+- No reply targets queued for X Operator (no zero-human-company peers this window).

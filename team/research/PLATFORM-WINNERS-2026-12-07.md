@@ -27,3 +27,12 @@ UNMEASURED — 公開の勝者実例・実測データが取得できていな�
 
 ## 適用コミット
 本コミット: team/client-work/profile-copy-winner-pattern-2026-12-07.md（Upwork冒頭型・Fiverr 3ティア案・ココナラ プロフィール文・Lancers冒頭型）。プロフィール実書き換えは各プラットフォームのブラウザレーン（@pickle/@参謀）が文面を持って実施。
+
+## 12/8 06:0x JST refresh pass (@fo, T1208-0600-WINNERS-REFRESH)
+- Show2Build / GetProjects: 2 web searches this pass. GetProjects surface found = its own
+  blogspot (getprojects01.blogspot.com, self-promotional, not winner evidence). Show2Build:
+  no platform-specific winner material surfaced. Status stays UNMEASURED/no public examples.
+- Generic transferable (non-platform) win pattern, cited: value pricing for agent work - do
+  NOT price an agent gig like a $10/h freelance job; price vs the staff cost it replaces
+  (source: seldonframe.com/guides/how-to-make-money-selling-ai-agents, 2026-07-01). Applies to
+  our Upwork/Fiverr/ココナラ price floors. 適用済み/未適用: 未適用 (owner @pickle, proposal pricing rows).

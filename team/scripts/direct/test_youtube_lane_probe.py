@@ -7,6 +7,8 @@ died for five days. These tests build real git checkouts in tmp dirs and assert 
 the exact blocker, and that main+clean reads healthy.
 """
 import importlib.util
+import datetime as dt
+import json
 import os
 import subprocess
 
@@ -81,3 +83,56 @@ def test_missing_checkout_is_blocked(tmp_path, monkeypatch):
     out = m.check_automated_rail()
     assert out["ok"] is False
     assert "no git checkout" in out["blocker"]
+
+
+# --- check_queue: fresh runway for the next 2 JST days (T1208-0023-TAKEOVER-YOUTUBE) ---
+# The recurring blackout: the probe read queue ok=True whenever any item was queued, so four
+# items dated six days ago (all destined for skipped_stale) read as a healthy queue. These pin
+# that a stale-only queue is not ok, and that >= 2 fresh items on each of the next 2 days is.
+
+# "now" = 2026-12-08 05:30 JST, so the two measured days are 12-09 and 12-10.
+NOW = dt.datetime(2026, 12, 8, 5, 30, tzinfo=dt.timezone(dt.timedelta(hours=9)))
+
+
+def _write_queue(tmp_path, monkeypatch, m, items):
+    q = tmp_path / "direct-queue.json"
+    q.write_text(json.dumps({"items": items}))
+    monkeypatch.setattr(m, "QUEUE", q)
+
+
+def _yt(i, due, status="queued"):
+    return {"id": f"y{i}", "platform": "youtube", "status": status, "due_jst": due,
+            "file": "", "title": "t", "account": "@anicca-ai"}
+
+
+def test_stale_only_queue_is_not_ok(tmp_path, monkeypatch):
+    m = _load()
+    # All items are 6 days in the past -> neither 12-09 nor 12-10 has fresh inventory.
+    _write_queue(tmp_path, monkeypatch, m, [
+        _yt(0, "2026-12-01 03:00"), _yt(1, "2026-12-01 11:15"),
+        _yt(2, "2026-12-02 03:00"), _yt(3, "2026-12-02 11:15")])
+    out = m.check_queue(now=NOW)
+    assert out["ok"] is False, out
+    assert out["low_days"] == ["2026-12-09", "2026-12-10"]
+    assert "fresh runway" in out["blocker"]
+
+
+def test_two_fresh_items_per_day_is_ok(tmp_path, monkeypatch):
+    m = _load()
+    _write_queue(tmp_path, monkeypatch, m, [
+        _yt(0, "2026-12-09 03:00"), _yt(1, "2026-12-09 11:15"),
+        _yt(2, "2026-12-10 03:00"), _yt(3, "2026-12-10 11:15")])
+    out = m.check_queue(now=NOW)
+    assert out["ok"] is True, out
+    assert out["blocker"] is None
+    assert out["fresh_per_day"] == {"2026-12-09": 2, "2026-12-10": 2}
+
+
+def test_one_day_low_is_not_ok(tmp_path, monkeypatch):
+    m = _load()
+    _write_queue(tmp_path, monkeypatch, m, [
+        _yt(0, "2026-12-09 03:00"), _yt(1, "2026-12-09 11:15"),
+        _yt(2, "2026-12-10 03:00")])  # 12-10 has only 1
+    out = m.check_queue(now=NOW)
+    assert out["ok"] is False
+    assert out["low_days"] == ["2026-12-10"]

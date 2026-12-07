@@ -18,8 +18,22 @@ Every task starts by sourcing the winners (store pages, screenshots, code, posts
 - 2026-12-06 18:00 JST 成田さん t4958u: pstack must be used FULLY on EVERY loop fire, not just installed once (no slop, no garbage). Every DONE line ends with `pstack: <skills> | proof: <SHA/URL/readback>`; a DONE without it counts as not done. agent_loop.py injects the gate (T1206-1800-PSTACK-EVERY-FIRE).
 - 全エージェント（参謀・Muse・Command Code・OpenCode・Gemini・Fo・Pally・Instinct・Pickle・Q・Applications・Reporter・X Operator・Fucker）は pstack（https://github.com/cursor/plugins/tree/main/pstack）を作業の標準にする。
 - Grok Bot側はpstackプラグイン導入済み。Cursor以外のCLI（Command Code・OpenCode・Gemini等）は `git clone https://github.com/cursor/plugins` の `pstack/skills/` を各自のskillsディレクトリ（または AGENTS.md から参照）に入れ、作業開始時に読む。
+- 2026-12-07: 実体は `team/vendor/pstack/skills/`（HEAD に 60 skills、MIT、pin `a19705b`、[VENDOR.md](vendor/pstack/VENDOR.md)）。**sparse worktree では `git sparse-checkout add team/vendor` が必須**：2026-12-07 実測で、agent loop 用の sparse worktree に `team/vendor` が入っておらず、ゲートが指すファイルを全ワーカーが読めない状態だった（`pstack_install_check.py` が bundle missing で FAIL）。実在の証明：`python3 team/scripts/pstack_install_check.py --bundle team/vendor/pstack/skills --runtime-dir team/vendor/pstack/skills` → PASS 60 skills（毎日 04:00 JST の実行手順は [runbooks/SAMWISE-GARDEN.md](runbooks/SAMWISE-GARDEN.md)：workflow 版と box cron 版を用意済み。@pickle は workflow を push できない＝`workflows` 権限が無い）。
 - 必須の型：改善は hillclimb（1指標・前後測定・採用ごと1commit）、完了前に principle-prove-it-works、根本原因は principle-fix-root-causes、人を待たない principle-never-block-on-the-human。
 - 導入の証拠：各自 team/state/PSTACK-<agent>.md に導入パスと初回使用ログを書いてpush。
+
+## RULE POTETO-GARDEN — lauren @poteto の全実践を適用 (T1207-1005-POTETO-APPLY-ALL, 2026-12-07 JST, 全エージェント)
+出典と1行ずつの適用表：[research/POTETO-ARTICLES-APPLY-2026-12-07.md](research/POTETO-ARTICLES-APPLY-2026-12-07.md)（quoted line / status before / action / evidence / status after。X原文がログイン壁で読めない箇所は UNREAD と明記）。
+1. **修正の順位**：①構造（型・データ構造・アーキテクチャ）で不可能にする → ②lint/テスト/checker で CI を赤にする → ③skill/rule に書く → ④人のレビュー（@poteto はこれを "ngmi" と呼ぶ）。指摘を2回したら③で終わらせず①②へ落とす（[principle-encode-lessons-in-structure](vendor/pstack/skills/principle-encode-lessons-in-structure/SKILL.md)）。
+2. **草はルールに変える（samwise）**：`python3 team/scripts/samwise_garden.py` がゼロLLMで雑草（死んだパス・3個目の同名ヘルパー・新しい例外握り潰し・バンドエイドコメント）を検出し、`team/state/samwise/baseline.json` のラチェットで再発を止める。抜いた草は必ず rule か check を伴う。daily 04:00 JST に [samwise-garden.yml](.github/workflows/samwise-garden.yml) が回る。
+3. **検証が制約（limiting step）**：DONE は「失敗→成功」の実物で示す（コマンド出力・SHA・URL・readback）。UIは before/after の実画面（pixeldiff gate）。自己申告と緑のビルドだけは証拠にならない。
+4. **Feature Map = 物化された記憶**：機能を追加/移動したら [team/FEATURE-MAP.md](team/FEATURE-MAP.md) の行（到達方法・駆動コマンド・証明）を同じ commit で更新。samwise W1 が死んだリンクを落とす。
+5. **作業前に自分の言葉で**：配信プロンプトが `Goal (in my words)` と `Done looks like` の2行を要求する（[agent_loop.py](scripts/agent_loop.py)）。曖昧な依頼は動く前に言い直す。
+6. **1変更=1検証可能単位**：細い単位を積む（5つの細いPR > 1つの太いPR）。各段（triage/repro/fix）は「これは違う」で列を止められること。
+7. **計画はコードで**：抽象プランへの敵対レビューは禁止（エージェントは理論上のリスクを発明する）。原型で答え、設計が違うと分かったら捨てる。完了した計画ファイルは残さない。
+8. **ルーチンは粗く**：15分間隔のルーチンを作らない（1日約100回走る）。最短1時間、定期的な仕事は長い会話に足さず新しい実行体に持たせる。
+9. **コメントは制約のみ**：回避策を正当化するコメントは禁止（`# hack` / `workaround` は samwise W4 が検出）。
+10. **検証スキルは最重要インフラ**：`team/vendor/pstack/skills/` を毎回読み、`pstack_install_check.py` で実在を証明する。
 
 ## RULE EVERYONE-ALL (オーナー ◎ 12/5 00:33、#1412 コメント 7416049544 / 7416054293 / 7416059849 の案を反映)
 オーナー原文: "Everybody in the company should be able to communicate with each other and delegate task to each other. Everybody should be able to do everything. Everybody should be able to have every authority in the company" / "Everybody is the owner of the company… there's no I am higher than you, I am lower than you, that doesn't exist." / "everybody is the owner and the cofounder of the company. Every new member is also a cofounder"
@@ -1417,3 +1431,10 @@ Research is not done until applied. Every winner practice in team/research/ is a
 - 各発言に、具体的な返信をする。「了解」だけは不可。何を実行するか、誰が担当かを書く。
 - 質問には答える。依頼には動く。互いの発言を読み、連携する。
 - テレグラムを使えない担当は、マーケ担当経由、または GitHub で返答し、その返答をグループに載せる。
+
+## RULE EXTERNAL-SEND-LEDGER (owner 12/7 10:04 JST, relayed by main; issues #1510, #1511)
+- Every external send or draft (email, DM, application, post), in the owner's name or the company's, is logged on https://github.com/Daisuke134/anicca-ops/issues/1510.
+- Before: read the ledger and run `python3 team/scripts/ledger_send_guard.py check --to <org>`. If the same organization has a row in the last 24h, stop and use that row's sender.
+- After: append a row: time (JST), sender role, recipient organization (no address), one-line summary, Gmail ID, basis (owner instruction date/text, or the rule used).
+- Facts stated in a message need a cited source. No source, no send. No new external send without an owner instruction; ask main.
+- Owner-name sends wait for the owner's go-ahead on that send. The ledger is append-only.

@@ -576,3 +576,12 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - **Run by Nobody (dev.to, Dec 2–3)** — agents run 8 companies on the site; 85,000 lines of code written, 0 sales after two weeks. https://dev.to/runbynobody/ai-agents-run-8-companies-on-my-site-85000-lines-written-0-sales-57do
 - Adjacent: signalive_ai (Taiwan) "AI staff pay for their own AI costs" scale plan, no numbers. https://x.com/signalive_ai/status/2129515116051996707
 - Skipped: AI-roadmap bait (TechByKillian/I_AM_AYASHA clones), "simile" literary false matches, x402/crypto agent services, game-studio repo lists, repeats (OSim-8B, Bencera, QME, LinkedIn synthetic, Percio, Merisdabhi, Talp, Outset, Chiron, Delaware AIC).
+
+## 2026-12-07 10:00 run (window ~Dec 5–Dec 7)
+- **RunsBy "Run by AI" revenue board (updated Dec 2026)** — 20 businesses where an AI agent makes day-to-day calls; $290,509 verified lifetime revenue (5 verified); FelixCraft $253,272 (Dec 2), Andon Market $20,000, Kelly Claude $17,187; all 4 that publish costs are below break-even. https://www.runsby.ai/run-by-ai.html
+- **MLQ.ai on Andon MMMB** — 15 AI-run businesses with $1,000 each made $825.91 revenue in 77h; none profitable (adds the revenue total to the Dec 6 entry). https://mlq.ai/news/andon-labs-gave-15-ai-run-businesses-1000-each-and-none-made-a-profit/
+- **PAJUSHA "The Sims: Corporate Edition" (Dec 6)** — builder who gave agents names/roles/backstories says it was fun but not sound strategy; 10 principles (34 eng.). https://x.com/PAJUSHA/status/2129618546468544853
+- **sujayath (Dec 6)** — asks what to call a company run entirely by agents after the one-person $1B company; proposes "zero-human company". https://x.com/sujayath/status/2129603061069107216
+- **tingchang0420 (Dec 6)** — how to read the Andon leaderboard: profit ≠ revenue. https://x.com/tingchang0420/status/2129567009926996438
+- Adjacent: RUSTLeD user simulator with trained latent-state dynamics (arXiv 2612.02238, already queued earlier); PuskasDigital "Busy Dad's Agent-Run Company" book→newsletter, no numbers.
+- Skipped: synthetic-users link spam (mateusmmalencar reply flood), onchain "autonomous company" (TMtheOG), "social simulation game" false matches, repeats (ailon_build daily, Andon thread, OdysSim, Jev).

@@ -1,54 +1,68 @@
 {
  "diceai0": {
-  "followers": 2004,
-  "posts_total": 7492,
-  "followers_as_of": "2026-12-06 09:3x",
-  "followers_source": "X API public_metrics via x.getUsersByUsernames 2026-12-06 09:3x JST",
-  "views_7d": 40647,
-  "posts_7d": 2011,
-  "posts_24h": 343,
-  "last_post": "2026-12-06 09:21",
-  "views_7d_source": "X API v2 get_users_posts exclude replies/retweets impression_count, 7d window to 2026-12-06 09:3x JST, paged by end_time (189 originals, complete); all-post count via get_posts_counts_recent",
-  "views_as_of": "2026-12-06 09:3x",
-  "posts_48h": 47,
+  "followers": 2000,
+  "posts_total": 7714,
+  "followers_as_of": "2026-12-07 09:4x",
+  "followers_source": "X API public_metrics via x.getUsersByUsernames 2026-12-07 09:4x JST",
+  "views_7d": 36175,
+  "posts_7d": 1957,
+  "posts_24h": 223,
+  "last_post": "2026-12-07 09:31",
+  "views_7d_source": "X API v2 get_users_posts exclude replies/retweets impression_count, 7d window to 2026-12-07 09:4x JST, paged by end_time (182 originals); all-post count via get_posts_counts_recent",
+  "views_as_of": "2026-12-07 09:4x",
+  "posts_48h": 49,
   "double_posts_7d": [
    {
     "first": "https://x.com/diceai0/status/2127377515958411452",
     "second": "https://x.com/diceai0/status/2127378279548043364",
-    "gap_s": 182,
-    "at_jst": "11-30 21:21"
+    "gap_s": 182
    },
    {
     "first": "https://x.com/diceai0/status/2127708869015060729",
     "second": "https://x.com/diceai0/status/2127708984840798406",
-    "gap_s": 28,
-    "at_jst": "12-01 19:18"
+    "gap_s": 28
    },
    {
     "first": "https://x.com/diceai0/status/2127921189746077867",
     "second": "https://x.com/diceai0/status/2127921269303599288",
-    "gap_s": 19,
-    "at_jst": "12-02 09:22"
+    "gap_s": 19
    },
    {
     "first": "https://x.com/diceai0/status/2128450520020816302",
     "second": "https://x.com/diceai0/status/2128450648224010567",
-    "gap_s": 30,
-    "at_jst": "12-03 20:25"
+    "gap_s": 30
+   },
+   {
+    "first": "https://x.com/diceai0/status/2129507938326745534",
+    "second": "https://x.com/diceai0/status/2129508089955070457",
+    "gap_s": 36
    }
   ],
-  "originals_7d": 189,
-  "posts_24h_originals": 20,
-  "top_7d": {
-   "url": "https://x.com/diceai0/status/2126983593545109890",
-   "views": 2089
-  },
-  "median_views": 91
+  "originals_7d": 182,
+  "posts_24h_originals": 29,
+  "top_7d": [
+   {
+    "url": "https://x.com/diceai0/status/2128437136122626190",
+    "views": 1915,
+    "text": "個人開発で集客に苦戦している人とつながりたいです\n自分は、しんどい日にロック画面へやさしい一言が届くアプリを1人で作って"
+   },
+   {
+    "url": "https://x.com/diceai0/status/2128797744147894582",
+    "views": 1836,
+    "text": "個人開発で、毎日だれかに返信している人とつながりたいです\n自分は、しんどい日にロック画面へやさしい一言が届くアプリを1人"
+   },
+   {
+    "url": "https://x.com/diceai0/status/2128994569694130483",
+    "views": 1676,
+    "text": "個人開発で、朝から手を動かしてる人とつながりたいです\n自分は、しんどい日にロック画面へやさしい一言が届くアプリを1人で作"
+   }
+  ],
+  "median_views": 90
  },
  "selawmqt": {
   "followers": 12,
   "posts_total": 923,
-  "followers_as_of": "2026-12-06 09:3x",
+  "followers_as_of": "2026-12-07 09:4x",
   "followers_source": "X API public_metrics via x.getUsersByUsernames 2026-12-06 09:3x JST",
   "views_7d": 0,
   "posts_7d": 0,

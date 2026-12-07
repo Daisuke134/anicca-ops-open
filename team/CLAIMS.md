@@ -2338,3 +2338,26 @@ POST-CLAIM | 2026-12-06 19:1x JST | x-operator | x:@diceai0 | create | https://x
 - POST-RELEASE | 2026-12-07 02:29 JST | x-operator | x:@diceai0
 - POST-CLAIM | 2026-12-07 03:18 JST | x-operator | x:@diceai0 | create | https://x.com/diceai0/status/2129602365774782967
 - POST-RELEASE | 2026-12-07 03:26 JST | x-operator | x:@diceai0
+- POST-CLAIM | 2026-12-07 07:26 JST | x-operator | x:@diceai0 | create | https://x.com/usenaive/status/2108592968596935013
+- POST-RELEASE | 2026-12-07 07:43 JST | x-operator | x:@diceai0
+- POST-CLAIM | 2026-12-07 08:20 JST | x-operator | x:@diceai0 | create | https://x.com/diceai0/status/2116311371772289130
+- POST-RELEASE | 2026-12-07 08:42 JST | x-operator | x:@diceai0
+- POST-CLAIM | 2026-12-07 09:18 JST | grok-sanbo | tiktok:@aniccaaffirmation | create | https://x.com/julscales/status/2126737897965658193
+- POST-CLAIM | 2026-12-07 09:18 JST | grok-sanbo | tiktok:@anicca_slideshow | create | https://x.com/julscales/status/2126737897965658193
+- POST-CLAIM | 2026-12-07 09:18 JST | grok-sanbo | tiktok:@anicca.jp4 | create | https://x.com/julscales/status/2126737897965658193
+- POST-CLAIM | 2026-12-07 09:18 JST | grok-sanbo | tiktok:@anicca.jp | create | https://x.com/julscales/status/2126737897965658193
+- POST-CLAIM | 2026-12-07 09:18 JST | grok-sanbo | tiktok:@honnevideo | create | https://x.com/julscales/status/2126737897965658193
+- POST-CLAIM | 2026-12-07 09:22 JST | x-operator | x:@diceai0 | create | https://x.com/BuildingWaves/status/2128400236653793439
+- POST-CLAIM | 2026-12-07 09:23 JST | grok-sanbo | tiktok:@anicca.jpx | create | https://x.com/julscales/status/2126737897965658193
+- POST-CLAIM | 2026-12-07 09:23 JST | grok-sanbo | tiktok:@anicca.he | create | https://x.com/julscales/status/2126737897965658193
+- POST-CLAIM | 2026-12-07 09:23 JST | grok-sanbo | tiktok:@obou_anicca | create | https://www.instagram.com/p/DfZaqRRD-uF/
+- POST-CLAIM | 2026-12-07 09:23 JST | grok-sanbo | tiktok:@aniccaen2 | create | https://x.com/julscales/status/2126737897965658193
+- POST-RELEASE | 2026-12-07 09:43 JST | x-operator | x:@diceai0
+- POST-CLAIM | 2026-12-07 10:25 JST | x-operator | x:@diceai0 | create | https://x.com/levelsio/status/2128542436276437407 (P06 JA comedy + link + 1 reply-back + 7 replies + 1 repost, batch b1207-1022)
+- POST-RELEASE | 2026-12-07 10:43 JST | x-operator | x:@diceai0
+- POST-CLAIM | 2026-12-07 11:05 JST | grok-sanbo | tiktok:@anicca_buddha | create | https://www.instagram.com/p/DfZaqRRD-uF/
+- POST-CLAIM | 2026-12-07 11:10 JST | x-operator | x:@diceai0 | create | https://x.com/hedgerati0/status/2120625037405548757 (X Article art-one-line-1207)
+- POST-RELEASE | 2026-12-07 11:22 JST | x-operator | x:@diceai0 | create | https://x.com/diceai0/status/2129763051016753370 (X Article art-one-line-1207)
+- POST-CLAIM | 2026-12-07 11:22 JST | x-operator | x:@diceai0 | create | https://x.com/jiteshkprasad/status/2113266543518011730 (EV5 JA uplift CI + link + 1 quote + 6 reply-backs + 7 replies, batch b1207-1120)
+- POST-RELEASE | 2026-12-07 11:43 JST | x-operator | x:@diceai0
+POST-CLAIM | 2026-12-07 12:21 JST | x-operator | x:@diceai0 | create | https://x.com/superdoccimo/status/2129776785734918411

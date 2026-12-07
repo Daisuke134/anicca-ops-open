@@ -14,3 +14,12 @@ def test_rules_require_team_standard_first():
     assert "HIGH-AGENCY" in text
     assert "HIGH-URGENCY" in text
     assert "ITERATION-SPEED" in text
+
+
+def test_preamble_requires_restating_goal_and_finish():
+    """RULE POTETO-GARDEN: a fire states the goal in its own words and the finish condition."""
+    text = agent_loop.RULES
+    assert "Goal (in my words)" in text
+    assert "Done looks like" in text
+    assert "samwise_garden.py" in text
+

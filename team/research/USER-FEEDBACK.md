@@ -274,3 +274,14 @@ JA PPO 4325e80f: SUBMITTED 2026-12-05 (submission 485fe048) and NOW RUNNING (APP
 | 2026-12-05 23:23 | https://x.com/greysongoldberg/status/2129356070443491791 | @greysongoldberg | Anicca | "the bad nights are when I'm building and my head won't stop running the next five steps. what line would it give me?" | confusion (demo request) | in T1206-FB-ANSWER-DRAFTS (answer only with a real line from the app's content) |
 
 Nothing shipped this run → 0 told-user. APP-WINNERS skipped (cheap run). LOOP-ROI: reviews empty 8 runs in a row (RSS stays 12 calls).
+
+## 2026-12-07 11:4x JST 参謀 FEEDBACK-LOOP (X mentions since 2026-12-06 02:40Z: 130+ non-own on @diceai0 (more pages unread, capped), 0 on @selawmqt; App Store RSS jp+us x6: 0 new reviews, 9th empty run)
+| date (JST) | source | user | app | quote | category | status |
+|---|---|---|---|---|---|---|
+| 2026-12-06 09:28 | https://x.com/myvowl/status/2129508356956233935 | @myvowl | Anicca | what's the app called? | confusion (app name not in post) | → X-QUEUE answer: name Anicca + App Store link (T1207-FB-APPNAME @x-operator) |
+| 2026-12-06 17:10 | https://x.com/paru_saha/status/2129624621490307148 | @paru_saha | Anicca | A reason to check in that isn't just a notification, like a tiny daily streak or a mascot that greets me. | feature (gentle check-in / mascot greeting) | logged for product owner; joins @syc0ms/@erveisi signal set |
+| 2026-12-06 11:46 | https://x.com/gubuilds/status/2129542986786853212 | @gubuilds | Anicca | did you already update the japanese store page or still waiting on review? | confusion (JA PPO status) | answerable: JA PPO 485fe048 WAITING_FOR_REVIEW → T1207-FB-APPNAME @x-operator |
+| 2026-12-06 23:54 | https://x.com/tiepnk9719891/status/2129726225652556176 | @tiepnk9719891 | Anicca | Does the layout stay fixed while only the line changes? | confusion (widget behavior) | → answer in T1207-FB-APPNAME |
+| 2026-12-06 19:08 | https://x.com/claudeyslav/status/2129654282878099927 | @claudeyslav | Anicca | what does it do with the sleep answers, some score in the morning? | confusion (twin/sleep flow) | → answer in T1207-FB-APPNAME |
+
+Nothing shipped → 0 told-user. APP-WINNERS skipped (LOOP-ROI cheap run).

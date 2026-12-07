@@ -760,3 +760,14 @@
 - https://x.com/i/status/2129607045267468685 — @pelloiafilippo: posting-schedule experiment, no result yet → watch, not adopted.
 - https://x.com/i/status/2129641363767521333 — @chrizzatsu: 120 bot posts median 12.5 impressions, testing 3/day → no result yet; aligns with 12-07 author-diversity rule. Not adopted.
 - Skipped: Grok Bot trading-desk/"Elon prompt" hype (@savipww, @tsukiema_, @evanmori, @athensxbt), "10 free GitHub tools" listicles, crypto agent shills, generic #buildinpublic launches. Nothing adopted.
+## 2026-12-07 06:3x JST run (3h scan, 4 queries; (b) skipped — daily only)
+- https://x.com/i/status/2129685008139104529 — @0xJuliechen (21K): 12k→21k/yr, Grok Bot-built X growth dashboard (per-day follower source via @zarazhangrui prompt) → reply target → X-Operator; overlaps x-metrics-reader/attribution, single source, not adopted.
+- https://x.com/i/status/2129686475524505772 — @justinfredette (1K): 101 followers in 16 days → 999 in next 12, day-by-day recap → matches existing growth-recap Article rule (R57/R58); reply target → X-Operator.
+- https://x.com/i/status/2129682700600590580 — @0xDepressionn (45K) quoting Greg Isenberg: "one bot routes the work, one only checks it" → already our structure (参謀 = route/verify, workers execute); not adopted (no new step).
+- https://x.com/i/status/2129684202048418210 — @geravita_waw: Lauren Tan 2,000+ PRs/month interview recap → already in team/research (Lauren Tan); info only.
+- https://x.com/i/status/2129677508748406947 — @heygandharva (3.5K): always-on agents before/after → reply target → X-Operator (zero-human counterexample).
+- Skipped: Grok Bot trading-profit hype (@nullenxai), all-caps "6 GROK BOTS" engagement bait (@s4yonnara, @mentalwealthmed), tool listicles (@WhitmanXAI), crypto/BTC, digital-twin gov/robotics news. Nothing adopted.
+## 2026-12-07 09:2x JST run (3h scan, 4 queries; (b) skipped — daily only)
+- https://x.com/i/status/2129727014990934156 — @silentguyy66 (1K): Settings→Usage, find routines whose runs keep returning "nothing new" and cut their cadence → already our RULE LOOP-ROI + grok-bot-overhead-reduction skill (this scout's (b) went daily for the same reason); not adopted (no new step).
+- https://x.com/i/status/2129721046320451636 — @AKhomssi: Karpathy-style self-maintaining LLM wiki memory → generic, no metric; not adopted.
+- Skipped: "This is f*cking insane" Grok Bot hype template (@0xdav1d_k, @MelihaSerching, @0xmollymoon), all-caps trading-desk prompt bait (@xmyttle), "0 employees" engagement bait (@trollsi12), crypto/patent spam. Growth query empty. Nothing adopted, no reply targets.

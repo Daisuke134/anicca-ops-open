@@ -85,4 +85,17 @@ def summary(ym, lm):
     pl = sorted(prod.values(), key=lambda z: -(z['all_time'] or 0))
     for z in pl:
         z['all_time'] = r2(z['all_time']); z['this_month'] = r2(z['this_month'])
-    return dict(platforms=out, trend=trend, products=pl, mrr_split={k: v for k, v in ((j(f'{T}/metrics/snapshots/latest.json') or {}).get('mrr') or {}).items() if isinstance(v, (int, float))})
+    _sm = dict((j(f'{T}/metrics/snapshots/latest.json') or {}).get('mrr') or {})
+    # T1207-2230-OPEN-MRR-MISMATCH (2026-12-07): the company /open page must show the
+    # verified company MRR (all RevenueCat projects), not the anicca-only value.
+    # Source: finance/REVENUE-BY-SOURCE.json totals (mrr_status=verified,
+    # mrr_usd_revenuecat_portfolio; RC v2 reads 2026-11-29 and 2026-12-05/07:
+    # anicca $12.34 + honne $4.13 = $16.47, 前日比0). Issue #42 (2026-11-12) rule
+    # untouched: mrr_anicca stays the single anicca project overview value and the
+    # anicca app row/chart keeps its own value.
+    _rb = (j(f'{T}/finance/REVENUE-BY-SOURCE.json') or {}).get('totals') or {}
+    _pf = _rb.get('mrr_usd_revenuecat_portfolio') if _rb.get('mrr_status') == 'verified' else None
+    if isinstance(_pf, (int, float)):
+        _sm['revenuecat'] = _pf
+        _sm['total'] = round(_pf + sum(v for k, v in _sm.items() if k in ('capafy', 'stripe') and isinstance(v, (int, float))), 2)
+    return dict(platforms=out, trend=trend, products=pl, mrr_split={k: v for k, v in _sm.items() if isinstance(v, (int, float))})

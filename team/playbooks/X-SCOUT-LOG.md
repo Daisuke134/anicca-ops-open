@@ -783,3 +783,13 @@
 - https://x.com/i/status/2129808514113818899 — @aspireve: "app whose best outcome is you closing it" build-in-public → reply target → X-Operator (intervention-app peer).
 - https://x.com/i/status/2129816662149132322 — @RobbieKostrzewa: indie ASO tool question → reply target only if we have real ASO numbers; else skip.
 - Skipped: tool listicles (@rubenhassid, @CodebyNihan), crypto "agentic economy" threads, #letsconnect bait, funding news. Nothing adopted.
+## 2026-12-07 18:3x JST run (3h scan, 4 queries; (b) skipped — daily only)
+- https://x.com/i/status/2129853292914094119 — @PiaKING (20.7K): Grok Bot X article, 18,667→20,689 followers in 31 days, reply rate 0.7%→1.3%; steps: one idea/post, 30-60s single-message video, title-only banners, sourced numbers → ADOPTED: rule 12 "Media = one message" added to skill x-diceai0-posting-run (loaded by the X Operator @diceai0 posting routine, next slot). One-idea rule already in x-pre-post-score.
+- https://x.com/i/status/2129836808502755575 — @mmartynasn (577): livity_app "Wrapped" of where your year went (493h training) → reply target → X-Operator (behavior/habit app peer).
+- https://x.com/i/status/2129844623988453715 — @harshranjan194: 46→108 followers in 2 days via one "let's connect" post + replying to everyone → already covered (daily connect posts + x-first-hour-engagement); not adopted.
+- Skipped: crypto agent-wallet/trading threads (@Ahmx_web3, @BadiCloud22, @zx_joy_, @veyro_xbt "Grok Bot made $14,110"), n8n prompt-bait (@Auron_Tech), @grok USAID reply, generic BIP app launches.
+## 2026-12-07 21:3x JST run (3h scan, 4 queries; (b) skipped — daily only)
+- https://x.com/i/status/2129916340324474993 — @gregbailey (2.5K): "GROK BOT TIP: once a month reread every bot's job description (one job? crept-in work? never-list fits? cut)" → ADOPTED: step 6b added to skill grok-bot-overhead-reduction (loaded by the agent-company operating wake; first run of each month, next 2027-01-01).
+- https://x.com/i/status/2129915514465972274 — @founderish (1.2K): 20 bots, Grok Bot as ops router + CFO bot tracking cash/burn/MRR → reply target → X-Operator (multi-agent company peer).
+- https://x.com/i/status/2129914458927423947 — @gary_chengxiwn: 19→2,386 followers in 14 days with Grok Bot doing grunt work → no steps given; reply target only.
+- Skipped: crypto/trading money claims (@this_is_tasnim, @allen_lattimer), JP giveaway/engagement bait (@wad0427), generic AI news. 

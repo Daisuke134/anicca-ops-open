@@ -321,3 +321,10 @@ Read from https://github.com/xai-org/x-algorithm/blob/main/home-mixer/params/par
 ## FRONTEND ONLY 2026-12-07 (owner t194u+t195u): app + comedy
 Allowed public topics are only two frontend interventions: the app Anicca (what a person can tap and use, with a real screenshot or screen recording of the new app, v1.12.0/v13, never old-app demos) and the comedy (shows, live appearances, real bits and audience moments, with real photos or clips only; stage name 記者; next show 2026-12-18 Lリーグ, solo 「シミュレーション」 2027-01-10).
 Do not post, reply or quote about the backend layer until it launches: no model, Manager model, benchmarks, evals, SimBench, ManagerBench, Qini, uplift, LoRA, training, reach-prediction error, Hugging Face, or comedy benchmark/scoring (no "38/38", no ComedyBench). Check frames for prices, emails, device ids and names. Copy product and comedy winners in marketing/X-PROGRESS-WINNERS.md (PRODUCT WINNERS 2026-12-07) with a Follows URL. Floor: 4 frontend originals with media per JST day. Full rule: marketing/X-LIVE-TACTICS.md section FRONTEND ONLY 2026-12-07.
+
+## 2026-12-07 19:2x JST hunter rule update (X Operator; sources R128-R132, O35 in marketing/X-GROWTH-SOURCES.md)
+- EN app originals only in the US windows the biggest winners use: 21:00-22:30 JST and 03:30-07:30 JST.
+- App post: problem-cost line 1 + "see it first" + 20-25s vertical product video (@pufilostudio 86,389 views from 354). Never a version label on line 1.
+- Release day post: "After N days in review, Anicca 1.12.0 is live on the App Store." + 7-25s video, only once the store shows it (@MartinTale, @FieldAccessCo).
+- Comedy: 60-71s act clip, line 1 = the setup (@JiaoyingSummers, @jeffdunham).
+

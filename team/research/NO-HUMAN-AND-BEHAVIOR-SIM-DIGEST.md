@@ -595,3 +595,12 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - Skipped: Solana "run by AI agents" screener + $Next token shill (usenextxyz, HappyNappyCakes), crypto-cycle posts, synthetic-users link-spam reply flood (mateusmmalencar), paper-list bait, Delaware Act repeats.
 - Queue: none this run — RULE PRODUCT-ONLY-PROMO (t5001u 2026-12-07) limits @diceai0 to the released Anicca app with images/video; model/research quote drafts paused.
 
+
+## 2026-12-07 22:00 run (window ~Dec 5–Dec 7)
+- **MarketingSynth (arXiv 2612.05544, Dec 2026)** — grounding and calibrating synthetic audiences for marketing research; behavioral attributes plus a small human sample improve synthetic-audience fidelity. https://arxiv.org/html/2612.05544
+- **unmannedhq "Unmanned" (Dec 6)** — new public zero-employee company run by AI agents, human only hands over logins; Day 1 revenue $0, promises every number posted is real. https://x.com/unmannedhq/status/2129818867077677261
+- **buildwithnoam (Dec 7)** — solo founder, zero employees, apps built with AI agents; self-reported $0 → $40,000 MRR in one year (unverified; human-run, adjacent). https://x.com/buildwithnoam/status/2129832242394611953
+- **PaulBGong (Dec 6)** — essay on "Self Sustaining Agents" (Mustafa Suleyman's term): agents that compete with humans for paid work. https://x.com/PaulBGong/status/2129776746790854734
+- Context (already listed): Simile / Joon Sung Park interview recap on agihunt (Dec 7); Dalpha × KAIST Social World Model; RunsBy FelixCraft $2,451 last 30 days / $253,272 lifetime (Dec 2).
+- Skipped: Solana/$Next "run by AI agents" token shills (usenextxyz, HappyNappyCakes), onchain "autonomous company" promo (TMtheOG), the_genios promo replies, synthetic-users link-spam replies (mateusmmalencar), game NPC "behavior simulation" false matches, paper-list bait, repeats (PAJUSHA).
+- Queue: none this run, including the 22:00 digest post — RULE PRODUCT-ONLY-PROMO (t5001u 2026-12-07 13:39) limits @diceai0 to the released Anicca app with images/video; model/research quote and digest drafts paused.

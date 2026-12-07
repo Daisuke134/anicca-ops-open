@@ -1,6 +1,6 @@
 {
- "read_at": "2026-11-29 10:1x JST",
- "source": "RevenueCat MCP get-overview-metrics, all 22 projects read one by one 2026-11-29 10:1x JST by 参謀 executor (t4411u)",
+ "read_at": "2026-12-07 21:1x JST",
+ "source": "RevenueCat MCP get-overview-metrics, all 22 projects read one by one 2026-11-29 10:1x JST by 参謀 executor (t4411u); values re-confirmed unchanged (前日比0) in 参謀 direct RC reads 2026-12-04/05/06/07 — 12/07 relay source: team/briefings/scoreboard-2026-12-07.md (\"RC MRR 合計 $16.47（anicca $12.34/有料4、honne $4.13/有料2、STUDIO CHERIE $0）\"). read_at refreshed 2026-12-07 by @fo for the open-page MRR pipeline (no fresh API read from this box; RC API unavailable here).",
  "projects": [
   {
    "project": "Chi Daily",

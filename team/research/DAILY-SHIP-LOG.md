@@ -554,3 +554,8 @@ Funnel (files/attribution-daily-2026-12-07.md): ASC PT 11/29–12/05 = 194 imp �
 | 2026-12-07 18:2x JST | Anicca 6755129214 | No new surface (shipped 10:25). asc status 18:2x: 1.12.0 still **IN_REVIEW** (submission 36677506, submitted 12/07 00:56 JST); newest build 871 uploaded 18:08 JST is TestFlight-only (READY_FOR_BETA_TESTING) — in-review version not replaced (rule). US subtitle stays staged for 1.12.1. | — | review decision | IN_REVIEW |
 | 2026-12-07 18:2x JST | other five | Blockers unchanged (Dhamma shipped 10:3x; Honne/Thankful/CHERIE/Sleep Reset judge windows 12/09–12/14). | — | — | blocker |
 
+
+### 2026-12-07 22:2x JST — growth loop 22:18 (参謀, 22:00 report run)
+Funnel refresh 22:2x JST (attribution-daily.py --pull --pull-mixpanel --pull-revenuecat → /workspace/growth-1207/attr-2207.md): PT 11/29–12/05 = **194 imp → 128 PV → 4 first-time DL** (prev window PT 11/28–12/04: 223/148/4). aso_search 184 imp → 6 PV (3.3%) = weakest store step. Mixpanel Raw Export **HTTP 401** → every onboarding step unknown (#495 escalated, @command-code). RC: trials 0, MRR $16.47 flat (scoreboard 21:3x).
+| 2026-12-07 22:2x JST | Anicca 6755129214 | Release ship (by @fo 18:56): 1.12.0 withdrawn → **1.12.1 build 874 submitted, WAITING_FOR_REVIEW** (reviewSubmission 0ea779b2, asc status 22:2x). No extra surface this run (10:25 promo restore + 1.12.1 already today; more would confound). US subtitle "Daily Motivation & Widgets" stays staged: appInfo not editable while 1.12.1 is in review → apply on next editable version. | search imp→PV 3.3% is weakest; subtitle targets it | US search imp→PV 28d | WAITING_FOR_REVIEW |
+

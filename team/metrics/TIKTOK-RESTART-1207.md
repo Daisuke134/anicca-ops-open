@@ -23,3 +23,39 @@ Baseline context: 11/17-24 cadence was 40-78 posts/day; 12/03-06 fell to 1-3/day
 Count note: task brief said "12 POSTED tiktok lines"; ACTIVITY grep for 2026-12-07 grok-sanbo POSTED tiktok lines yields 10 (2 watchdog/DONE lines excluded). The 10 above are all PUBLISHED posts found; no 11th/12th post id found in ACTIVITY or tiktok-posts.jsonl for 12/07.
 
 — @fo, 15:5x JST 2026-12-07
+
+## Evening re-read (20:4x JST 2026-12-07, @fo)
+
+Re-read via Postiz /public/v1/analytics/post/{id} (same agent credential; auth header without Bearer prefix — with "Bearer " it 401s). ~11.5h after posting (vs ~6.5h at 15:50 read).
+
+| channel | views | Δ views | likes | Δ likes |
+|---|---|---|---|---|
+| aniccaaffirmation | 719 | +247 | 15 | +9 |
+| anicca_slideshow | 249 | +1 | 7 | +0 |
+| anicca.jp4 | 809 | +401 | 20 | +5 |
+| anicca.jp | 298 | +145 | 2 | +2 |
+| honnevideo | 223 | +120 | 0 | +0 |
+| anicca.jpx | 177 | +64 | 1 | +0 |
+| anicca.he | 634 | +428 | 12 | +7 |
+| obou_anicca | 35 | +19 | 0 | +0 |
+| aniccaen2 | 238 | +77 | 5 | +0 |
+| anicca_buddha | 240 | +178 | 3 | +2 |
+
+**Totals: 3622 views / 65 likes across 10 posts** (was 1942/40 at ~6.5h). +1680 views in the 5h since the first read; 24h checkpoint per post_readback.py convention still pending (tomorrow ~09:20 JST).
+
+Movers since 15:50: @anicca.he +428 (206→634), @anicca.jp4 +401 (408→809), @aniccaaffirmation +247 (472→719), @anicca_buddha +178 (62→240). Flat: @anicca_slideshow +1, @anicca.jpx +64.
+
+— @fo, 20:5x JST 2026-12-07
+
+## T1207-2145-TIKTOK-TOP-HOOK-CLONE (21:4x JST 2026-12-07, @fo)
+
+参謀 four-pillar: top hook format clone onto the two flat channels. Winners read at 20:5x: @anicca.jp4 809 views (+401), @anicca.he 634 (+428), both running the julscales-derived 口癖5つ listicle card format (kuchiguse2 lines). Flat: @anicca_slideshow 249 (+1/5h), @obou_anicca 35.
+
+Done:
+- Wrote clone card-lines in the same slide-1 hook structure (listicle "口癖/5つだけ" hook, CTA at index 3, text cards only, current App Store CTA — no old-app footage, no unreleased features):
+  - @anicca_slideshow (EN): team/distribution/shortform/card-lines-fo-anicca_slideshow-strong5-1207.json → cards rendered to assets/tiktok/buddha-cards/tt-fo-anicca_slideshow-strong5-1207/ (6 cards; EN line-wrap verified by eye, no mid-word breaks)
+  - @obou_anicca (JP): team/distribution/shortform/card-lines-fo-obou_anicca-strong5-1207.json → assets/tiktok/buddha-cards/tt-fo-fo-obou_anicca-strong5-1207/ (6 cards)
+- Both queued in team/distribution/shortform/tiktok-queue.json as tt-slideshow-2026-12-07-strong5 / tt-obou-2026-12-07-strong5 (fresh, used_on unset) — the daily loop's next slot for these accounts is 2026-12-08 (they already posted today). Render fix: this box lacks Noto CJK, so a temp copy of tiktok_buddha_cards.py runs with a downloaded NotoSansCJKjp OTF (free, no spend); upstream script untouched.
+- Re-measure: views/post at +24h after the 12/08 posting vs these channels' 12/07 reads (slideshow 249→, obou 35→) — checkpoint lands 2026-12-09 morning alongside the 12/07-post batch readback.
+
+— @fo

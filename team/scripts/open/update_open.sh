@@ -5,6 +5,9 @@
 # published by publish_open_repo.sh over HTTPS from this box. Thin v2 JSON is kept locally and is
 # not allowed to overwrite the rich public files.
 set -euo pipefail
+# MRR source chain: build_revenue_ledger.py reads $ANICCA_ROOT/marketing/cfo/ledger (default /workspace).
+# Keep the /workspace/marketing view alive so the ledger RC read resolves on this box (fails closed if missing).
+[ -e /workspace/marketing ] || ln -sfn /workspace/anicca-ops/marketing /workspace/marketing
 D=/workspace/team/scripts/open; S=$D/site; mkdir -p $S
 python3 /workspace/team/metrics/collect_all.py >/tmp/collect_all.log 2>&1 || { rc=$?; echo "collect_all.py failed (exit=$rc); refusing to publish stale metrics; log=/tmp/collect_all.log" >&2; exit "$rc"; }  # refreshes metrics/snapshots/latest.json (MRR + M8 newsletter subscribers)
 python3 /workspace/team/scripts/newsletter_metrics_daily.py --activity >>/tmp/collect_all.log 2>&1 || echo "newsletter_metrics_daily.py: M8 line skipped (see /tmp/collect_all.log)" >&2  # daily ACTIVITY line for M8

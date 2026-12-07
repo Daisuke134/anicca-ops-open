@@ -1,0 +1,17 @@
+checked_at,check,key,value,detail
+2026-12-07,site_reachable,home,200,79192 bytes 20:36 JST
+2026-12-07,gv4_visible_date,home,1,dateModified or 更新/updated visible
+2026-12-07,gv4_faqpage,home,0,FAQPage schema present
+2026-12-07,gv4_compare_bestfor,home,0,comparison/best-for block present
+2026-12-07,site_reachable,overthinking-guide,200,78896 bytes 20:36 JST
+2026-12-07,gv4_visible_date,overthinking-guide,1,dateModified or 更新/updated visible
+2026-12-07,gv4_faqpage,overthinking-guide,1,FAQPage schema present
+2026-12-07,gv4_compare_bestfor,overthinking-guide,0,comparison/best-for block present
+2026-12-07,site_reachable,night-guide,200,73407 bytes 20:36 JST
+2026-12-07,gv4_visible_date,night-guide,1,dateModified or 更新/updated visible
+2026-12-07,gv4_faqpage,night-guide,1,FAQPage schema present
+2026-12-07,gv4_compare_bestfor,night-guide,0,comparison/best-for block present
+2026-12-07,site_reachable,ocd-guide,200,78212 bytes 20:36 JST
+2026-12-07,gv4_visible_date,ocd-guide,1,dateModified or 更新/updated visible
+2026-12-07,gv4_faqpage,ocd-guide,1,FAQPage schema present
+2026-12-07,gv4_compare_bestfor,ocd-guide,0,comparison/best-for block present

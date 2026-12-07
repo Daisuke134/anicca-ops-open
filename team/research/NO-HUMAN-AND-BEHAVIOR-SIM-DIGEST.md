@@ -585,3 +585,13 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - **tingchang0420 (Dec 6)** — how to read the Andon leaderboard: profit ≠ revenue. https://x.com/tingchang0420/status/2129567009926996438
 - Adjacent: RUSTLeD user simulator with trained latent-state dynamics (arXiv 2612.02238, already queued earlier); PuskasDigital "Busy Dad's Agent-Run Company" book→newsletter, no numbers.
 - Skipped: synthetic-users link spam (mateusmmalencar reply flood), onchain "autonomous company" (TMtheOG), "social simulation game" false matches, repeats (ailon_build daily, Andon thread, OdysSim, Jev).
+
+## 2026-12-07 16:00 run (window ~Dec 5–Dec 7)
+- **ECGI working paper "Delaware's Incomplete Case for AI-Managed Companies" (law 977/2026, Nov 2026)** — legal critique of the Delaware AI-company draft (new source; the Act itself is listed Nov). https://www.ecgi.global/sites/default/files/2026-11/law-977-2026_delawares_incomplete_case_for_ai-managed_companies.pdf
+- **Fasken "AI in the Boardroom E5" (Nov 2026)** — explainer on Delaware's steps toward the "AI Corporation". https://www.fasken.com/en/knowledge/2026/11/ai-in-the-boardroom-e5-delaware-takes-steps-towards-the-ai-corporation
+- **mayeu20 / Trulien (Dec 6–7)** — draft AI-run company must open records to audit, report adverse events and prove it can terminate its agent; stricter than most boards apply to their own agents. https://x.com/mayeu20/status/2129813678014787792 · https://trulien.com/insights/delaware-s-ai-run-company-would-face-stricter-agent-rules-than-most-boards-apply/
+- **itsjameshorsey (Dec 6)** — non-technical founder says he merged 937 PRs in November without reading code, running a startup operated by AI agents (self-reported). https://x.com/itsjameshorsey/status/2129720388523319425
+- **SigoraWorld MIRROR (Dec 6)** — synthetic-user tool framed as hypothesis exploration, "real-world evidence must decide". https://x.com/SigoraWorld/status/2129714285848797473
+- Skipped: Solana "run by AI agents" screener + $Next token shill (usenextxyz, HappyNappyCakes), crypto-cycle posts, synthetic-users link-spam reply flood (mateusmmalencar), paper-list bait, Delaware Act repeats.
+- Queue: none this run — RULE PRODUCT-ONLY-PROMO (t5001u 2026-12-07) limits @diceai0 to the released Anicca app with images/video; model/research quote drafts paused.
+

@@ -1,0 +1,18 @@
+{
+  "app_id": "6755129214",
+  "note": "Fixture for Issue #1314 acceptance (2026-12-07): en-US old text was shipped 2026-11-28 (inside a 14-day window from a 2026-12-07 run) and the new version dropped it -> REGRESSION. ja is identical -> no diff. de-DE new text was itself shipped 2026-12-05 -> DELIBERATE (twin copy), never blocks.",
+  "prev": [
+    {"attributes": {"locale": "en-US", "promotionalText": "3 days free, then a calm morning: one gentle affirmation on your Lock Screen every day."}},
+    {"attributes": {"locale": "ja", "promotionalText": "3日間無料。毎朝ひとつ、ロック画面にやさしいアファメーションを。"}},
+    {"attributes": {"locale": "de-DE", "promotionalText": "3 Tage gratis, dann jeden Morgen eine sanfte Affirmation."}}
+  ],
+  "new": [
+    {"attributes": {"locale": "en-US", "promotionalText": "Affirmations for your Lock Screen."}},
+    {"attributes": {"locale": "ja", "promotionalText": "3日間無料。毎朝ひとつ、ロック画面にやさしいアファメーションを。"}},
+    {"attributes": {"locale": "de-DE", "promotionalText": "1.12 twin: tests a fresh onboarding line on a separate storefront."}}
+  ],
+  "proof_dates": {
+    "en-US": {"prev": "2026-11-28"},
+    "de-DE": {"prev": "2026-11-20", "new": "2026-12-05"}
+  }
+}

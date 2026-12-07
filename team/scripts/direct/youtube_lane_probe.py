@@ -10,14 +10,20 @@ Checks
   2. YT API  : does youtube-token-ch{1,2}.json refresh? (invalid_grant = re-consent needed)
   3. Studio  : box Chrome CDP signed in? which channel id/handle/title does it land on?
   4. Queue   : next queued YouTube item + whether its media is a valid Short
+  5. Direct  : is the box cron's slot_runner checkout (/workspace/direct-runner-wt) on main,
+               clean, and therefore able to publish? A stranded/dirty checkout makes the
+               scheduled path die silently even when Studio/Postiz look fine - this is the
+               signal that was missing for the 12-02..12-07 blackout (T1207-1023-TAKEOVER-YOUTUBE).
 
-Usage
+usage
   python3 team/scripts/direct/youtube_lane_probe.py            # human table
   python3 team/scripts/direct/youtube_lane_probe.py --json     # machine-readable
   python3 team/scripts/direct/youtube_lane_probe.py --no-browser   # skip the CDP check
 
-Exit 0 when at least one publish rail is usable, 1 when no rail can publish, 2 on setup error.
-T1207-0935-TAKEOVER-YOUTUBE. [YouTube Data API v3](https://developers.google.com/youtube/v3/docs/videos/insert)
+Exit 0 when the lane can self-publish (a provider rail is usable AND the box cron's
+slot_runner checkout is on main and clean), 1 otherwise, 2 on setup error. Requiring
+both stops a cosmetic "Studio is signed in" from masking a stranded cron checkout.
+T1207-0935-TAKEOVER-YOUTUBE, T1207-1023-TAKEOVER-YOUTUBE. [YouTube Data API v3](https://developers.google.com/youtube/v3/docs/videos/insert)
 """
 from __future__ import annotations
 import argparse, datetime as dt, json, os, subprocess, sys
@@ -28,6 +34,7 @@ JST = dt.timezone(dt.timedelta(hours=9))
 YT_POSTIZ_ID = "cmq3u37gi005iqp0y90a2w92n"  # @anicca-ai in the host Postiz org
 QUEUE = ROOT / "team/distribution/direct-queue.json"
 TOKEN_LABELS = ("ch1", "ch2")
+AUTOMATED_CHECKOUT = Path(os.environ.get("DIRECT_RUNNER_WT", "/workspace/direct-runner-wt"))
 
 
 def secret_json(name: str) -> dict | None:
@@ -147,6 +154,51 @@ def check_queue() -> dict:
             "next_media_present": media_ok}
 
 
+def _git(path: Path, *args: str) -> tuple[int, str]:
+    try:
+        r = subprocess.run(["git", "-C", str(path), *args], capture_output=True, text=True, timeout=30)
+        return r.returncode, (r.stdout or "").strip()
+    except (OSError, subprocess.SubprocessError):
+        return 127, ""
+
+
+def check_automated_rail() -> dict:
+    """The scheduled path: box cron runs slot_runner.py from AUTOMATED_CHECKOUT every 5 min.
+
+    slot_runner starts with `git pull -q --rebase origin main`, which fails (and returns
+    BLOCKED before any publish) when the checkout is stranded on a non-main branch, is dirty
+    with a rebase conflict, or cannot fast-forward. That is the failure that read as five days
+    of silence. The checkout is a linked worktree where `main` is already checked out in the
+    primary tree, so healthy means HEAD == origin/main (on branch `main` or detached), clean.
+    """
+    d = AUTOMATED_CHECKOUT
+    out = {"rail": "direct-cron", "path": str(d)}
+    if not (d / ".git").exists():
+        out.update(ok=False, blocker=f"no git checkout at {d}")
+        return out
+    rc, branch = _git(d, "rev-parse", "--abbrev-ref", "HEAD")
+    if rc:
+        out.update(ok=False, blocker=f"not a git checkout at {d}")
+        return out
+    _git(d, "fetch", "-q", "origin", "main")
+    rc_head, head = _git(d, "rev-parse", "HEAD")
+    rc_main, main = _git(d, "rev-parse", "origin/main")
+    rc, porcelain = _git(d, "status", "--porcelain")
+    dirty = sorted({ln[3:] for ln in porcelain.splitlines() if ln.strip()}) if rc == 0 else []
+    on_main = rc_head == 0 and rc_main == 0 and head == main
+    out.update(branch=branch, head=head[:12], origin_main=main[:12], on_main=on_main,
+               dirty_files=len(dirty), dirty_sample=dirty[:5])
+    blockers = []
+    if not on_main:
+        n = _git(d, "rev-list", "--count", f"{head}..{main}")[1] if head else "?"
+        blockers.append(f"HEAD {head[:12]} != origin/main {main[:12]} ({n} behind); "
+                        f"the cron's git pull --rebase cannot fast-forward")
+    if dirty:
+        blockers.append(f"{len(dirty)} uncommitted/conflicted path(s); git pull --rebase aborts")
+    out.update(ok=not blockers, blocker="; ".join(blockers) or None)
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
@@ -158,16 +210,22 @@ def main(argv=None) -> int:
     report["youtube_api"] = check_yt_api()
     report["studio"] = {"rail": "studio-cdp", "skipped": True} if a.no_browser else check_studio()
     report["queue"] = check_queue()
+    report["automated"] = check_automated_rail()
+    # A provider rail (Postiz / API / Studio) is what actually publishes. The cron checkout
+    # does not publish by itself - it drives Studio, so it is reported next to the rails as
+    # the reason the scheduled path is silent, not counted as a rail that can publish alone.
     publish_rails = [report["postiz"], report["youtube_api"], report["studio"]]
     usable = [r["rail"] for r in publish_rails if r.get("ok")]
     report["usable_publish_rails"] = usable
+    report["automated_ok"] = bool(report["automated"].get("ok"))
     report["verdict"] = "ALIVE" if usable else "DEAD (no publish rail)"
+    report["lane_self_publishing"] = bool(usable) and report["automated_ok"]
 
     if a.json:
         print(json.dumps(report, ensure_ascii=False, indent=1))
     else:
         print(f"youtube lane probe @ {report['probed_at_jst']}")
-        pi, ya, st, qu = report["postiz"], report["youtube_api"], report["studio"], report["queue"]
+        pi, ya, st, qu, au = report["postiz"], report["youtube_api"], report["studio"], report["queue"], report["automated"]
         print(f"  postiz     : ok={pi.get('ok')} enabled={pi.get('enabled')}/{pi.get('total')} "
               f"yt_disabled={pi.get('youtube_disabled')} {('['+pi['blocker']+']') if pi.get('blocker') else ''}")
         for lbl, t in ya["tokens"].items():
@@ -179,8 +237,15 @@ def main(argv=None) -> int:
                   f"{('['+st['blocker']+']') if st.get('blocker') else ''}")
         print(f"  queue      : queued={qu.get('queued')}/{qu.get('youtube_items')} "
               f"next={((qu.get('next') or {}).get('id'))} media={qu.get('next_media_present')}")
-        print(f"RESULT usable_publish_rails={usable} verdict={report['verdict']}")
-    return 0 if usable else 1
+        print(f"  direct-cron: ok={au.get('ok')} branch={au.get('branch')} dirty={au.get('dirty_files')} "
+              f"{('['+au['blocker']+']') if au.get('blocker') else ''}")
+        print(f"RESULT usable_publish_rails={usable} automated_ok={report['automated_ok']} "
+              f"self_publishing={report['lane_self_publishing']} verdict={report['verdict']}")
+    # A usable provider rail is not enough: if the box cron's checkout is stranded, the
+    # scheduled path pulls-and-aborts every 5 min and posts nothing, which is the exact
+    # false-ALIVE that hid the 12-02..12-07 blackout. Exit 0 only when a rail can publish
+    # AND the cron checkout is healthy, so a monitoring line alarms on the real state.
+    return 0 if report["lane_self_publishing"] else 1
 
 
 if __name__ == "__main__":

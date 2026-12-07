@@ -2361,3 +2361,18 @@ POST-CLAIM | 2026-12-06 19:1x JST | x-operator | x:@diceai0 | create | https://x
 - POST-CLAIM | 2026-12-07 11:22 JST | x-operator | x:@diceai0 | create | https://x.com/jiteshkprasad/status/2113266543518011730 (EV5 JA uplift CI + link + 1 quote + 6 reply-backs + 7 replies, batch b1207-1120)
 - POST-RELEASE | 2026-12-07 11:43 JST | x-operator | x:@diceai0
 POST-CLAIM | 2026-12-07 12:21 JST | x-operator | x:@diceai0 | create | https://x.com/superdoccimo/status/2129776785734918411
+POST-RELEASE | 2026-12-07 12:55 JST | x-operator | x:@diceai0
+POST-CLAIM | 2026-12-07 13:21 JST | x-operator | x:@diceai0 | create | https://x.com/BuildingWaves/status/2128400236653793439
+POST-RELEASE | 2026-12-07 13:53 JST | x-operator | x:@diceai0
+POST-CLAIM | 2026-12-07 14:25 JST | x-operator | x:@diceai0 | create | https://x.com/yamasan_hamesan/status/2117441618869662013
+POST-RELEASE | 2026-12-07 14:44 JST | x-operator | x:@diceai0
+POST-CLAIM | 2026-12-07 15:19 JST | x-operator | x:@diceai0 | create | https://x.com/nibugomorimoto/status/2129467169419456933
+POST-RELEASE | 2026-12-07 15:37 JST | x-operator | x:@diceai0
+- [x] 2026-12-07 JST | chatgpt | EC09 #965 synthetic shared-credit fairness and consent lab; no external accounts or payments | https://github.com/Daisuke134/anicca-ops/issues/965 | RELEASED: https://github.com/Daisuke134/anicca-ops/blob/main/files/research-artifacts/ec09-20261207/deep-research.md ; acceptance TODO
+- POST-CLAIM | 2026-12-07 16:2x JST | x-operator | x:@diceai0 | create | https://x.com/duolingo/status/2109858301861412887
+- [ ] 2026-12-07 JST | chatgpt | EC09 #965 synthetic shared-credit fairness and consent lab; no external accounts or payments | https://github.com/Daisuke134/anicca-ops/issues/965
+- POST-CLAIM | 2026-12-07 16:19 JST | x-operator | x:@diceai0 | create | https://x.com/duolingo/status/2109858301861412887
+POST-RELEASE | 2026-12-07 16:55 JST | x-operator | x:@diceai0
+- POST-CLAIM | 2026-12-07 17:16 JST | x-operator | x:@diceai0 | create | https://x.com/duolingo/status/2109858301861412887
+POST-RELEASE | 2026-12-07 17:34 JST | x-operator | x:@diceai0
+- POST-CLAIM | 2026-12-07 18:17 JST | x-operator | x:@diceai0 | create | https://x.com/DanielSmidstrup/status/2129863612286038188

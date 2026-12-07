@@ -3,7 +3,7 @@
 import io
 import json
 from contextlib import redirect_stdout
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import tempfile
 import unittest
@@ -107,6 +107,74 @@ class PromoCarryCheckTest(unittest.TestCase):
                 self.assertEqual(check.main(), 1)
         self.assertIn("0 differing locale(s)", output.getvalue())
         self.assertIn("STALE en-US event 6840220033", output.getvalue())
+
+
+class CarryClassificationTest(unittest.TestCase):
+    """2026-12-07 acceptance: a diff only blocks when the OLD text was edited
+    (shipped) inside the 14-day window and the NEW text was not re-shipped."""
+
+    def now(self):
+        return datetime(2026, 12, 7, 3, 0, tzinfo=timezone.utc)
+
+    def test_recent_old_text_is_a_regression(self):
+        prev = "3 days free, then a calm morning."
+        new = "Affirmations for your Lock Screen."
+        kind, why = check.classify_diff(prev, new, date(2026, 11, 28), None, self.now())
+        self.assertEqual(kind, "REGRESSION")
+
+    def test_old_text_outside_window_is_report_only(self):
+        kind, _ = check.classify_diff("old", "new", date(2026, 10, 1), None, self.now())
+        self.assertEqual(kind, "DIFF")
+
+    def test_deliberate_change_never_blocks(self):
+        # 1.12.0 twin copy: the new text was itself shipped inside the window.
+        kind, _ = check.classify_diff("old", "new", date(2026, 11, 20), date(2026, 12, 5), self.now())
+        self.assertEqual(kind, "DELIBERATE")
+
+    def test_new_text_older_than_old_text_is_not_deliberate(self):
+        kind, _ = check.classify_diff("old", "new", date(2026, 12, 5), date(2026, 11, 20), self.now())
+        self.assertEqual(kind, "REGRESSION")
+
+    def test_new_locale_and_dropped(self):
+        self.assertEqual(check.classify_diff(None, "text", None, None, self.now())[0], "NEW_LOCALE")
+        self.assertEqual(
+            check.classify_diff("text", "", date(2026, 12, 5), None, self.now())[0], "REGRESSION")
+        self.assertEqual(
+            check.classify_diff("text", "", date(2026, 1, 1), None, self.now())[0], "DROPPED")
+
+
+class ProofIndexAndBlockerTest(unittest.TestCase):
+    def test_load_proof_index_reads_real_repo(self):
+        index = check.load_proof_index(str(Path(check.__file__).resolve().parents[2]))
+        # Honne en-US "Holiday group chats..." was shipped 2026-12-01 (proof file).
+        honne = [k for k in index if k[0] == "Honne" and k[1] == "en-US" and "Holiday group chats" in k[2]]
+        self.assertTrue(honne, "Honne en-US proof row missing from index")
+        self.assertEqual(index[honne[0]], date(2026, 12, 1))
+
+    def test_write_blockers_is_idempotent(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "BLOCKERS.md"
+            path.write_text("# BLOCKERS\n")
+            reg = {"app": "Anicca", "locale": "en-US", "prev": "old text",
+                   "new": "new text", "prev_edit": "2026-11-28",
+                   "prev_version_id": "aaaaaaaa", "new_version_id": "bbbbbbbb"}
+            written = check.write_blockers(str(path), [reg], datetime(2026, 12, 7, tzinfo=timezone.utc))
+            again = check.write_blockers(str(path), [reg], datetime(2026, 12, 7, tzinfo=timezone.utc))
+            self.assertEqual((written, again), (1, 0))
+            body = path.read_text()
+            self.assertEqual(body.count("PROMO-CARRY Anicca en-US aaaaaaaa->bbbbbbbb"), 1)
+
+    def test_fixture_cli_flags_regression_and_excuses_deliberate(self):
+        fixture = Path(check.__file__).with_name("fixtures") / "promo_carry_regression_fixture.json"
+        out = io.StringIO()
+        with redirect_stdout(out):
+            rc = check.run_fixture(str(fixture), datetime(2026, 12, 7, tzinfo=timezone.utc))
+        text = out.getvalue()
+        self.assertEqual(rc, 1)  # en-US regression present
+        self.assertIn("en-US: [REGRESSION]", text)
+        self.assertIn("de-DE: [DELIBERATE]", text)
+        self.assertNotIn("ja: [REGRESSION]", text)
+        self.assertEqual(text.count("carry regression(s)"), 1)
 
 
 if __name__ == "__main__":

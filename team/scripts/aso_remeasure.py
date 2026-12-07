@@ -30,6 +30,7 @@ def load_attr():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--release-date", required=True, help="ASC report date (Pacific) of the release, YYYY-MM-DD")
+    ap.add_argument("--app-id", default="", help="ASC app id (default: Anicca APP_ID from attribution-daily)")
     ap.add_argument("--cache", default=str(HERE / "aso-cache"), help="cache dir for discovery.json")
     ap.add_argument("--out", default="", help="output markdown path (default team/state/)")
     args = ap.parse_args()
@@ -39,16 +40,26 @@ def main():
     root = HERE.parents[1]
     cache = Path(args.cache)
     cache.mkdir(parents=True, exist_ok=True)
-    dest = cache / "discovery.json"
 
     mod = load_attr()
-    rows = mod.pull_asc_report(mod.STANDARD_DISCOVERY, (rel - timedelta(days=7)).isoformat(), dest)
+    app_id = args.app_id or mod.APP_ID
+    report_id = mod.STANDARD_DISCOVERY
+    if app_id != mod.APP_ID:
+        # Other live apps each carry their own discovery report; resolve it by app id.
+        reports, _ = mod.resolve_reports(app_id)
+        report_id = reports.get("App Store Discovery and Engagement Standard")
+        if not report_id:
+            print(f"ERROR: no discovery report for app {app_id} (needs an ONGOING report request)", file=sys.stderr)
+            return 3
+    dest = cache / f"discovery-{app_id}.json"
+
+    rows = mod.pull_asc_report(report_id, (rel - timedelta(days=7)).isoformat(), dest)
     if not rows:
         print("ERROR: no discovery rows fetched", file=sys.stderr)
         return 2
 
     agg = defaultdict(lambda: {"impr": 0, "impr_u": 0, "pv": 0, "pv_u": 0, "taps": 0})
-    for r in mod.latest_rows(rows, mod.APP_ID)[0]:
+    for r in mod.latest_rows(rows, app_id)[0]:
         if not isinstance(r, dict):
             continue  # defensive: cache or segment may carry non-row entries
         d = r.get("Date") or ""
@@ -71,9 +82,10 @@ def main():
     newest = mod.newest_pt_date_in_rows(rows) or ""
     out_dir = Path(args.out) if args.out else root / "team" / "state"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out = out_dir / f"aso-remeasure-{args.release_date}.md"
+    app_suffix = "" if app_id == mod.APP_ID else f"-{app_id}"
+    out = out_dir / f"aso-remeasure{app_suffix}-{args.release_date}.md"
     lines = [
-        f"# ASO search imp->PV re-measure, release {args.release_date} (+72h)",
+        f"# ASO search imp->PV re-measure, app {app_id}, release {args.release_date} (+72h)",
         "",
         f"Generated: {date.today().isoformat()} (JST). ASC dates are Pacific Time; newest row date {newest}.",
         f"Channel: App Store search only (Standard Discovery report, GET-only pull).",

@@ -1,0 +1,1 @@
+current MRR = Capafy subs unknown (no endpoint) + RevenueCat $16.47 = unknown (>=$16.47 RevenueCat-only floor) USD (api.capafy.ai publisher API has no subscription/MRR endpoint (/agent/sales/trend has no recurring split; /agent/developer/payout-info is balance only); RevenueCat: team/metrics/revenuecat-all-projects.json read_at 2026-11-29 10:1x JST; read_at 2026-12-07 15:20 JST)

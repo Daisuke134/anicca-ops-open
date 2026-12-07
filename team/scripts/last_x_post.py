@@ -34,6 +34,12 @@ JST = dt.timezone(dt.timedelta(hours=9))
 LEGACY_ROW = re.compile(r"^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})$")
 JST_ROW = re.compile(r"^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d)([x\d]) JST$")
 RUN_HEADER = re.compile(r"^##\s+(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d)([x\d]) JST\s+run\b(.*)$")
+# T1207-1230-LASTXPOST-FALSEFAIL (2026-12-07): X Operator's runs now also land as ACTIVITY.md rows
+# with the full-width/ASCII bar separators, e.g.
+#   - 2026-12-07 11:43 JST|X Operator|@diceai0 run b1207-1120|done|EV5 JA uplift CI https://...
+# These rows are a @diceai0 run when the actor field says X Operator and a field carries
+# `@diceai0 run`; a Sanbo health FAIL row that merely mentions diceai0 must not count.
+ACTIVITY_ROW = re.compile(r"^-?\s*(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d)([x\d]) JST\s*[｜|]")
 
 
 def _stamp(y, mo, d, h, mi):
@@ -94,6 +100,20 @@ def latest(marketing_dir):
                         found.append(_stamp(*m.groups()))
     except OSError:
         pass
+
+    # T1207-1230: X Operator run rows on team/ACTIVITY.md (`JST｜X Operator｜@diceai0 run ...`).
+    # The actor field must be X Operator and a field must carry the literal `@diceai0 run`;
+    # a 参謀 health row that only mentions diceai0 is not a post.
+    activity = os.path.join(os.path.dirname(marketing_dir), "team", "ACTIVITY.md")
+    for line in _lines(activity):
+        m = ACTIVITY_ROW.match(line)
+        if not m or "参謀" in line or "sanbo" in line.lower():
+            continue
+        fields = re.split(r"｜|\|", line)
+        if len(fields) < 3 or "x operator" not in fields[1].lower():
+            continue
+        if "@diceai0 run" in line:
+            found.append(_stamp_redacted(*m.groups()))
 
     return max(found) if found else None
 

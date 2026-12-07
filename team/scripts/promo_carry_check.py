@@ -3,33 +3,48 @@
 
 Problem: when a new App Store version goes live, its promotionalText is NOT
 carried from the previous live version; the new version keeps whatever text it
-had at creation time. Measured 4x on 2026-11-28..29 (Anicca 1.11.2 en-GB/AU/CA,
-Sleep Reset 1.0.5 en-US, Thankful 1.0.4 en-US, Anicca 1.11.3 zh-Hans). Each
-regression silently cancels a running ASO test.
+had at creation time. Measured 5x through 2026-12-07 (Anicca 1.11.2 en-GB/AU/CA,
+Sleep Reset 1.0.5 en-US, Thankful 1.0.4 en-US, Anicca 1.11.3 zh-Hans, Anicca
+1.11.5 da/nl-NL/no/pl/pt-PT/ru/sv/tr/uk/vi). Each regression silently cancels a
+running ASO test.
 
-Behaviour:
-- For each app, compare promotionalText per locale between the newest
-  READY_FOR_SALE version and the previous READY_FOR_SALE version.
-- Print carry differences and expired claims in the newest live copy.
-- With --apply, report a carry candidate if the current text matches
-  --snapshot-file and the previous text passes the stale-copy check.
+Acceptance (anicca-ops#1314 comment 2026-12-07):
+- For the 6 apps, compare promotionalText of the newest READY_FOR_DISTRIBUTION
+  version against the previous live version and print DIFF per locale.
+- Exit 1 and append a team/BLOCKERS.md line for any locale where the OLD text
+  was edited (shipped) within the last 14 days and the NEW version differs.
+- Never auto-write App Store Connect (参謀 is the single ASC writer): report
+  only. A deliberate change (new text was itself recently shipped, e.g. a
+  1.12.0 twin copy) is classified DELIBERATE and never blocks.
+- Unit-tested offline with fixtures.
 
-Data source: `bash team/scripts/ascx.sh versions list` /
-`localizations list` JSON output. The JSON extraction is tolerant of nesting
-(data/attributes wrappers) so the comparison core can be unit-tested offline
-with fixtures (--fixture <json>).
+Detection logic per differing locale:
+- NEW_LOCALE   previous live version had no text (a new storefront, not a carry bug)
+- DROPPED      new version has empty text (carry loss if the old text was recent)
+- DELIBERATE   the new text was itself shipped inside the window (intentional)
+- REGRESSION   old text was shipped inside the window, new text was not re-shipped
+- DIFF         both differ but the old text is older than the window (report only)
 
-Exit codes: 0 = clean, 1 = carry differences or stale live copy,
+Data source: `bash team/scripts/ascx.sh versions list` / `localizations list`.
+Edit dates come from the repo's ship-proof JSON (`shipped_at` or the dated
+filename) — the record of each promo edit. The comparison core is unit-testable
+offline with fixtures (--fixture).
+
+Exit codes: 0 = clean, 1 = carry regression or stale live copy,
 2 = fetch/apply error.
 """
 import argparse
 import calendar
+import glob
 import json
+import os
 import re
 import subprocess
 import sys
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
+
+JST = ZoneInfo("Asia/Tokyo")
 
 APPS = {
     "Anicca": "6755129214",
@@ -40,7 +55,18 @@ APPS = {
     "STUDIO CHERIE": "6766485903",
 }
 
-JST = ZoneInfo("Asia/Tokyo")
+# App name -> marketing marketing/<dir>/aso ship-proof directory.
+APP_DIRS = {
+    "Anicca": "anicca",
+    "Honne": "honne",
+    "Thankful": "thankful",
+    "Dhamma Quotes": "dhamma-quotes",
+    "Sleep Reset": "sleep-reset",
+    "STUDIO CHERIE": "studio-cherie",
+}
+
+LIVE_STATES = {"READY_FOR_SALE", "READY_FOR_DISTRIBUTION"}
+
 # #1314 and files/onboarding-paywall-loop/campaign-removal-2026-11-29.md
 CALMER_HOLIDAYS_END = datetime(2026, 11, 29, 10, 40, tzinfo=timezone.utc)
 CALMER_HOLIDAYS = re.compile(
@@ -70,7 +96,12 @@ SEASON_END = {
 }
 US_THANKSGIVING = re.compile(r"\bthanksgiving(?:\s+week)?(?:\s+(\d{4}))?\b", re.I)
 
+DEFAULT_WINDOW_DAYS = 14
 
+
+# --------------------------------------------------------------------------- #
+# Stale-copy detection (event / deadline / season already in the past)        #
+# --------------------------------------------------------------------------- #
 def nearest_date(today, end_for_year):
     """Resolve yearless copy around New Year against the nearest occurrence."""
     candidates = []
@@ -153,6 +184,9 @@ def print_stale(app, stale):
             print(f"{app}: STALE {locale} {reason}")
 
 
+# --------------------------------------------------------------------------- #
+# ASC data extraction                                                         #
+# --------------------------------------------------------------------------- #
 def extract_promo_by_locale(localizations):
     """Return {locale: promotionalText} from a list of localization dicts,
     tolerating ASC JSON shapes: attributes.promotionalText / promotionalText,
@@ -166,6 +200,7 @@ def extract_promo_by_locale(localizations):
         out[locale] = attrs.get("promotionalText") or ""
     return out
 
+
 def diff_locales(prev, new):
     """Locales where prev and new promotionalText differ (incl. missing)."""
     diffs = []
@@ -174,6 +209,7 @@ def diff_locales(prev, new):
         if p != n:
             diffs.append({"locale": locale, "prev": p, "new": n})
     return diffs
+
 
 def should_apply(prev_text, new_text, pre_release_text):
     """Apply guard from Issue #1314: copy prev -> new only when the new
@@ -187,6 +223,34 @@ def should_apply(prev_text, new_text, pre_release_text):
         return False, "no_diff"
     return True, "ok"
 
+
+def _version_state(attrs):
+    """Live marker from either appVersionState (newer API) or appStoreState."""
+    return {
+        str(attrs.get("appVersionState") or "").upper(),
+        str(attrs.get("appStoreState") or "").upper(),
+    }
+
+
+def versions_for_app(app_id, fetch=None):
+    data = (fetch or run_ascx)(["versions", "list", "--app", app_id])
+    items = data.get("data", data) if isinstance(data, dict) else data
+    ready = []
+    for v in items or []:
+        attrs = v.get("attributes", v) if isinstance(v, dict) else {}
+        if _version_state(attrs) & LIVE_STATES:
+            ready.append(v)
+    # newest first by createdDate when present, else list order
+    ready.sort(key=lambda v: (v.get("attributes", v).get("createdDate") or ""), reverse=True)
+    return ready
+
+
+def localizations_for_version(version_id, fetch=None):
+    data = (fetch or run_ascx)(["localizations", "list", "--version", version_id])
+    items = data.get("data", data) if isinstance(data, dict) else data
+    return items or []
+
+
 def run_ascx(args):
     cmd = ["bash", "team/scripts/ascx.sh"] + args
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
@@ -194,52 +258,258 @@ def run_ascx(args):
         raise RuntimeError(f"ascx {' '.join(args)} failed: {r.stderr.strip()[:300]}")
     return json.loads(r.stdout)
 
-def versions_for_app(app_id):
-    data = run_ascx(["versions", "list", "--app", app_id])
-    items = data.get("data", data) if isinstance(data, dict) else data
-    ready = []
-    for v in items or []:
-        attrs = v.get("attributes", v) if isinstance(v, dict) else {}
-        state = attrs.get("appStoreState") or attrs.get("versionState") or ""
-        if "READY_FOR_SALE" in str(state).upper():
-            ready.append(v)
-    # newest first by createdDate when present, else list order
-    ready.sort(key=lambda v: (v.get("attributes", v).get("createdDate") or ""), reverse=True)
-    return ready
 
-def localizations_for_version(version_id):
-    data = run_ascx(["localizations", "list", "--version", version_id])
-    items = data.get("data", data) if isinstance(data, dict) else data
-    return items or []
+# --------------------------------------------------------------------------- #
+# Ship-proof edit dates (the record of each promo edit)                       #
+# --------------------------------------------------------------------------- #
+_DATE_IN_NAME = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
+_DATE_COMPACT = re.compile(r"(20\d{2})(\d{2})(\d{2})")
+_APP_KEYWORDS = (
+    ("anicca", "Anicca"), ("honne", "Honne"), ("thankful", "Thankful"),
+    ("dhamma", "Dhamma Quotes"), ("sleep", "Sleep Reset"),
+    ("cherie", "STUDIO CHERIE"),
+)
 
-def check_app(name, app_id, snapshot, now=None):
+
+def _date_from_path(path):
+    m = _DATE_IN_NAME.search(os.path.basename(path))
+    if m:
+        try:
+            return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            pass
+    m = _DATE_COMPACT.search(os.path.basename(path))
+    if m:
+        try:
+            return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            pass
+    return None
+
+
+def _date_from_shipped(shipped):
+    if not shipped:
+        return None
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", str(shipped))
+    if not m:
+        return None
+    try:
+        return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    except ValueError:
+        return None
+
+
+def _app_from_entry(entry, default_app):
+    name = str(entry.get("app") or "").lower()
+    for keyword, app in _APP_KEYWORDS:
+        if keyword in name:
+            return app
+    return default_app
+
+
+def load_proof_index(root="."):
+    """Map (app_name, locale, new_text) -> latest ship date we recorded.
+
+    Ship-proof files live in marketing/<dir>/aso/ (some cover several apps).
+    The text recorded under `new` is a promo we deliberately shipped; the date
+    comes from `shipped_at` when present, else the dated filename."""
+    index = {}
+    for path in glob.glob(os.path.join(root, "marketing", "*", "aso", "**", "*.json"), recursive=True):
+        try:
+            with open(path) as f:
+                data = json.load(f)
+        except Exception:
+            continue
+        default_app = next((a for k, a in _APP_KEYWORDS if k in path.lower()), None)
+        if isinstance(data, list):
+            entries = data
+        elif isinstance(data, dict) and isinstance(data.get("changes"), list):
+            entries = data["changes"]
+        elif isinstance(data, dict) and data.get("locale"):
+            entries = [data]
+        else:
+            continue
+        file_date = _date_from_path(path)
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            locale = entry.get("locale")
+            text = entry.get("new")
+            if not locale or not text:
+                continue
+            app = _app_from_entry(entry, default_app)
+            if not app:
+                continue
+            when = _date_from_shipped(entry.get("shipped_at")) or file_date
+            if when is None:
+                continue
+            key = (app, locale, text)
+            if key not in index or when > index[key]:
+                index[key] = when
+    return index
+
+
+def make_edit_resolver(root="."):
+    """Return fn(app_name, locale, text) -> date | None from the proof index."""
+    index = load_proof_index(root)
+
+    def resolve(app_name, locale, text):
+        if not text:
+            return None
+        return index.get((app_name, locale, text))
+
+    return resolve
+
+
+# --------------------------------------------------------------------------- #
+# Carry classification                                                        #
+# --------------------------------------------------------------------------- #
+def classify_diff(prev, new, prev_edit, new_edit, now, window_days=DEFAULT_WINDOW_DAYS):
+    """Classify one differing locale. Returns (kind, reason).
+
+    window_start = today - window_days. "old edited recently" = prev_edit is a
+    date on/after window_start. A deliberate change is the new text itself
+    shipped inside the window and no older than the old text's ship date."""
+    start = now.astimezone(JST).date() - timedelta(days=window_days)
+    prev_recent = bool(prev_edit and prev_edit >= start)
+    new_recent = bool(new_edit and new_edit >= start)
+    deliberate = bool(new_recent and (prev_edit is None or new_edit > prev_edit))
+
+    if not prev and new:
+        return "NEW_LOCALE", "previous live version had no text"
+    if prev and not new:
+        if prev_recent:
+            return "REGRESSION", f"new version dropped text shipped {prev_edit} (within {window_days}d)"
+        return "DROPPED", "new version has no promo text"
+    if prev == new:
+        return "SAME", ""
+    if deliberate:
+        return "DELIBERATE", f"new text shipped {new_edit} (>= old {prev_edit}); intentional"
+    if prev_recent:
+        return "REGRESSION", f"old text shipped {prev_edit} within {window_days}d, new text not re-shipped"
+    return "DIFF", "old text older than window; report only"
+
+
+def check_app(name, app_id, snapshot, now=None, edit_resolver=None, fetch=None):
     now = now or datetime.now(timezone.utc)
-    versions = versions_for_app(app_id)
+    versions = versions_for_app(app_id, fetch)
     if not versions:
-        return {"app": name, "diffs": [], "stale": {}, "note": "no READY_FOR_SALE versions"}
+        return {"app": name, "diffs": [], "stale": {}, "regressions": [],
+                "note": "no live (READY_FOR_DISTRIBUTION) versions"}
     vid = lambda v: v.get("id") or v.get("attributes", {}).get("id")
     new_id = vid(versions[0])
-    new_map = extract_promo_by_locale(localizations_for_version(new_id))
+    new_map = extract_promo_by_locale(localizations_for_version(new_id, fetch))
     stale = stale_locales(new_map, app_id, now)
+    result = {"app": name, "new_version_id": new_id, "diffs": [], "stale": stale,
+              "regressions": []}
     if len(versions) == 1:
-        return {"app": name, "diffs": [], "stale": stale, "note": "only 1 READY_FOR_SALE version"}
+        result["note"] = "only 1 live version"
+        return result
     prev_id = vid(versions[1])
-    prev_map = extract_promo_by_locale(localizations_for_version(prev_id))
+    prev_map = extract_promo_by_locale(localizations_for_version(prev_id, fetch))
     diffs = diff_locales(prev_map, new_map)
     for d in diffs:
         pre = (snapshot or {}).get(app_id, {}).get(d["locale"])
         ok, reason = should_apply(d["prev"], d["new"], pre)
         if ok and stale_claims(d["prev"], app_id, d["locale"], now):
             ok, reason = False, "stale_previous_text"
-        d["apply_eligible"] = ok
-        d["guard"] = reason
-    return {"app": name, "new_version_id": new_id, "prev_version_id": prev_id, "diffs": diffs, "stale": stale}
+        prev_edit = edit_resolver(name, d["locale"], d["prev"]) if edit_resolver else None
+        new_edit = edit_resolver(name, d["locale"], d["new"]) if edit_resolver else None
+        kind, why = classify_diff(d["prev"], d["new"], prev_edit, new_edit, now)
+        d.update({
+            "apply_eligible": ok, "guard": reason, "kind": kind, "reason": why,
+            "prev_edit": prev_edit.isoformat() if prev_edit else None,
+            "new_edit": new_edit.isoformat() if new_edit else None,
+        })
+        if kind == "REGRESSION":
+            result["regressions"].append({
+                "locale": d["locale"], "prev": d["prev"], "new": d["new"],
+                "prev_edit": d["prev_edit"],
+                "prev_version_id": prev_id, "new_version_id": new_id,
+            })
+    result["prev_version_id"] = prev_id
+    result["diffs"] = diffs
+    return result
+
+
+# --------------------------------------------------------------------------- #
+# BLOCKERS.md line writing (idempotent)                                       #
+# --------------------------------------------------------------------------- #
+def _blocker_key(app, locale, prev_version_id, new_version_id):
+    return f"PROMO-CARRY {app} {locale} {str(prev_version_id)[:8]}->{str(new_version_id)[:8]}"
+
+
+def write_blockers(path, regressions, now):
+    """Append one BLOCKERS.md row per regression, skipping keys already present."""
+    if not regressions:
+        return 0
+    existing = ""
+    if os.path.exists(path):
+        with open(path) as f:
+            existing = f.read()
+    stamp = now.astimezone(JST).strftime("%Y-%m-%d %H:%M")
+    added_lines = []
+    for r in regressions:
+        key = _blocker_key(r["app"], r["locale"], r["prev_version_id"], r["new_version_id"])
+        if key in existing or key in "\n".join(added_lines):
+            continue
+        prev_excerpt = (r["prev"] or "")[:80].replace("|", "/")
+        new_excerpt = (r["new"] or "")[:80].replace("|", "/")
+        added_lines.append(
+            f"- {stamp} JST | promo_carry_check | {key} | newest READY_FOR_DISTRIBUTION "
+            f"promo differs from the previous live text shipped {r['prev_edit']} "
+            f"(within 14d) and was not re-shipped. prev={prev_excerpt!r} "
+            f"new={new_excerpt!r} | owner 参謀 (single ASC writer): restore the previous "
+            f"text on the live version, or record a ship-proof to mark it deliberate"
+        )
+    if added_lines:
+        prefix = "" if (not existing or existing.endswith("\n")) else "\n"
+        with open(path, "a") as f:
+            f.write(prefix + "\n".join(added_lines) + "\n")
+    return len(added_lines)
+
+
+# --------------------------------------------------------------------------- #
+# CLI                                                                         #
+# --------------------------------------------------------------------------- #
+def run_fixture(path, now):
+    with open(path) as f:
+        fx = json.load(f)
+    prev_map = extract_promo_by_locale(fx["prev"])
+    new_map = extract_promo_by_locale(fx["new"])
+    proof_dates = fx.get("proof_dates") or {}
+
+    def resolver(_app, locale, text):
+        entry = proof_dates.get(locale) or {}
+        which = "prev" if text == prev_map.get(locale) else "new"
+        value = entry.get(which)
+        return date.fromisoformat(value) if value else None
+
+    diffs = diff_locales(prev_map, new_map)
+    print(f"fixture: {len(diffs)} differing locale(s)")
+    regressions = 0
+    for d in diffs:
+        prev_edit = resolver(None, d["locale"], d["prev"])
+        new_edit = resolver(None, d["locale"], d["new"])
+        kind, why = classify_diff(d["prev"], d["new"], prev_edit, new_edit, now)
+        regressions += kind == "REGRESSION"
+        print(f"  {d['locale']}: [{kind}] prev={d['prev']!r} new={d['new']!r} ({why})")
+    stale = stale_locales(new_map, fx.get("app_id"), now)
+    print_stale("fixture", stale)
+    print(f"fixture: {len(stale)} stale locale(s), {regressions} carry regression(s)")
+    return 1 if regressions or stale else 0
+
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--apply", action="store_true", help="copy prev text where guard passes (requires snapshot)")
+    ap = argparse.ArgumentParser(description="Promo-text carry check (#1314), detect only.")
+    ap.add_argument("--apply", action="store_true",
+                    help="print apply candidates where the snapshot+stale guards pass (never writes ASC)")
     ap.add_argument("--snapshot-file", default=None, help="JSON {app_id: {locale: pre_release_text}}")
-    ap.add_argument("--fixture", default=None, help="offline fixture JSON: {app_id?: id, prev:[locs], new:[locs]}")
+    ap.add_argument("--fixture", default=None, help="offline fixture JSON: {app_id?, prev:[locs], new:[locs], proof_dates?}")
+    ap.add_argument("--days", type=int, default=DEFAULT_WINDOW_DAYS, help="recent-edit window (default 14)")
+    ap.add_argument("--blockers-file", default="team/BLOCKERS.md", help="file to append regression rows to")
+    ap.add_argument("--no-blockers", action="store_true", help="report regressions without writing BLOCKERS.md")
+    ap.add_argument("--root", default=".", help="repo root for ship-proof discovery")
     args = ap.parse_args()
     now = datetime.now(timezone.utc)
     snapshot = {}
@@ -247,23 +517,14 @@ def main():
         with open(args.snapshot_file) as f:
             snapshot = json.load(f)
     if args.fixture:
-        with open(args.fixture) as f:
-            fx = json.load(f)
-        prev_map = extract_promo_by_locale(fx["prev"])
-        new_map = extract_promo_by_locale(fx["new"])
-        diffs = diff_locales(prev_map, new_map)
-        print(f"fixture: {len(diffs)} differing locale(s)")
-        for d in diffs:
-            print(f"  {d['locale']}: prev={d['prev']!r} new={d['new']!r}")
-        stale = stale_locales(new_map, fx.get("app_id"), now)
-        print_stale("fixture", stale)
-        print(f"fixture: {len(stale)} stale locale(s)")
-        return 1 if diffs or stale else 0
-    total_diffs = 0
-    total_stale = 0
+        return run_fixture(args.fixture, now)
+
+    resolver = make_edit_resolver(args.root)
+    total_diffs = total_stale = total_reg = 0
+    all_regressions = []
     for name, app_id in APPS.items():
         try:
-            res = check_app(name, app_id, snapshot, now)
+            res = check_app(name, app_id, snapshot, now, edit_resolver=resolver)
         except Exception as e:
             print(f"{name} ({app_id}): ERROR {e}")
             return 2
@@ -273,12 +534,24 @@ def main():
         total_stale += len(res["stale"])
         for d in res["diffs"]:
             total_diffs += 1
-            print(f"{name}: DIFF {d['locale']} prev={str(d['prev'])[:60]!r} new={str(d['new'])[:60]!r} guard={d['guard']}")
+            d["app"] = name
+            marker = "DIFF" if d["kind"] not in ("REGRESSION", "DELIBERATE") else d["kind"]
+            print(f"{name}: {marker} {d['locale']} [{d['kind']}] "
+                  f"prev={str(d['prev'])[:50]!r} new={str(d['new'])[:50]!r} "
+                  f"prev_edit={d['prev_edit']} ({d['reason']})")
+            if d["kind"] == "REGRESSION":
+                all_regressions.append({**d, "app": name})
             if args.apply and d["apply_eligible"]:
-                print(f"  APPLY candidate for {name} {d['locale']}: previous text passed the snapshot and stale-copy guards")
+                print(f"  APPLY candidate for {name} {d['locale']}: guards passed (report only, never writes ASC)")
+    total_reg = len(all_regressions)
+    if total_reg and not args.no_blockers:
+        written = write_blockers(args.blockers_file, all_regressions, now)
+        print(f"wrote {written} BLOCKERS.md row(s) to {args.blockers_file}")
     print(f"total differing locales: {total_diffs}")
     print(f"total stale locales: {total_stale}")
-    return 1 if total_diffs or total_stale else 0
+    print(f"total carry regressions: {total_reg}")
+    return 1 if total_reg or total_stale else 0
+
 
 if __name__ == "__main__":
     sys.exit(main())

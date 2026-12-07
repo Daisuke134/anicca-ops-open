@@ -1,3 +1,7 @@
+- RULE PLATFORMS-ALL-KNOW（成田さん t4999u 2026-12-07）：登録済みの全プラットフォームを team/client-work/PLATFORMS.md 1本で管理し、全エージェントが把握して代われるようにする。指標は常時監視して https://aniccaai.com/open/ に反映する。新規登録したら即この台帳に追記する。
+
+- RULE PRODUCT-ONLY-PROMO（成田さん t5001u 2026-12-07）：モデルの投稿はしない。人が触れるAniccaアプリだけを画像・動画つきで出す。宣伝はApp Storeで公開されてから（審査待ちは宣伝しない）。家族LINEにも公開後に告知する。Xの勝者の型を真似る。
+
 ## HARD RULE 1 — FOLLOW THE WINNERS, BECOME THE WINNER (成田さん t4901u, 2026-12-05 20:38 JST・最上位)
 
 ## RULE HUMAN-AS-TOOL-CALL / NO-OWNER-JOBS / NO-SKIP / SIM-EVENTS-EVERYWHERE (2026-12-06 17:33 JST, 成田さん t4951u)

@@ -37,12 +37,20 @@ POST_LOG = """date_jst,platform,account,post_url,topic
 """
 
 
-def _dir(actions: str, log: str):
-    d = tempfile.mkdtemp()
+def _dir(actions: str, log: str, activity: str = None):
+    # production layout: marketing_dir is <repo>/marketing, ACTIVITY.md is <repo>/team/ACTIVITY.md
+    base = tempfile.mkdtemp()
+    d = os.path.join(base, "marketing")
+    os.makedirs(d)
     with open(os.path.join(d, "X-ACTIONS.md"), "w", encoding="utf-8") as fh:
         fh.write(actions)
     with open(os.path.join(d, "POST-LOG.csv"), "w", encoding="utf-8") as fh:
         fh.write(log)
+    if activity is not None:
+        tdir = os.path.join(base, "team")
+        os.makedirs(tdir)
+        with open(os.path.join(tdir, "ACTIVITY.md"), "w", encoding="utf-8") as fh:
+            fh.write(activity)
     return d
 
 
@@ -73,6 +81,17 @@ class LastXPost(unittest.TestCase):
         log = "date_jst,platform,account\n2026-12-01 09:00,x,selawmqt,u\n"
         self.assertIsNone(lxp.latest(_dir("", log)))
 
+
+    def test_activity_bar_row_is_a_diceai0_run(self):
+        """T1207-1230: the ACTIVITY.md bar-separator X Operator run row must count;
+        a 参謀 health FAIL row that only mentions diceai0 must not."""
+        activity = (
+            "- 2026-12-07 11:43 JST｜X Operator｜@diceai0 run b1207-1120｜done｜"
+            "EV5 JA uplift CI https://x.com/diceai0/status/2129768236162093431\n"
+            "- 2026-12-07 12:30 JST｜参謀｜health｜FAIL｜diceai0 last_post 3313m ago (>240m)｜@X Operator\n"
+        )
+        got = lxp.latest(_dir("", "date_jst,platform,account\n", activity=activity))
+        self.assertEqual(lxp._display(got), "2026-12-07 11:4x")
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

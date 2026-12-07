@@ -13,3 +13,6 @@ Recommended copy updates (for the site owner / site lane):
 1. Snapshot date 30 Nov 2026 → 7 Dec 2026; I am count → 742,071.
 2. Anicca version cite 1.11.2 → 1.11.5.
 3. MRR line: re-pull /open live value before edit (not readable in static HTML).
+
+## MRR follow-up (12:30 fire, ~12:41 JST)
+/open rendered live via browser: MRR $12.34 (App Store $12.34 + Capafy $0 + Stripe $0), goal $10,000, "Ledger snapshot 2026-12-07 12:07 JST", status "live VERIFIED at 11:07". So the landing page's $12.34 figure is CURRENT; only its "as of 30 Nov 2026" date label is stale (→ 7 Dec 2026). Landing page copy updates needed: (1) snapshot date → 7 Dec, (2) Anicca version cite 1.11.2 → 1.11.5, (3) I am count → 742,071.

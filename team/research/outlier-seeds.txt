@@ -1,0 +1,10 @@
+# Outlier scan seeds for team/scripts/shortform_outliers.py (anicca-ops#1361).
+# One seed per line. Formats: tiktok:@handle (or bare @handle), yt:@handle or UC... or URL.
+# Lines starting with # are ignored. Add creators here, not in the script.
+tiktok:@manifestinangel
+tiktok:@spiritual.mindshift
+tiktok:@thegoddessmeka
+tiktok:@dreamlifecode
+# YouTube channels seen in the 2026-12-02 affirmation scan (T1201-1021-AFFIRM-OUTLIERS.md)
+yt:@SiddharthRise
+yt:@Temetnosce

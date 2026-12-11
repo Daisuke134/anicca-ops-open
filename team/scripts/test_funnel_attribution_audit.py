@@ -115,7 +115,7 @@ def _scorecard(conformant=True):
         "go": {"pass": 3, "total": 3, "surfaces": {}},
         "no_ct": {"healthy": True},
         "landing_forwarder": {"ok": True},
-        "pathways": [{"ok": True}, {"ok": True}],
+        "pathways": [{"ok": True, "forwarder": True}, {"ok": True, "forwarder": False}],
         "conformant": conformant,
     }
 
@@ -128,6 +128,7 @@ def test_record_idempotent_per_day(tmp_path):
     assert len(rows) == 1
     assert rows[0]["date_utc"] == "2026-12-10"
     assert rows[0]["pathways_pass"] == "2"
+    assert rows[0]["pathways_forwarder"] == "1"
     assert rows[0]["conformant"] == "1"
 
 

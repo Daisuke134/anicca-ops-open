@@ -8,7 +8,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from delegation_coverage import (
     JST, box_loop_starts, classify, compute, iter_open_tasks,
-    load_activity_times, parse_ts, release_stale_claims, stamp_text,
+    load_activity_times, parse_ts, release_stale_claims, retired_ids_in, stamp_text,
 )
 
 NOW = dt.datetime(2026, 12, 1, 9, 20, tzinfo=JST)
@@ -131,6 +131,58 @@ class TestBoxLoopAndSixDigitIds(unittest.TestCase):
     def test_box_loop_starts_helper(self):
         starts = box_loop_starts(self.START)
         self.assertIn("T261211-1835-GEMINI-LOOP-LIVENESS", starts)
+
+
+class TestRetiredIdsNotDoubleCounted(unittest.TestCase):
+    """T261212-0230-COVERAGE-REAL-PRUNE: a task retired in one inbox ([x], [!],
+    **SUPERSEDED**, or [-] OBSOLETE) must not read as open work from a requeued
+    `[ ]` twin in another inbox. Before this, only [x] was global, so a prune that
+    edited the retired copy left the twin counting and the metric never moved."""
+
+    NOW = dt.datetime(2026, 12, 12, 2, 30, tzinfo=JST)
+
+    def test_retired_ids_collects_every_disposition(self):
+        text = (
+            "- [x] @a T1201-0301-DONE: finished\n"
+            "- [!] @a T1201-0302-PARKED: WAIT forever\n"
+            "- [ ] @a T1201-0303-SUP: x — **SUPERSEDED 2026-12-01**\n"
+            "- [-] @a T1201-0304-OBS: obsolete\n"
+            "- [~] @a T1201-0305-CLAIM: real claim\n"
+            "- [ ] @a T1201-0306-OPEN: still open\n"
+        )
+        got = retired_ids_in(text)
+        self.assertEqual(
+            got,
+            {"T1201-0301-DONE", "T1201-0302-PARKED", "T1201-0303-SUP", "T1201-0304-OBS"},
+        )
+        self.assertNotIn("T1201-0305-CLAIM", got)  # a live claim is not retired
+        self.assertNotIn("T1201-0306-OPEN", got)
+
+    def test_retired_elsewhere_does_not_count_open_twin(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "team" / "inbox").mkdir(parents=True)
+            (root / "team" / "ACTIVITY.md").write_text("")
+            # same id retired as [!] in command-code, still [ ] in muse
+            (root / "team" / "inbox" / "command-code.md").write_text(
+                "- [!] @command-code T1202-0100-RETIRED: parked — WAIT forever\n")
+            (root / "team" / "inbox" / "muse.md").write_text(
+                "- [ ] @muse T1202-0100-RETIRED: requeued copy\n"
+                "- [ ] @muse T1202-0200-LIVE: genuinely open\n")
+            out = compute(root, self.NOW)
+            self.assertEqual(out["open_tasks"], 1)  # only the genuinely open one
+            self.assertEqual(out["queued_unclaimed"], 1)
+
+    def test_superseded_mark_counts_retired_across_inboxes(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "team" / "inbox").mkdir(parents=True)
+            (root / "team" / "ACTIVITY.md").write_text("")
+            (root / "team" / "inbox" / "applications.md").write_text(
+                "- [ ] @applications T1203-0300-SUP: do it — **SUPERSEDED 2026-12-01**\n")
+            (root / "team" / "inbox" / "opencode.md").write_text(
+                "- [ ] @opencode T1203-0300-SUP: requeued copy\n")
+            self.assertEqual(compute(root, self.NOW)["open_tasks"], 0)
 
 
 class TestReleaseStaleFinishedClaim(unittest.TestCase):

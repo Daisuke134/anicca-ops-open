@@ -245,6 +245,42 @@ def closed_ids_in(text: str) -> set[str]:
     return out
 
 
+# A line marked with a `[-]` checkbox (the "OBSOLETE" form writers reach for) is
+# not parsed by LINE_RE, so its id was invisible to closed_ids_in too.
+OBSOLETE_LINE_RE = re.compile(r"^-\s+\[-\]\s+(.*)$")
+
+
+def retired_ids_in(text: str) -> set[str]:
+    """Task ids the team has explicitly retired, from ANY disposition mark.
+
+    closed_ids_in() only recognised [x]/[X]. But iter_open_tasks also skips a
+    `[!]` parked line and any line carrying `**SUPERSEDED**`, and a writer may
+    park/obsolete a task with `[-]`. When such a line was the *only* retired
+    copy, a requeued `[ ]` twin in another inbox kept reading as
+    queued_unclaimed forever — so a prune that edited one copy never moved the
+    metric (gemini T261212-0035-BACKLOG-PRUNE reported 319→302 while the live
+    count stayed 319; the retired ids were re-counted from their twins). A task
+    retired in one inbox is not open work anywhere. Coverage-metric finding
+    2026-12-12 (T261212-0230-COVERAGE-REAL-PRUNE).
+    """
+    out: set[str] = set()
+    for raw in normalize_inbox_text(text).splitlines():
+        m = LINE_RE.match(raw)
+        if m:
+            mark, body = m.group(1), m.group(2)
+            if mark in "xX!" or (mark in " ~" and SUPERSEDED_RE.search(body)):
+                tid = TASK_ID_RE.search(body)
+                if tid:
+                    out.add(tid.group(1))
+            continue
+        m2 = OBSOLETE_LINE_RE.match(raw)
+        if m2:
+            tid = TASK_ID_RE.search(m2.group(1))
+            if tid:
+                out.add(tid.group(1))
+    return out
+
+
 def dedupe(rows: list[dict], closed: set[str]) -> list[dict]:
     """One row per task id: a requeue copies the same id into a 2nd inbox
     (e.g. codex cooldown -> command-code), and an id done ([x]) in one inbox
@@ -287,7 +323,7 @@ def compute(root: Path, now: dt.datetime | None = None, *, inbox_texts: dict[str
         waiting += sum(line.startswith("- [!] ") and " — WAIT command-code until " in line
                        for line in normalize_inbox_text(text).splitlines())
         rows.extend(iter_open_tasks(text, worker))
-        closed |= closed_ids_in(text)
+        closed |= closed_ids_in(text) | retired_ids_in(text)
     # A fresh `(box loop)` START is in-progress proof even when its claim line has
     # not landed (or the claimed id is unseen in any inbox). Count it.
     known_ids = {t["id"] for t in rows if t["id"]}

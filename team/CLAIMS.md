@@ -2480,3 +2480,16 @@ POST-RELEASE | 2026-12-11 22:5x JST | x-operator | x:@diceai0 | batch 1211-2221 
 - POST-CLAIM | 2026-12-11 23:27 JST | x-operator | x:@diceai0 | create | https://x.com/diceai0/status/2129981540524253614
 - POST-RELEASE | 2026-12-11 23:45 JST | x-operator | x:@diceai0
 - POST-CLAIM | 2026-12-12 00:21 JST | x-operator | x:@diceai0 | create | https://x.com/diceai0/status/2116816037991825868
+- POST-RELEASE | 2026-12-12 00:50 JST | x-operator | x:@diceai0
+- POST-CLAIM | 2026-12-12 01:22 JST | x-operator | x:@diceai0 | create | https://x.com/RyanWolo/status/2131415408507027853
+- POST-RELEASE | 2026-12-12 01:40 JST | x-operator | x:@diceai0
+- POST-CLAIM | 2026-12-12 02:19 JST | x-operator | x:@diceai0 | create | https://x.com/iannuttall/status/2131427549813088723
+- POST-RELEASE | 2026-12-12 02:4x JST | x-operator | x:@diceai0 | create | https://x.com/iannuttall/status/2131427549813088723 | done 13 replies + 1 RT (b1212-0218)
+- POST-CLAIM | 2026-12-12 03:2x JST | x-operator | x:@diceai0 | create | https://x.com/StoryWeave88/status/2131331359381549263 | b1212-0317 app video EN + link + 13 replies + 1 RT
+- POST-RELEASE | 2026-12-12 03:4x JST | x-operator | x:@diceai0 | create | https://x.com/StoryWeave88/status/2131331359381549263 | done a1 https://x.com/diceai0/status/2131458753568350311 + link + 13 replies + 1 RT (b1212-0317)
+- POST-CLAIM | 2026-12-12 04:3x JST | x-operator | x:@diceai0 | create | https://x.com/GearlessJoooe/status/2131154239137411542 | b1212-0420 app video EN + link + 15 replies + 1 RT
+- POST-RELEASE | 2026-12-12 04:5x JST | x-operator | x:@diceai0 | create | https://x.com/GearlessJoooe/status/2131154239137411542 | done a1 https://x.com/diceai0/status/2131474108433207522 + link + 15 replies + 1 RT (b1212-0420)
+- POST-CLAIM | 2026-12-12 05:2x JST | x-operator | x:@diceai0 | create | https://x.com/AestheticReps/status/2131483281245762043 | b1212-0517 10 replies
+- POST-CLAIM | 2026-12-12 05:15 JST | grok-sanbo | tiktok:@anicca.jp | create | https://apps.apple.com/app/id6755129214?pt=93486075&mt=8 | b1212-0520 mascot-video-onboarding-ja.mp4 (Duolingo-style mascot + real latest-build demo; 1080x1920 13s)
+- POST-CLAIM | 2026-12-12 05:15 JST | grok-sanbo | tiktok:@aniccaen2 | create | https://apps.apple.com/app/id6755129214?pt=93486075&mt=8 | b1212-0520 mascot-video-speaks-en.mp4 (mascot speaks/reacts; 1080x1920 11s)
+- POST-RELEASE | 2026-12-12 05:3x JST | x-operator | x:@diceai0 | create | https://x.com/AestheticReps/status/2131483281245762043 | done 10 replies (b1212-0517)

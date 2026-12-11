@@ -123,6 +123,9 @@ def main() -> int:
             print(f"SKIP {acct}: already posted today")
             continue
         fresh = [i for i in items if not i.get("used_on")]
+        # 2026-12-12 t5054u: no legacy card-carousel slideshows; only mascot / real demo video (mp4) items.
+        if not os.environ.get("ALLOW_SLIDESHOW"):
+            fresh = [i for i in fresh if not (i.get("photo") or i.get("cards_from"))]
         if not fresh:
             print(f"SKIP {acct}: queue empty — add an item to {QUEUE}")
             continue

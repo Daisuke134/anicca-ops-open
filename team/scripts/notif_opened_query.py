@@ -7,7 +7,7 @@ of notification_opened vs notification_sent for $app_version 1.12.3 over the las
 24h, appended to team/metrics/NOTIF-OPENED.md.
 
 Key resolution order (value never printed):
-  1. `python3 team/scripts/secret.py get posthog-personal` (canonical store)
+  1. `python3 team/scripts/secret.py get posthog-read` (canonical store; name posthog-personal refused by secret.py put guard PRIVATE_NAME_RE, T261212-0035)
   2. /dev/shm/anicca-secrets/macmini-home-.claude.json.t4-backup
   3. /dev/shm/anicca-secrets/macmini-home-.claude.json.t6-backup
 The shm files are the `.claude.json` backups that carry the phx_ project-327882
@@ -49,13 +49,13 @@ def load_key() -> Tuple[Optional[str], str]:
     """Return (key, source). Never prints the value."""
     try:
         r = subprocess.run(
-            [sys.executable, os.path.join(REPO, "team", "scripts", "secret.py"), "get", "posthog-personal"],
+            [sys.executable, os.path.join(REPO, "team", "scripts", "secret.py"), "get", "posthog-read"],
             capture_output=True, text=True, timeout=25,
         )
         if r.returncode == 0 and r.stdout.strip():
             m = PHX_RE.search(r.stdout)
             if m:
-                return m.group(1), "secret.py:posthog-personal"
+                return m.group(1), "secret.py:posthog-read"
     except (OSError, subprocess.SubprocessError):
         pass
     for path in SHM_KEY_FILES:
@@ -262,7 +262,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return 0
 
     if not key:
-        print("BLOCKED: no PostHog read key (secret.py posthog-personal and both shm backups empty). "
+        print("BLOCKED: no PostHog read key (secret.py posthog-read and both shm backups empty). "
               "Key mint is the 参謀 browser rail; BLOCKERS.md PH-KEY-MISSING.", file=sys.stderr)
         return 3
 

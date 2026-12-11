@@ -34,11 +34,19 @@ def gsc(gap):
         if c.get('quota_project_id'): H['x-goog-user-project']=c['quota_project_id']  # fix 2026-10-30: ADC user creds need the quota project header
         sites=[s['siteUrl'] for s in _get('https://www.googleapis.com/webmasters/v3/sites',headers=H).get('siteEntry',[])]
         end=dt.date.today()-dt.timedelta(days=2); out={}
+        def q(s,dims,start,scope=None,row_limit=15):
+            b=dict(startDate=str(start),endDate=str(end),dimensions=dims,rowLimit=row_limit)
+            if scope: b['scope']=scope
+            return _get(f'https://www.googleapis.com/webmasters/v3/sites/{urllib.parse.quote(s,safe="")}/searchAnalytics/query',
+                data=json.dumps(b).encode(),headers=H).get('rows',[])
         for s in sites:
-            q=lambda dims,start: _get(f'https://www.googleapis.com/webmasters/v3/sites/{urllib.parse.quote(s,safe="")}/searchAnalytics/query',
-                data=json.dumps(dict(startDate=str(start),endDate=str(end),dimensions=dims,rowLimit=15)).encode(),headers=H).get('rows',[])
-            tot=q([],end-dt.timedelta(days=6)); prev=q([],end-dt.timedelta(days=13))
-            out[s]=dict(d7=tot[0] if tot else None, top_queries=[dict(q=r['keys'][0],pos=round(r['position'],1),impr=r['impressions'],clicks=r['clicks']) for r in q(['query'],end-dt.timedelta(days=27))])
+            tot=q(s,[],end-dt.timedelta(days=6)); prev=q(s,[],end-dt.timedelta(days=13))
+            try:   # generative AI (AI Overviews/AI Mode), API 2026-12-09; no position, no query dim
+                g7=q(s,[],end-dt.timedelta(days=6),'generativeAi',100); gp=q(s,['page'],end-dt.timedelta(days=27),'generativeAi')
+                gen=dict(genai_clicks=(int(g7[0]['clicks']) if g7 else 0), genai_impressions=(int(g7[0]['impressions']) if g7 else 0),
+                         genai_top_pages=[dict(page=r['keys'][0],clicks=r['clicks'],impressions=r['impressions']) for r in gp[:10]])
+            except Exception: gen=dict(genai_clicks=None,genai_impressions=None,genai_top_pages=[])  # never wipe the existing SEO row
+            out[s]=dict(d7=tot[0] if tot else None, top_queries=[dict(q=r['keys'][0],pos=round(r['position'],1),impr=r['impressions'],clicks=r['clicks']) for r in q(s,['query'],end-dt.timedelta(days=27))], **gen)
         return out
     except urllib.error.HTTPError as e: gap('GSC',f'HTTP {e.code}: {e.read()[:200].decode("utf-8","replace")}'); return None
     except Exception as e: gap('GSC',f'{type(e).__name__}'); return None

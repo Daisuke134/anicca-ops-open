@@ -39,7 +39,7 @@ ACTIVITY = os.path.join(ROOT, "team", "ACTIVITY.md")
 JST = dt.timezone(dt.timedelta(hours=9))
 
 # Keep in sync with sns_posting_watchdog.PRESENCE_PROFILES["daisuke-narita"] (the test pins it).
-SLA_H = 72
+SLA_H = 24  # RULE MEDIA-REQUIRED-SOCIAL + 成田さん t5044u 2026-12-11: LinkedIn on a daily loop (was 72h presence)
 # Winner-sourced reference URL from team/distribution/POSTING-SCHEDULE.md (CADENCE-FROM-WINNERS).
 DEFAULT_SOURCE_URL = (
     "https://www.linkedin.com/posts/marclouvion_you-can-now-see-hourly-revenue-in-trustmrr-"
@@ -83,9 +83,14 @@ def needs_post(posts, iid, now, sla_h=SLA_H):
 
 
 def next_item(items):
-    """The next unused draft. posted_at is enough even when Postiz returned no public URL."""
+    """The next unused draft that carries media. posted_at is enough even when Postiz returned no public URL.
+
+    RULE MEDIA-REQUIRED-SOCIAL: a draft with no media[] (video preferred, else image) is never posted.
+    """
     for it in items:
         if it.get("posted_url") or it.get("posted_at"):
+            continue
+        if not it.get("media"):
             continue
         return it
     return None
@@ -178,7 +183,7 @@ def main() -> int:
 
     item = next_item(items)
     if item is None:
-        print(f"BLOCKED: no unpublished draft in {QUEUE} — add stock")
+        print(f"BLOCKED: no unpublished draft WITH media[] (video/image) in {QUEUE} — add stock; text-only is forbidden (RULE MEDIA-REQUIRED-SOCIAL)")
         return 2
 
     cap = os.path.join(ROOT, "work-tmp", f"li-cap-{item['id']}.txt")
@@ -187,7 +192,7 @@ def main() -> int:
 
     cmd = [sys.executable, POSTIZ_POST, "--platform", PLATFORM, "--account", ACCOUNT,
            "--caption-file", cap, "--source-url", item.get("source_url") or DEFAULT_SOURCE_URL,
-           "--poster", args.poster]
+           "--poster", args.poster, "--media", *[os.path.join(ROOT, m) for m in item["media"]]]
     if args.dry_run:
         cmd.append("--dry-run")
     print("RUN", item["id"])

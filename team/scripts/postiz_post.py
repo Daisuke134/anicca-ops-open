@@ -50,8 +50,8 @@ def main():
     caption = open(x.caption_file, encoding="utf-8").read().strip()
     if not caption:
         raise SystemExit("BLOCKED: empty caption")
-    if x.platform in ("tiktok", "instagram", "youtube") and not x.media:
-        raise SystemExit(f"BLOCKED: --media is required for {x.platform} (media:0 posts fail in Postiz)")
+    if not x.media:
+        raise SystemExit(f"BLOCKED: RULE MEDIA-REQUIRED-SOCIAL: --media (video preferred, else image) is required for {x.platform}; text-only posts are forbidden")
     for p in x.media:
         is_photo = x.photo or (x.platform in ("tiktok", "instagram") and not p.lower().endswith((".mp4", ".mov")))
         tp.prepare_media(p, photo=is_photo)

@@ -53,7 +53,7 @@ ACCOUNT = "@selawmqt"
 WHO_CAN_REPLY = ("everyone", "following", "mentionedUsers", "subscribers", "verified")
 
 
-def build_x_payload(iid: str, content: str, *, schedule: str = "", who_can_reply: str = "everyone") -> dict:
+def build_x_payload(iid: str, content: str, *, schedule: str = "", who_can_reply: str = "everyone", medias=None) -> dict:
     """Pure, offline. The exact Postiz /posts body for an X text post (docs schema)."""
     if not (content or "").strip():
         raise ValueError("empty content")
@@ -65,7 +65,7 @@ def build_x_payload(iid: str, content: str, *, schedule: str = "", who_can_reply
                 "made_with_ai": False, "paid_partnership": False}
     return {"type": "schedule" if schedule else "now", "date": date, "shortLink": False, "tags": [],
             "posts": [{"integration": {"id": iid},
-                       "value": [{"content": content.strip(), "image": []}],
+                       "value": [{"content": content.strip(), "image": list(medias or [])}],
                        "settings": settings}]}
 
 
@@ -122,6 +122,7 @@ def main() -> int:
     a.add_argument("--poster", default="x-operator")
     a.add_argument("--schedule", default="", help="ISO8601 in the future; empty = post now")
     a.add_argument("--who-can-reply", default="everyone", choices=WHO_CAN_REPLY)
+    a.add_argument("--media", nargs="*", default=[], help="video (preferred) or image file(s); REQUIRED: RULE MEDIA-REQUIRED-SOCIAL forbids text-only posts")
     a.add_argument("--allow-duplicate", action="store_true")
     a.add_argument("--refresh-integrations", action="store_true")
     a.add_argument("--verify-integration", action="store_true", help="read-only channel health, no post")
@@ -151,7 +152,18 @@ def main() -> int:
         if dup:
             raise SystemExit(f"BLOCKED: duplicate caption already logged for {account} within 7d ({dup}); pass --allow-duplicate to override")
 
-    payload = build_x_payload(iid, content, schedule=args.schedule, who_can_reply=args.who_can_reply)
+    if not args.media:
+        raise SystemExit("BLOCKED: RULE MEDIA-REQUIRED-SOCIAL: --media (video preferred, else image) is required; text-only X posts are forbidden")
+    medias = []
+    if not args.dry_run:
+        mkey = tp.postiz_key()
+        for m in args.media:
+            tp.prepare_media(m, photo=False)
+            up = tp.upload(mkey, m, photo=not m.lower().endswith((".mp4", ".mov")))
+            medias.append({"id": up.get("id"), "path": up.get("path")})
+    else:
+        medias = [{"id": "dry-run", "path": m} for m in args.media]
+    payload = build_x_payload(iid, content, schedule=args.schedule, who_can_reply=args.who_can_reply, medias=medias)
     receipt = {"at": dt.datetime.now(JST).isoformat(), "poster": args.poster, "account": account,
                "integration": iid, "source_url": args.source_url, "caption": content}
 

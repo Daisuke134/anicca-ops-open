@@ -1238,7 +1238,7 @@ class TestPresenceModeDaisukeNarita(unittest.TestCase):
 
     def test_daisuke_is_presence_72h_not_fixed_slots(self):
         self.assertIn("daisuke-narita", w.PRESENCE_PROFILES)
-        self.assertEqual(w.PRESENCE_PROFILES["daisuke-narita"], 72)
+        self.assertEqual(w.PRESENCE_PROFILES["daisuke-narita"], 24)
         # Not judged by invented fixed slots, not the TikTok daily loop, not a hold
         self.assertNotIn("daisuke-narita", w.POSTIZ_SLOTS)
         self.assertNotIn("daisuke-narita", w.load_daily_loop_accounts(ROOT))

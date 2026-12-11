@@ -80,7 +80,7 @@ class TestDryRun(unittest.TestCase):
         try:
             out = subprocess.run(
                 [sys.executable, os.path.join(HERE, "postiz_x_post.py"),
-                 "--caption-file", path, "--source-url", "https://x.com/someone/status/1", "--dry-run"],
+                 "--caption-file", path, "--source-url", "https://x.com/someone/status/1", "--media", "demo.mp4", "--dry-run"],
                 cwd=ROOT, capture_output=True, text=True, timeout=30,
             )
         finally:

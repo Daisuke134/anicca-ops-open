@@ -2475,3 +2475,8 @@ POST-RELEASE | 2026-12-11 19:5x JST | x-operator | x:@diceai0 | batch 1211-1924 
 POST-RELEASE | 2026-12-11 20:4x JST | x-operator | x:@diceai0 | batch 1211-2018 9/10 verified (o1-5,o7-9 + p1 repost; o6 skipped parent edited) | https://x.com/diceai0/status/2131349789329457262
 - POST-CLAIM | 2026-12-11 21:30 JST | x-operator | x:@diceai0 | create | https://x.com/amitkushh/status/2127309951475630133
 POST-RELEASE | 2026-12-11 21:5x JST | x-operator | x:@diceai0 | batch 1211-2123 11/11 verified (a1 EN app video + a2 link, o1-o8, p1 repost) | https://x.com/diceai0/status/2131366613429428385
+- POST-CLAIM | 2026-12-11 22:28 JST | x-operator | x:@diceai0 | create | https://x.com/diceai0/status/2116816037991825868
+POST-RELEASE | 2026-12-11 22:5x JST | x-operator | x:@diceai0 | batch 1211-2221 11/11 verified (c1 EN connect+img, c2 link, o1-o8, p1 repost) | https://x.com/diceai0/status/2131381956831277351
+- POST-CLAIM | 2026-12-11 23:27 JST | x-operator | x:@diceai0 | create | https://x.com/diceai0/status/2129981540524253614
+- POST-RELEASE | 2026-12-11 23:45 JST | x-operator | x:@diceai0
+- POST-CLAIM | 2026-12-12 00:21 JST | x-operator | x:@diceai0 | create | https://x.com/diceai0/status/2116816037991825868

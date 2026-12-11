@@ -1,5 +1,12 @@
 ## Buddhist mission clarification (2026-12-10 JST)
 
+## RULE MEDIA-REQUIRED-SOCIAL（成田さん 2026-12-11 t5044u ◎原文「Every Social have to be posted with image/video off video better. No text only update and fix」, HARD, 全エージェント・全SNS）
+1. **すべてのSNS投稿（X・LinkedIn・Instagram・Threads・TikTok・YouTube・Facebook等、全アカウント）は必ず動画か画像つき。動画が望ましい。テキストのみの投稿は禁止。**
+2. **コードで強制済み**: `team/scripts/post_gate.py` の `check_postiz_payload`（`guard_postiz` 経由で全Postiz投稿が通る）は、create/schedule で `value[].image` が空なら `Refused`。`postiz_post.py` と `postiz_x_post.py` は `--media` 必須。`linkedin_presence.py` は `media[]` のない下書きを選ばない（`team/distribution/linkedin/linkedin-queue.json` の全itemに media 必須）。テスト: `team/scripts/test_post_gate_media.py`。
+3. Xコネクタ・ブラウザ・API直叩きなどPostiz以外の経路で投稿するときも同じ。メディアなしでは投稿せず、画像（最低でもカード画像）を付ける。返信・引用も、新規投稿として出すものは対象。
+4. 素材は RULE PRODUCT-ONLY-PROMO に従う: 最新ビルドのデモ録画（`team-outbox/pickle/demos-latest/`）か、数字入りカードは `team/PROOF-NUMBERS.md` の値だけ。旧デモ・壊れた画面は使わない。
+5. LinkedIn（daisuke-narita）は毎日ループ（SLA 24h、`tiktok_daily.py` 経由の `linkedin_presence.py`）。ストックが尽きたら media つき下書きを `linkedin-queue.json` に補充する。
+
 ## RULE ONE-PLATFORM-ONE-LOOP（大祐さん 2026-12-10 09:47 JST ◎原文, HARD, 全エージェント, #1782 / 段階台帳 #1781）
 大祐さんの問い（◎逐語）: 「なぜClient Workとサービス出品で実際に稼げていないのか」「なぜ1プラットフォーム＝1ループ（one platform, one loop）にして、新規プラットフォームを開拓するたびにその専用ループを増やし、各プラットフォームで学びと改善を積み上げて稼ぐ形にしないのか」「なぜ勝者（winners）が実際に使っているベストプラクティス・スキル・ツール・Tipsをそのままコピーして使わないのか」
 1. **1プラットフォーム＝1専用ループ**。全面を浅く1周するループをやめ、面ごとにループを持つ。1本のループは1面だけを深く見る（新着・返信・自分の出品/提案・受注・勝者型の実測・適用・記録）。

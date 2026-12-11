@@ -40,3 +40,18 @@ Airship「Mobile App Push Notification Benchmarks 2026」 (https://www.airship.c
 ## 証跡・認証連鎖
 - 読み取りキー: macmini-home-.claude.json.t6-backup の phx_ パーソナルAPIキー (値は不掲載)。t4-backup の同キーは403で失効済み。
 - 前例: team/command-code/out/T1130-2145-PH-KEY.md (project 327882, notification_sent初発火 2026-11-30)。
+
+## 2026-12-11 22:5x JST 再測定 (T1211-2145-NOTIF-OPENED-1123-R2 / @command-code)
+
+read: `python3 team/scripts/notif_opened_query.py --markdown` (project 327882, key/値は不掲載、read-only)。
+前回 (2026-12-06) は notification_opened が全期間0件だったが、**今回 notification_opened が実在**（初回 2026-12-10T23:03:56Z、開封計装が入った）。$app_version は通知イベントに**未付与**（値は None のみ）で「1.12.3限定」は不可、以下は全バージョン合算。
+
+| window | event | 件数 | distinct persons | 期間 (UTC) |
+|---|---|---|---|---|
+| 24h | notification_opened | 4 | 3 | 2026-12-10T23:03:56Z → 2026-12-11T11:00:05Z |
+| 24h | notification_sent | 136 | 67 | 2026-12-10T14:00:08Z → 2026-12-11T13:00:14Z |
+
+- send-level open rate = 4/136 = **2.94%**（Airship 2026 band 18–65% を下回る。分母は送信数、開封は3人分なので個人単位 3/67 ≈ 4.5% でも band 未満）。
+- データギャップ2件: (a) 通知イベントに `$app_version` が無い、(b) `quote_id` は 813/813 で null（テンプレート識別子にならない）。テンプレート識別子は `nudge_id`（送信ごとに一意な UUID、813/813 distinct）と `variant`（arm）。
+- 本番テンプレート/arm の実測（直近7日 notification_sent 813件・70人）: `variant` は6種（breathing 286 / question 246 / action 164 / reflection 78 / teaching 26 / humor 13）。**同一人物の7日窓での variant 反復率 = 549/813 = 67.5%**（人別平均 64.6%、中央値 66.7%、最大 84.2%、70人中69人に反復あり）。= 現在のスケジューラは arm を週内で平気で繰り返す。
+- 参考（同タスクのシミュレーション, `team/scripts/notification_novelty.py`）: 文面カタログ(200)上の決定的ローテーションを `(day+slot)%N` で模した per-person 7日反復率は 54.2%、7日no-repeatルール適用後 0.0%（`(day*slots+slot)%N` なら元から 0%）。実測 arm 反復 67.5% と同じ桁で、週内反復が実在することを裏づける。

@@ -39,15 +39,15 @@ IID = "cmvv0yppi03iio91cax0bwmjx"
 
 class TestSlaAndGate(unittest.TestCase):
     def test_sla_matches_watchdog_presence_profile(self):
-        """Two files must not drift: the poster and the judge must agree on 72h."""
+        """Two files must not drift: the poster and the judge must agree on 24h."""
         self.assertEqual(WD.PRESENCE_PROFILES["daisuke-narita"], LP.SLA_H)
 
-    def test_owed_after_72h_only(self):
+    def test_owed_after_sla_only(self):
         now = LP.dt.datetime(2026, 12, 11, 0, 0, tzinfo=LP.dt.timezone.utc)
         owed, _, age = LP.needs_post([post(IID, "2026-12-07T01:09:00.000Z")], IID, now)
         self.assertTrue(owed)
-        self.assertAlmostEqual(age, 94.85, places=1)
-        fresh = [post(IID, "2026-12-09T00:00:00.000Z")]
+        self.assertAlmostEqual(age, 94.85, places=1)  # SLA is 24h (RULE MEDIA-REQUIRED-SOCIAL daily loop)
+        fresh = [post(IID, "2026-12-10T12:00:00.000Z")]
         self.assertFalse(LP.needs_post(fresh, IID, now)[0])
 
     def test_no_posts_is_owed(self):
@@ -65,7 +65,9 @@ class TestDraftSelection(unittest.TestCase):
     def test_next_item_skips_published_even_without_url(self):
         items = [{"id": "a", "posted_url": "https://www.linkedin.com/x", "posted_at": None},
                  {"id": "b", "posted_url": None, "posted_at": "2026-12-10T00:00:00+09:00"},
-                 {"id": "c", "posted_url": None, "posted_at": None}]
+                 {"id": "t", "posted_url": None, "posted_at": None},
+                 {"id": "c", "posted_url": None, "posted_at": None, "media": ["m.mp4"]}]
+        # "t" has no media: text-only drafts are never selected (RULE MEDIA-REQUIRED-SOCIAL)
         self.assertEqual(LP.next_item(items)["id"], "c")
 
     def test_record_posted_keeps_only_a_linkedin_permalink(self):

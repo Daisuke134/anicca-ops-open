@@ -128,7 +128,7 @@ def main():
 
     need_header = not Path(args.out_csv).exists() or Path(args.out_csv).stat().st_size == 0
     with open(args.out_csv, "a", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=COLUMNS)
+        w = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")
         if need_header:
             w.writeheader()
         for r in new_rows:

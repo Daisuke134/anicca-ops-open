@@ -31,7 +31,18 @@ fi
 export OPEN_REVENUECAT_CHARTS=$RC_CHARTS
 [ -n "$ST_METRICS" ] && export OPEN_STRIPE_METRICS=$ST_METRICS
 python3 $D/build_open_metrics.py $S/metrics.public.json
-# Stage a publish dir with rich metrics only (do not ship thin v2 data.json).
+# Stage the rich metrics snapshot. The rich public data.json (apps/social/winner sections) is built
+# by a pipeline outside anicca-ops that is currently dead, and GitHub Actions open-metrics is
+# billing-blocked, so it froze at its last external build. Refresh what the box can verify —
+# updated_at + the verified MRR — while carrying the rich sections forward, then publish it too
+# (T1211-1430-DASH-OPEN-REFRESH). Best-effort: a failed data.json refresh never blocks metrics.
 PUB=$S/public; mkdir -p "$PUB"
 cp -f $S/metrics.public.json $PUB/metrics.json
-bash $D/publish_open_repo.sh $PUB/metrics.json   # publishes snapshot JSON; products repo owns the public UI (Netlify deploy action)
+if curl -fsS --max-time 25 https://aniccaai.com/open/data.json -o "$PUB/live-data.json" 2>/dev/null; then
+  python3 "$D/refresh_open_data.py" --data "$PUB/live-data.json" --metrics "$S/metrics.public.json" --out "$PUB/data.json" \
+    || { echo "refresh_open_data.py refused; publishing metrics only" >&2; rm -f "$PUB/data.json"; }
+else
+  echo "refresh_open_data.py: could not fetch live data.json; publishing metrics only" >&2
+fi
+rm -f "$PUB/live-data.json"
+bash $D/publish_open_repo.sh $PUB/metrics.json   # publishes metrics.json (+ refreshed data.json when present); products repo owns the public UI (Netlify deploy action)

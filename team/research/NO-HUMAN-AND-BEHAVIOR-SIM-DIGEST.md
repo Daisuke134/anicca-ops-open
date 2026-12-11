@@ -604,3 +604,21 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - Context (already listed): Simile / Joon Sung Park interview recap on agihunt (Dec 7); Dalpha × KAIST Social World Model; RunsBy FelixCraft $2,451 last 30 days / $253,272 lifetime (Dec 2).
 - Skipped: Solana/$Next "run by AI agents" token shills (usenextxyz, HappyNappyCakes), onchain "autonomous company" promo (TMtheOG), the_genios promo replies, synthetic-users link-spam replies (mateusmmalencar), game NPC "behavior simulation" false matches, paper-list bait, repeats (PAJUSHA).
 - Queue: none this run, including the 22:00 digest post — RULE PRODUCT-ONLY-PROMO (t5001u 2026-12-07 13:39) limits @diceai0 to the released Anicca app with images/video; model/research quote and digest drafts paused.
+
+
+## 2026-12-11 16:00 run (window ~Dec 8–Dec 11)
+- **Simile × Gallup simulated populations (Dec 8)** — partnership to turn Gallup surveys, panel interviews and historical records into AI-agent panels queried like focus groups; first industry panel early 2027, monthly subscription, waitlist open; Simile cites 85% of human test-retest accuracy on the GSS; ~$300M raised at $2B. Semafor 1,722 views. https://x.com/semafor/status/2130364213927252340 ; https://alphasignal.ai/news/gallup-partners-with-simile-to-replace-human-surveys-with-ai-agents
+- **Index Ventures profile of Simile CEO Joon Sung Park (Dec 10)** — "humans understood, simulated, and represented in the decisions that shape our world". 2,100 views. https://x.com/joon_s_pk/status/2131073331420094467
+- **jean_tech_ai on Simile × Gallup (Dec 8)** — critique: Gallup gives demographic baselines, but survey answers are stated preferences; the hard test is predicting real behavior on unseen decisions; keeps human and synthetic data separate. https://x.com/jean_tech_ai/status/2130371753138389178
+- **xzhang_billy "Human-Use Agent (HUA)" (Dec 9)** — Chinese thread: role-play moved from entertainment to user simulation of real people. 1,418 views. https://x.com/xzhang_billy/status/2130524050112045404
+- **Lead-Lag Media (leadlagreport, Dec 10)** — says it rebuilt into a 26-agent "autonomous company" (13F targeting, CE webinars, scheduling, fail-closed compliance gates); human-led, no revenue number. 6,779 views. https://x.com/leadlagreport/status/2131030006507741651
+- **SwarmPlay (mafshin89, Dec 10)** — browser playground: 20 persona agents plan a "zero-human company" in 4 minutes (toy demo). https://x.com/mafshin89/status/2130930512986624108
+- Context: pegwar_aryan recap of Andon MMM-Bench (15 businesses, $1,000 each, 77h, none profitable; already listed) + Microsoft "Freehand" minimal shells note. https://x.com/pegwar_aryan/status/2130596893046784331
+- Skipped: $MORPH / ClawBank token shills, "simile" literary false matches, digital-twin politics/trading/fab posts, memory-tool threads, "army of agents" bait, Mivoo promo replies.
+- Queue: none this run — RULE PRODUCT-ONLY-PROMO (t5001u 2026-12-07) limits @diceai0 to the released Anicca app with images/video; model/research quote drafts paused.
+
+## 2026-12-11 22:00 run (window ~Dec 11 15:30–22:00 JST)
+- **Concordia Island (arXiv 2612.16981; Cross, Chan, Paglieri, Eoff, Somandepalli, Bales, Franklin et al., Dec 11)** — sandbox world for evaluating psychology with generative agents, built on Google DeepMind's open Concordia library (cs.MA/cs.AI); code in the Concordia repo examples. https://arxiv.org/abs/2612.16981 · https://github.com/google-deepmind/concordia/tree/main/examples/concordia_island · https://x.com/PIN/status/2131348756771582112
+- Context: Ugo_alves (ex-Synthetic Users, Devin user since Dec 2024) says Cognition locked him out of Devin since Monday with no reason given — agent-platform dependency risk for agent-run companies. https://x.com/Ugo_alves/status/2131332188209614879
+- Skipped: AI-roadmap bait (AlexRiad84837), multi-agent failure-rate repost (sanskritAI, old MAST numbers), Instagram-reel autonomous-company link with no details (EvelynZoubi), French "simile" false match, repeats (Simile×Gallup, Andon MMM-Bench). Shared X access hit HTTP 429 twice this run, so coverage is thinner than usual.
+- Queue: none — RULE PRODUCT-ONLY-PROMO (t5001u 2026-12-07); no 22:00 digest post either.

@@ -1,0 +1,64 @@
+{
+  "answers_total": 9,
+  "answers_mentioning": 3,
+  "answers_linking": 3,
+  "per_query": {
+    "q1": {
+      "n": 3,
+      "mention": 0,
+      "cited": 0,
+      "competitors": {
+        "CBT-i": 3,
+        "Calm": 3,
+        "Headspace": 3,
+        "Insight Timer": 3,
+        "Loona": 2,
+        "MindShift": 1
+      }
+    },
+    "q2": {
+      "n": 3,
+      "mention": 3,
+      "cited": 3,
+      "competitors": {
+        "Aloe Bud": 3,
+        "Daily Affirm": 3,
+        "I am": 3,
+        "Calm": 2,
+        "HiFutureSelf": 1
+      }
+    },
+    "q3": {
+      "n": 3,
+      "mention": 0,
+      "cited": 0,
+      "competitors": {
+        "MindShift": 3,
+        "NOCD": 3,
+        "Clear Fear": 2,
+        "OCD.app": 2,
+        "FreeCBT": 1,
+        "MoodTools": 1,
+        "ACT Coach": 1
+      }
+    }
+  },
+  "competitors": {
+    "Calm": 5,
+    "MindShift": 4,
+    "CBT-i": 3,
+    "Headspace": 3,
+    "Insight Timer": 3,
+    "Aloe Bud": 3,
+    "Daily Affirm": 3,
+    "I am": 3,
+    "NOCD": 3,
+    "Loona": 2,
+    "Clear Fear": 2,
+    "OCD.app": 2,
+    "HiFutureSelf": 1,
+    "FreeCBT": 1,
+    "MoodTools": 1,
+    "ACT Coach": 1
+  }
+}

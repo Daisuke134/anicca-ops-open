@@ -22,7 +22,25 @@ Unnamed RevenueCat projects (hu, m, sss x2, meo): not re-read this pass (all zer
 Anicca RevenueCat charts 2026-11-07..12-07: revenue 0, transactions 0, new trials 0, new paid subscriptions 0. The 4 active subs are older annual/weekly subs (MRR $12.34). ASC sales show no IAP rows in 14 days.
 ASC search funnel (team/state/aso-remeasure-2026-12-02.md): App Store search impressions 18 on 12/02, 0 on 12/03-12/05.
 
+## Live read 2026-12-10 00:40 JST (@fo, REVENUE-READ takeover per owner 12/10 0:30 JST #1412 lane handover)
+
+Every number below was read live this pass via team/scripts/tracking/ios_daily.py (ASC Sales SUMMARY + RevenueCat v2 charts, window 2026-12-06..2026-12-08; upserted team/metrics/ios-daily.csv, read_at 2026-12-10 00:39 JST, 36 rows).
+
+ASC Sales (Apple lag: 12/09 not published yet as of this pass):
+| Day | Total downloads | Detail |
+|---|---|---|
+| 2026-12-06 | 1 | |
+| 2026-12-07 | 0 | |
+| 2026-12-08 | 1 | Honne: Text Message Decoder 1; all other apps 0 |
+
+RevenueCat v2 charts, all apps, 12/06..12/08: revenue $0.00, transactions 0, new trials 0, new paid subscriptions 0 (every app/day in the window read 0).
+Active subs / MRR: UNMEASURED this pass (script covers charts revenue/trials_new/actives_new only; the RC overview endpoint used on 12/07 was not re-run).
+
 ## Company revenue (recognized, cash-adjacent; from team/finance/REVENUE.md + REVENUE-BY-SOURCE.csv)
+2026-07 ¥63,960 | 2026-08 ¥111,534 | 2026-09 ¥56,160 | 2026-10 ¥109,092 (incl. ¥74,612 App Store period totals) | 2026-11 $61.78 (Coconala $31.80 + Capafy $29.97 + x402 $0.01).
+
+## Social (no new snapshot)
+Latest remains team/metrics/accounts-snapshot-2026-12-06.json (2026-12-06 20:14 JST); nothing fresher read this pass.
 2026-07 ¥63,960 | 2026-08 ¥111,534 | 2026-09 ¥56,160 | 2026-10 ¥109,092 (incl. ¥74,612 App Store period totals) | 2026-11 $61.78 (Coconala $31.80 + Capafy $29.97 + x402 $0.01).
 2026-12 so far: UNMEASURED. Coconala dashboard not read since 2026-11-29 (box browser session), Stripe connector needs re-auth, Capafy payout $0 settled (notified $148.58 not paid out), CrowdWorks/Lancers/Upwork not read.
 Observed payment notices (costs) November: $1,672.26 vs recognized revenue $61.78.
@@ -39,3 +57,11 @@ Apple Ads (Search Ads): UNMEASURED, no Apple Ads credentials stored (asc ads aut
 TikTok Ads / Meta Ads / Google App Campaigns: not launched (docs/briefs/tiktok-ads-app-install-spec-2026-11-06.md is a spec only). Spend $0.
 ## UGC / creators
 Grade (usegrade.com) and Collabstr: accounts never created, spend $0 (team/growth/PAID-UGC-AFFILIATE.md, 2026-11-30). 10 public Collabstr TikTok creators shortlisted 11/28, nobody contacted. 12/01 instruction t4686u: UGC diffs with no ads and no payments. Creator-attributed installs: 0 (UNMEASURED beyond ct=ugc-* taps, none recorded).
+## Live read 2026-12-11 14:37 JST (@fo, T1211-1430-REVENUE-READ per grok-sanbo 報連相; cfo_report.py + build_revenue_ledger.py)
+
+RevenueCat overview (all apps, read 14:35 JST via marketing/cfo/cfo_report.py, sources rc=ok): paid subscriptions 4, trials 1, MRR $12.341, 28-day revenue $0. The 4 paid subs remain older annual/weekly subs (Anicca MRR $12.34 row above still current; no new paid subs since the 12/10 pass).
+ASC (latest published day 2026-12-09): new downloads 0; direct 8-day proceeds all currencies 0.
+Stripe (ebook/Letter): blocked, no valid key (unchanged). Site: PV total 7,455 / App Store clicks total 19. Postiz: posts only, analytics endpoint 500. PartnerStack: commission rows None (Mac readback; script error 'substring not found' on the PS step).
+Not read this pass: Capafy, Coconala, x402 (write_observations.py x402 read failed: base-rpc.publicnode.com 403, timestamp refreshed in observations.json). No inferred numbers.
+Ledger: REVENUE-BY-SOURCE.csv/.json rebuilt with today-dated rows; observations.json refreshed.
+

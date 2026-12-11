@@ -561,8 +561,9 @@ def cmd_ablate(args: argparse.Namespace) -> int:
                             "retry": "when quota resets"}, indent=2) + "\n",
                 encoding="utf-8",
             )
-            print("BLOCKED: agy subscription unavailable -> ablation not run "
-                  "(team/state/skill-eval-cooldown.json). No API-key fallback (RULE SUBSCRIPTION-FIRST).")
+            print("BLOCKED: agy backend unavailable -> ablation not run "
+                  "(team/state/skill-eval-cooldown.json). This command has no alternate backend configured; "
+                  "this is not a blanket restriction on approved company-key use.")
             return 3
     print("ablation needs recorded with/without answers from real sessions; "
           "record them in cases.json -> ablation.cases, then rerun.", file=sys.stderr)

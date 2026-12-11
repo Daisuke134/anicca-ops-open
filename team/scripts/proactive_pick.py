@@ -30,7 +30,33 @@ JST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parents[2]
 TAG_RE = re.compile(r"PRO:([a-z_]+)/([a-z0-9-]+)")
 ACT_TS_RE = re.compile(r"^-?\s*(\d{4}-\d{2}-\d{2} \d{2}:\d{2}) JST")
+DONE_TS_RE = re.compile(r"\bDONE\b[^\n]*?(\d{4}-\d{2}-\d{2} \d{2}:\d{2})\b")
+FAIL_TS_RE = re.compile(r"\(fail\b[^)\n]*?(\d{4}-\d{2}-\d{2} \d{2}:\d{2})\b")
+INBOX_TS_RE = re.compile(r"\b(\d{4}-\d{2}-\d{2} \d{2}:\d{2})\b")
 OPEN_OR_CLAIMED = re.compile(r"^\s*[-*]\s+\[[ ~]\]")
+DONE_LINE = re.compile(r"^\s*[-*]\s+\[[xX]\]")
+FAIL_LINE = re.compile(r"^\s*[-*]\s+\[!\]")
+DEFAULT_FAIL_DEDUPE_HOURS = 1.0
+
+
+def _latest_line_ts(ln: str, preferred_re: re.Pattern[str] | None = None, ref_now: datetime | None = None) -> datetime | None:
+    matches = preferred_re.findall(ln) if preferred_re is not None else []
+    if not matches:
+        matches = INBOX_TS_RE.findall(ln)
+    if not matches:
+        return None
+    upper = (ref_now or now()) + timedelta(minutes=5)
+    latest: datetime | None = None
+    for raw in matches:
+        try:
+            dt = datetime.strptime(raw, "%Y-%m-%d %H:%M").replace(tzinfo=JST)
+        except ValueError:
+            continue
+        if dt > upper:
+            continue
+        if latest is None or dt > latest:
+            latest = dt
+    return latest
 
 
 def now() -> datetime:
@@ -57,9 +83,11 @@ def metric_rank(repo: Path, metrics: list[str]) -> list[tuple[float, str, dict]]
     return [(-g, m, info) for g, _, m, info in out]
 
 
-def taken_tags(repo: Path, hours: float) -> set[tuple[str, str]]:
+def taken_tags(repo: Path, hours: float, fail_hours: float = DEFAULT_FAIL_DEDUPE_HOURS) -> set[tuple[str, str]]:
     taken: set[tuple[str, str]] = set()
-    cutoff = now() - timedelta(hours=hours)
+    ref_now = now()
+    cutoff = ref_now - timedelta(hours=hours)
+    fail_cutoff = ref_now - timedelta(hours=min(hours, fail_hours))
     act = repo / "team/ACTIVITY.md"
     if act.is_file():
         for ln in act.read_text(encoding="utf-8", errors="replace").splitlines()[-4000:]:
@@ -76,8 +104,19 @@ def taken_tags(repo: Path, hours: float) -> set[tuple[str, str]]:
             taken.update(tags)
     for p in (repo / "team/inbox").glob("*.md"):
         for ln in p.read_text(encoding="utf-8", errors="replace").splitlines():
+            tags = TAG_RE.findall(ln)
+            if not tags:
+                continue
             if OPEN_OR_CLAIMED.match(ln):
-                taken.update(TAG_RE.findall(ln))
+                taken.update(tags)
+            elif DONE_LINE.match(ln):
+                ts = _latest_line_ts(ln, DONE_TS_RE, ref_now)
+                if ts is not None and ts >= cutoff:
+                    taken.update(tags)
+            elif FAIL_LINE.match(ln):
+                ts = _latest_line_ts(ln, FAIL_TS_RE, ref_now)
+                if ts is not None and ts >= fail_cutoff:
+                    taken.update(tags)
     return taken
 
 
@@ -86,7 +125,9 @@ def pick(repo: Path, worker: str) -> dict | None:
     w = cfg["workers"].get(worker)
     if not w:
         return None
-    taken = taken_tags(repo, float(cfg.get("dedupe_hours", 24)))
+    dedupe_h = float(cfg.get("dedupe_hours", 24))
+    fail_h = float(cfg.get("fail_dedupe_hours", DEFAULT_FAIL_DEDUPE_HOURS))
+    taken = taken_tags(repo, dedupe_h, fail_h)
     for gap, metric, info in metric_rank(repo, w["metrics"]):
         for play in w["plays"].get(metric, []):
             key = play.split(":", 1)[0].strip()

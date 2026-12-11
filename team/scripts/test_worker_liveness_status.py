@@ -93,6 +93,75 @@ def test_setup_table_prints_only_with_setup_flag() -> None:
     assert "setup check-in (not liveness)" in with_setup.stdout.lower()
 
 
+def test_health_ok_alone_is_not_alive() -> None:
+    # T261211-1835: the gemini health file said status=OK with last_done null
+    # and 0 done / 12 fails. Engine-readiness must not read as life.
+    w = _worker("gemini", [], health_status="OK", health_as_of=NOW - timedelta(minutes=10))
+    assert w.status(NOW) == "DEAD", w.status(NOW)
+
+
+def test_health_ok_with_recent_done_is_alive() -> None:
+    w = _worker("gemini", [(NOW - timedelta(hours=6), "health-done")],
+                health_status="OK", health_as_of=NOW - timedelta(minutes=5))
+    assert w.status(NOW) == "ALIVE", w.status(NOW)
+
+
+def test_health_ok_with_stale_done_is_not_alive() -> None:
+    w = _worker("gemini", [(NOW - timedelta(hours=25), "health-done")],
+                health_status="OK", health_as_of=NOW - timedelta(minutes=5))
+    assert w.status(NOW) != "ALIVE", w.status(NOW)
+
+
+def test_sandbox_health_file_never_alive() -> None:
+    import json
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        (root / "team" / "health").mkdir(parents=True)
+        (root / "team" / "health" / "sandboxprobe.json").write_text(json.dumps({
+            "worker": "sandboxprobe", "status": "OK", "host": "box-sandbox",
+            "as_of_jst": "2026-12-01 19:10:00 JST",
+            "last_heartbeat_jst": "2026-12-01 19:10:00 JST",
+            "last_done_jst": "2026-12-01 19:05:00 JST",
+        }))
+        workers = {"sandboxprobe": wl.Worker("sandboxprobe")}
+        wl.collect_health_files(root, workers, NOW)
+        assert workers["sandboxprobe"].proofs == []
+        assert workers["sandboxprobe"].health_status is None
+
+
+def test_activity_pipe_message_row_credits_worker() -> None:
+    # x-operator writes `TS | x-operator | <message containing DONE>`, not
+    # `TS | x-operator | DONE | ...`; the strict parser dropped every row and
+    # read the account DEAD while it posted all day.
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        (root / "team").mkdir()
+        (root / "team" / "ACTIVITY.md").write_text(
+            "- 2026-12-11 17:3x JST | x-operator | @diceai0 batch 1211-1716 DONE: "
+            "lock cleared, 10/10 verified\n"
+        )
+        workers = {"x-operator": wl.Worker("x-operator")}
+        wl.collect_activity(root, workers)
+        assert workers["x-operator"].proofs, "pipe-message ACTIVITY row was not credited"
+        now = datetime(2026, 12, 11, 18, 37, tzinfo=JST)
+        assert workers["x-operator"].status(now) == "ALIVE", workers["x-operator"].status(now)
+
+
+def test_activity_pipe_message_without_status_not_credited() -> None:
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        (root / "team").mkdir()
+        (root / "team" / "ACTIVITY.md").write_text(
+            "- 2026-12-11 17:0x JST | fo | T1211-1630-TINKER-SUBMIT NOT EXECUTED: staged\n"
+        )
+        workers = {"fo": wl.Worker("fo")}
+        wl.collect_activity(root, workers)
+        assert workers["fo"].proofs == []
+
+
 if __name__ == "__main__":
     for fn in sorted(k for k in dict(globals()) if k.startswith("test_")):
         globals()[fn]()

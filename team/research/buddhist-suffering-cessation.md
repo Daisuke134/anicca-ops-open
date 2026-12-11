@@ -1,0 +1,25 @@
+# Buddhist mission and scientific acceptance — 2026-12-10 JST
+Primary scientific target: voluntary durable reduction of self-reported craving/clinging and reactive fixation, not engagement, compliance, or mood alone. Use validated Nonattachment Scale (https://pubmed.ncbi.nlm.nih.gov/20155561/), Nonattachment to Self (https://pmc.ncbi.nlm.nih.gov/articles/PMC6300706/), EQUA-S (https://pmc.ncbi.nlm.nih.gov/articles/PMC7350915/) after rights, language, population and measurement-invariance checks. Candidate repeated voluntary EMA: urge intensity, difficulty disengaging, time lost to fixation, response to trigger, recovery; separate distress, functioning, autonomy, compassion, adverse effects and material conditions. No surveillance or inference of religion or liberation from behavior/EEG. No aggregate score until validation; no reward for missing data or suppression.
+Manager shared weights predict conditional action distributions; environment engines enforce transitions. Simulated society is a hypothesis, not reality. Freeze forecasts, compare independent empirical trajectories, quantify uncertainty, abstain outside support. Simulate many interventions including no action, then ethics/consent/safety gate, randomized or appropriate quasi-experimental real-world evaluation, durable follow-up, learn from misses. All authorized surfaces: mobile, mascot, social media, YouTube, comedy, education, voice, enterprise and public services. No covert manipulation, political targeting, forced practice or real-world action without appropriate authority. Respect pluralism. Mission metrics and gross profit separate. No change to existing permission/budget boundaries.
+## Nested suffering science work packages (not additional top-level registry IDs)
+SU01 Buddhist definitions and construct map (CF06/F23)
+SU02 validated scales and rights (F03/UI08)
+SU03 psychometrics, invariance, responsiveness (F03/UI08)
+SU04 voluntary EMA and trigger/recovery measurement (DT02/UI08)
+SU05 optional neural/body incremental value (NF09–16)
+SU06 mind wandering versus craving/reactivity (NF09/F04)
+SU07 craving, clinging, nonattachment and equanimity (CF06/UI08)
+SU08 ethical conduct, meditation, wisdom and adverse effects (UI01/NF10/15)
+SU09 longitudinal craving-state prediction (DT02/05)
+SU10 personal twin with consent and uncertainty (DT01–07)
+SU11 aggregate societal twin (SS01–23)
+SU12 social/economic conditions and distress (SS12/15/17)
+SU13 network spillover and interference (UI02/SS22)
+SU14 distribution, severe distress, rights and welfare (F23/UI08)
+SU15 multi-channel voluntary interventions (UI01–07)
+SU16 causal effect estimation and no-action comparator (CF01–04)
+SU17 simulation-to-reality prospective validation (SS23/CF05)
+SU18 durability, relapse and graduation (UI08/P56)
+SU19 Suffering track within ManagerBench (P34–35/P55)
+SU20 continuous evidence-based improvement, separate verified benefits and revenue (P59/AC40)
+All SU scopes TODO, no new scientific completion or metric validation. Next INT04/05 real local Manager constrained token probabilities and environment transition; parallel SU02/03 measure audit. Existing registry and owners unchanged.

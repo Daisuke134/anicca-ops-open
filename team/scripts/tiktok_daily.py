@@ -42,15 +42,56 @@ def sh(cmd: list[str], **kw) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, **kw)
 
 
-def push(msg: str) -> bool:
-    if sh(["git", "add", "-A"]).returncode != 0:
-        return False
-    sh(["git", "commit", "-q", "-m", msg + "\n\nAgent: opencode"])
-    sh(["git", "fetch", "-q", "origin", "main"])
-    if sh(["git", "rebase", "-q", "--autostash", "origin/main"]).returncode != 0:
-        sh(["git", "rebase", "--abort"])
-        return False
-    return sh(["git", "push", "-q", "origin", "HEAD:main"]).returncode == 0
+def push(msg: str, attempts: int = 4) -> bool:
+    """Commit + push queue/ACTIVITY/ledger to origin/main, retrying the fetch/rebase/push cycle.
+
+    2026-12-09 T1209-1123-TAKEOVER-TIKTOK: the box cron resets posting-wt to origin/main before each
+    run, so a post made but whose evidence never reaches main is discarded and re-posted on the next
+    2h retry slot (measured 12-09: identical captions published twice per account because a slideshow
+    failure kept rc!=0 and the old end-of-run gate skipped the push entirely). The rebase can also
+    lose a push race to another worker's commit, so retry the whole cycle instead of giving up on the
+    first non-fast-forward.
+    """
+    for _ in range(attempts):
+        if sh(["git", "add", "-A"]).returncode != 0:
+            return False
+        sh(["git", "commit", "-q", "-m", msg + "\n\nAgent: opencode"])
+        sh(["git", "fetch", "-q", "origin", "main"])
+        if sh(["git", "rebase", "-q", "--autostash", "origin/main"]).returncode != 0:
+            sh(["git", "rebase", "--abort"])
+            continue
+        if sh(["git", "push", "-q", "origin", "HEAD:main"]).returncode == 0:
+            return True
+    return False
+
+
+def checkout_staleness(root: str) -> tuple[bool, str]:
+    """(stale, detail) for the posting checkout.
+
+    2026-12-09 T1209-1315-SNSRECOVERY-ANICCASLIDES: the box cron is
+    ``cd posting-wt && git fetch origin main && git reset --hard origin/main; flock ... tiktok_daily.py``
+    — the ``;`` means the poster runs even when the fetch/reset fails, from whatever checkout state
+    exists. posting-wt is branch-switched by the backup pass (measured: on ``backup/2026-12-09-posting-wt``,
+    101 commits behind origin/main, the T1209-1215 upload retry absent), so a fetch hiccup at post time
+    would run stale code + a stale queue. This is the same stranded-checkout class that blacked out the
+    YouTube lane (T1207-1023). Refuse to post when HEAD is *positively behind* origin/main; allow when the
+    refs cannot be resolved (git broken -> the post would fail anyway) or HEAD is equal/ahead.
+    """
+    def rev(spec: str) -> str:
+        r = subprocess.run(["git", "-C", root, "rev-parse", spec], capture_output=True, text=True)
+        return r.stdout.strip() if r.returncode == 0 else ""
+
+    head, om = rev("HEAD"), rev("origin/main")
+    if not head or not om:
+        return False, f"git refs unavailable (HEAD={head!r} origin/main={om!r})"
+    if head == om:
+        return False, "HEAD==origin/main"
+    behind = subprocess.run(["git", "-C", root, "rev-list", "--count", f"{head}..{om}"],
+                            capture_output=True, text=True)
+    n = behind.stdout.strip() if behind.returncode == 0 else ""
+    if n.isdigit() and int(n) > 0:
+        return True, f"HEAD {head[:10]} is {n} behind origin/main {om[:10]} (cron fetch/reset did not run)"
+    return False, f"HEAD {head[:10]} != origin/main {om[:10]} but not behind (allowed)"
 
 
 def main() -> int:
@@ -61,6 +102,14 @@ def main() -> int:
     a.add_argument("--account", default="", help="only this account")
     a.add_argument("--poster", default="opencode", help="owner in post-gate-owners; 2026-12-05 参謀: grok-sanbo backup owns most TikTok rows")
     args = a.parse_args()
+
+    if not args.dry_run:
+        stale, detail = checkout_staleness(ROOT)
+        if stale:
+            print(f"BLOCKED: posting checkout is stale — {detail}. Refusing to post stale code/queue "
+                  f"(run `git fetch origin main && git reset --hard origin/main` first).")
+            return 3
+        print(f"checkout: {detail}")
 
     today = now().strftime("%Y-%m-%d")
     stamp = now().strftime("%Y-%m-%d %H:%M JST")
@@ -81,11 +130,11 @@ def main() -> int:
 
     if not todo:
         print("NOTHING_TO_DO")
-        return 0
-    for item in todo:
-        print(f"QUEUED {item['id']} -> {item['account']}")
+    else:
+        for item in todo:
+            print(f"QUEUED {item['id']} -> {item['account']}")
 
-    if args.claim:  # also allowed with --dry-run, so the claim path can be tested without publishing
+    if args.claim and todo:  # also allowed with --dry-run, so the claim path can be tested without publishing
         with open(CLAIMS, "a", encoding="utf-8") as fh:
             for item in todo:
                 fh.write(f"- POST-CLAIM | {stamp} | {args.poster} | tiktok:{item['account']} | create | {item['source_url']}\n")
@@ -145,8 +194,33 @@ def main() -> int:
             fh.write("\n")
         print(f"POSTED {item['account']} postiz={postiz_id}")
 
-    if args.push and not args.dry_run and rc == 0:
-        push(f"opencode: TikTok daily loop {today} (queue + ACTIVITY)")
+    # LinkedIn presence lane (T1211-0000-SNSRECOVERY-DAISUKENARIT). @daisuke-narita is judged as
+    # PRESENCE:72 by the SNS watchdog but has no per-slot scheduler; three recovery incidents in a
+    # row ended in a manual handoff nobody ran. This installed cron already runs 5x/day, so it
+    # lands the presence post from the committed draft queue when one is owed. Failures are
+    # isolated from the TikTok result (rc is OR-ed, never masks a completed post).
+    if not args.account:
+        li_cmd = [sys.executable, os.path.join(os.path.dirname(POST), "linkedin_presence.py"),
+                  "--poster", args.poster]
+        if args.dry_run:
+            li_cmd.append("--dry-run")
+        print("RUN linkedin-presence")
+        li = sh(li_cmd)
+        sys.stdout.write(li.stdout)
+        sys.stderr.write(li.stderr)
+        if li.returncode != 0:
+            print(f"FAILED linkedin-presence rc={li.returncode}")
+            rc = rc or 2
+
+    # Always push the evidence when --push, even if one account failed. The old `and rc == 0` gate
+    # meant a single failing account (e.g. a slideshow upload timeout) skipped the push for every
+    # SUCCESSFUL account too, so their used_on/ACTIVITY/ledger stayed only in the reset worktree and
+    # the same items were re-posted on the next 2h slot (2026-12-09 duplicate TikTok posts).
+    if args.push and not args.dry_run:
+        if not push(f"opencode: TikTok daily loop {today} (queue + ACTIVITY)"):
+            print("BLOCKED: evidence push failed — posts may have landed but queue/ACTIVITY/ledger "
+                  "are not on main, so a retry slot would re-post them")
+            return 4
     return rc
 
 

@@ -185,3 +185,56 @@ def test_main_prints_connect_advice_without_blocking(tmp_path, monkeypatch, caps
     assert rc == 0
     assert "POST-GATE OK" in out
     assert "POST-GATE ADVICE-WARN: connect request must be line 1 (X-STYLE 11/22)" in out
+
+
+def _fake_git_run(subprocess_mod, gh_raises=True, git_ok=True):
+    """subprocess.run stand-in: gh -> TimeoutExpired, git -> a fake origin/main checkout."""
+    class R:
+        def __init__(self, rc=0, out=""):
+            self.returncode = rc
+            self.stdout = out
+            self.stderr = ""
+
+    def fake_run(cmd, *a, **k):
+        joined = " ".join(cmd)
+        if cmd and cmd[0] == "gh":
+            if gh_raises:
+                raise subprocess_mod.TimeoutExpired(cmd, 30)
+            return R(0, "GH CLAIMS")
+        if not git_ok:
+            raise subprocess_mod.TimeoutExpired(cmd, 30)
+        if "get-url" in joined:
+            return R(0, "https://github.com/Daisuke134/anicca-ops.git")
+        if " fetch " in f" {joined} ":
+            return R(0)
+        if " show " in f" {joined} ":
+            return R(0, "CLAIM CONTENT FROM ORIGIN MAIN")
+        return R(0)
+    return fake_run
+
+
+def test_read_repo_file_falls_back_to_git_on_gh_timeout(monkeypatch):
+    """T1209-1300-SNSRECOVERY-ANICCASLIDES: a slow gh api read (TimeoutExpired) must fall
+    through to the git origin/<REF> read of the same committed content, not abort the post."""
+    import subprocess as _sp
+    monkeypatch.delenv("POST_GATE_LOCAL_ROOT", raising=False)
+    monkeypatch.delenv("POST_GATE_GIT_DIR", raising=False)
+    monkeypatch.setattr(post_gate, "_gh_token", lambda: None)
+    monkeypatch.setattr(post_gate, "_FETCHED", False, raising=False)
+    monkeypatch.setattr(post_gate.subprocess, "run", _fake_git_run(_sp))
+
+    assert post_gate.read_repo_file("team/CLAIMS.md") == "CLAIM CONTENT FROM ORIGIN MAIN"
+
+
+def test_read_repo_file_refuses_when_all_sources_fail(monkeypatch):
+    """Fail closed: if gh times out AND the git fallback is unreachable, the gate refuses
+    instead of silently allowing a post without checking claims against main."""
+    import subprocess as _sp
+    monkeypatch.delenv("POST_GATE_LOCAL_ROOT", raising=False)
+    monkeypatch.delenv("POST_GATE_GIT_DIR", raising=False)
+    monkeypatch.setattr(post_gate, "_gh_token", lambda: None)
+    monkeypatch.setattr(post_gate, "_FETCHED", False, raising=False)
+    monkeypatch.setattr(post_gate.subprocess, "run", _fake_git_run(_sp, git_ok=False))
+
+    with pytest.raises(post_gate.Refused, match="cannot read"):
+        post_gate.read_repo_file("team/CLAIMS.md")

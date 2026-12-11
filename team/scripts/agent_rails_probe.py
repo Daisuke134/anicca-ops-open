@@ -38,6 +38,13 @@ USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
 # directory listing points at the Workers host, so it is measured as legacy.
 X402_ORIGIN = os.environ.get("X402_ORIGIN", "https://x402-agents.anicca-ai.workers.dev")
 X402_LEGACY_ORIGINS = ["https://x402-agents-production.up.railway.app"]
+# 2026-12-09: the host that actually takes paid calls is aniccaai.com (Netlify functions), not the
+# Workers origin. It used to be checked by hand each morning, so a day passed after the hive402
+# registration without anyone seeing whether the catalog had picked the routes up. From this run
+# the probe reads that host's directory rows itself, and reads 402index too: on 2026-12-09 it held
+# 0 anicca rows while its own /opportunities endpoint reported only 2 healthy of 29 endpoints in
+# data/crypto and 2 of 21 in reasoning, i.e. the directories are where demand is looking.
+SELLER_ORIGINS = ["https://aniccaai.com"]
 TIMEOUT = 30
 
 
@@ -330,7 +337,7 @@ def probe_agent_wallets(creds):
     return rows
 
 
-def probe_agent402():
+def probe_agent402(origin=None):
     """The agent402.tools index entry for our canonical origin (added 2026-12-02).
 
     2026-11-29 recorded agent402.tools as "register 404 retired, do not re-explore".
@@ -339,8 +346,9 @@ def probe_agent402():
     "listed nowhere" from being assumed, and the register call is retried only if the
     origin ever disappears from the index.
     """
-    out = {"origin": X402_ORIGIN}
-    url = "https://agent402.tools/api/index?seller=" + urllib.parse.quote(X402_ORIGIN, safe="")
+    origin = origin or X402_ORIGIN
+    out = {"origin": origin}
+    url = "https://agent402.tools/api/index?seller=" + urllib.parse.quote(origin, safe="")
     st, d = http(url)
     out["status"] = st
     if st == 200 and isinstance(d, dict):
@@ -352,6 +360,35 @@ def probe_agent402():
         out["fetched_at"] = d.get("fetchedAt")
         out["routes"] = ["%s %s" % (t.get("method"), (t.get("path") or t.get("route")))
                          for t in (d.get("tools") or [])]
+    return out
+
+
+def probe_402index():
+    """402index listings for every host we sell from, read back from its public API.
+
+    Added 2026-12-09. The index federates into other directories (cleared/Gateway per the
+    2026-11 listing mail), so a row here is worth more than a row on a single board. Its
+    search is a loose substring match, so only rows whose URL contains the host are counted.
+    """
+    out = {}
+    for origin in [X402_ORIGIN] + X402_LEGACY_ORIGINS + SELLER_ORIGINS:
+        host = origin.split("://", 1)[-1]
+        row = {"source": "https://402index.io/api/v1/services?q=" + host}
+        st, d = http("https://402index.io/api/v1/services?limit=100&q=" + host)
+        row["status"] = st
+        if st == 200 and isinstance(d, dict):
+            def _mine(s):
+                # match the hostname, not the raw string: 402index's q is a loose substring match
+                # and returns rows whose URL merely mentions the domain elsewhere.
+                try:
+                    return urllib.parse.urlsplit(s.get("url") or "").hostname == host
+                except ValueError:
+                    return False
+            mine = [s for s in (d.get("services") or []) if _mine(s)]
+            row["listed"] = len(mine)
+            row["urls"] = sorted(s.get("url") for s in mine)
+            row["query_total"] = d.get("total")
+        out[origin] = row
     return out
 
 
@@ -407,7 +444,8 @@ def probe_distribution():
     # which 83,052 probe-verified payable). Read it per host and count only rows whose resource
     # actually contains our host, because the query is a loose substring match.
     hive = {}
-    for host in [X402_ORIGIN.split("://", 1)[-1]] + [o.split("://", 1)[-1] for o in X402_LEGACY_ORIGINS]:
+    for host in ([X402_ORIGIN.split("://", 1)[-1]]
+                 + [o.split("://", 1)[-1] for o in X402_LEGACY_ORIGINS + SELLER_ORIGINS]):
         st, d = http("https://hive402.scriptmasterlabs.com/api/public/catalog?q=" + host)
         if st == 200 and isinstance(d, dict):
             mine = [i for i in (d.get("items") or []) if host in (i.get("resource") or "")]
@@ -610,6 +648,8 @@ def main():
     report["settlements"] = probe_settlements()
     report["distribution"] = probe_distribution()
     report["agent402"] = probe_agent402()
+    report["agent402_seller"] = probe_agent402(SELLER_ORIGINS[0])
+    report["index_402"] = probe_402index()
     report["endpoint_liveness"] = probe_endpoint_liveness()
     report["endpoint_liveness_legacy"] = {o: probe_endpoint_liveness(o) for o in X402_LEGACY_ORIGINS}
     report["directory_coverage"] = probe_directory_coverage()

@@ -1,11 +1,23 @@
-"""Lint marketing copy for link problems."""
+"""Lint marketing copy for link problems.
 
+ct-coded install links are validated against the one canonical contract in
+`ct_contract.py`, so the authoring gate and the live `/go` redirect handler agree
+on exactly which `ct` values reach the App Store. See ct_contract.py for why a
+divergent rule fragments attribution.
+"""
+
+import os
 import re
 import sys
 from urllib.parse import parse_qs, urlparse
 
+_SCRIPTS = os.path.dirname(os.path.abspath(__file__))
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
+from ct_contract import lint_problem
+
 URL_RE = re.compile(r"https?://[^\s<>\"')\]]+")
-CT_RE = re.compile(r"^[a-z0-9-]{6,80}$")
 APP_STORE_HOSTS = {"apps.apple.com", "itunes.apple.com"}
 
 
@@ -16,10 +28,8 @@ def _problems_for_url(url: str) -> list[str]:
         return ["direct-app-store"]
     if host == "aniccaai.com" and parsed.path.startswith("/go/"):
         ct_values = parse_qs(parsed.query).get("ct", [])
-        if not ct_values:
-            return ["missing-ct"]
-        if not CT_RE.fullmatch(ct_values[0]):
-            return ["bad-ct"]
+        problem = lint_problem(ct_values[0] if ct_values else "")
+        return [problem] if problem else []
     return []
 
 

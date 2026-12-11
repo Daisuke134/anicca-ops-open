@@ -1,0 +1,48 @@
+{
+ "ran_at_utc": "2026-12-09T01:06:38Z",
+ "why": "402index に anicca のルートが 0 件。opportunities が data/crypto(29本中2本healthy)・reasoning(21/2)・agent-infrastructure(17/1)・sentiment(6/2) の供給不足を示していたため、live 402 かつ既に有料需要のある Workers 7ルートを無料APIで登録（支出0・署名なし）",
+ "workers": [
+  {
+   "url": "https://x402-agents.anicca-ai.workers.dev/funding-rates",
+   "status": 201,
+   "id": "c51f2701-bf0d-4b6b-95c6-be6445582660",
+   "message": "Service registered and pending review. Verify your domain for instant approval."
+  },
+  {
+   "url": "https://x402-agents.anicca-ai.workers.dev/funding-rates/history",
+   "status": 201,
+   "id": "b08ffb71-6ada-46b3-a69e-da8501a83b03",
+   "message": "Service registered and pending review. Verify your domain for instant approval."
+  },
+  {
+   "url": "https://x402-agents.anicca-ai.workers.dev/emotion-detector",
+   "status": 201,
+   "id": "b4e896b5-1273-406d-a333-a6507bd99149",
+   "message": "Service registered and pending review. Verify your domain for instant approval."
+  },
+  {
+   "url": "https://x402-agents.anicca-ai.workers.dev/context-compressor",
+   "status": 201,
+   "id": "df8fb940-4e14-4f12-a082-36b780befed9",
+   "message": "Service registered and pending review. Verify your domain for instant approval."
+  },
+  {
+   "url": "https://x402-agents.anicca-ai.workers.dev/decision-clarifier",
+   "status": 201,
+   "id": "99d5912d-2b8f-4d0b-aee4-6a716cc4b350",
+   "message": "Service registered and pending review. Verify your domain for instant approval."
+  },
+  {
+   "url": "https://x402-agents.anicca-ai.workers.dev/prompt-sanitizer",
+   "status": 201,
+   "id": "8c1fa5ba-0708-48d4-b7fc-65f5ca0f8191",
+   "message": "Service registered and pending review. Verify your domain for instant approval."
+  },
+  {
+   "url": "https://x402-agents.anicca-ai.workers.dev/intent-router",
+   "status": 201,
+   "id": "1357c918-3e12-4cc1-9324-5a3c50666ebf",
+   "message": "Service registered and pending review. Verify your domain for instant approval."
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "ios": {
-  "date": "2026-11-22",
-  "read_at": "2026-11-24 08:44 JST",
+  "date": "2026-12-08",
+  "read_at": "2026-12-09 15:40 JST",
   "per_app": {
    "HonneAI": {
     "rc_revenue_usd": 0.0,
@@ -70,7 +70,21 @@
     "rc_revenue_usd": "",
     "rc_new_trials": "",
     "rc_new_paid_subs": "",
-    "asc_downloads": 2,
+    "asc_downloads": 0,
+    "asc_proceeds": 0.0
+   },
+   "ASC: Anicca - Your Twin": {
+    "rc_revenue_usd": "",
+    "rc_new_trials": "",
+    "rc_new_paid_subs": "",
+    "asc_downloads": 0,
+    "asc_proceeds": 0.0
+   },
+   "ASC: STUDIO CHERIE": {
+    "rc_revenue_usd": "",
+    "rc_new_trials": "",
+    "rc_new_paid_subs": "",
+    "asc_downloads": 0,
     "asc_proceeds": 0.0
    },
    "ASC: Honne: Text Message Decoder": {
@@ -83,7 +97,7 @@
   },
   "source": "RevenueCat v2 charts + ASC Sales"
  },
- "updated_at": "2026-11-28 09:40 JST",
+ "updated_at": "2026-12-09 15:40 JST",
  "seo": {
   "read_at": "2026-11-28 09:40 JST",
   "range": "2026-10-30..2026-11-26",

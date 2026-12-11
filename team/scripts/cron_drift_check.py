@@ -67,6 +67,45 @@ def script_token(command: str) -> str:
     return re.sub(r"\s+", " ", command.strip())[:120]
 
 
+# Box-local roots whose paths must exist for a live job to have any chance of running.
+LOCAL_ROOTS = ("/workspace/", "/tmp/")
+CD_RE = re.compile(r"\bcd\s+([^\s;&|]+)")
+ABS_SCRIPT_RE = re.compile(r"(/[A-Za-z0-9_./-]+\.(?:py|sh))\b")
+
+
+def referenced_paths(command: str) -> list[str]:
+    """Box-local paths a cron line depends on: `cd` targets (must be a dir) and absolute .py/.sh
+    scripts (must be a file). A cron line whose worktree was deleted still shows in `crontab -l`
+    but errors on every fire, so it must fail the drift check — that is how commandcode lane 2
+    died silently (T1208-0550)."""
+    out: list[str] = []
+    for m in CD_RE.finditer(command):
+        p = m.group(1)
+        if p.startswith(LOCAL_ROOTS):
+            out.append(p.rstrip("/"))
+    for m in ABS_SCRIPT_RE.finditer(command):
+        p = m.group(1)
+        if p.startswith(LOCAL_ROOTS):
+            out.append(p)
+    # de-dup, keep order
+    seen: set[str] = set()
+    uniq = [p for p in out if not (p in seen or seen.add(p))]
+    return uniq
+
+
+def missing_paths(lines: list[str]) -> list[tuple[str, str]]:
+    """(script_token, path) for live job lines whose box-local cd target or script file is absent.
+
+    Scans every supplied line (from parse_lines), so lanes sharing a script basename are each
+    checked instead of collapsing to one."""
+    bad: list[tuple[str, str]] = []
+    for line in lines:
+        for p in referenced_paths(line):
+            if not os.path.exists(p):
+                bad.append((script_token(line), p))
+    return bad
+
+
 def parse_jobs(text: str) -> dict:
     """command-token -> raw line, for uncommented scheduled lines only."""
     jobs = {}
@@ -80,6 +119,28 @@ def parse_jobs(text: str) -> dict:
         tok = script_token(line)
         jobs.setdefault(tok, line.strip())
     return jobs
+
+
+def parse_lines(text: str) -> list[str]:
+    """Every uncommented scheduled line, de-duped by the full line (not by script basename).
+
+    Two cron lanes that both run `agent_loop.py` collapse to one entry in parse_jobs (setdefault
+    on the shared basename), which is exactly how commandcode lane 2 stayed invisible: lane 1's
+    live worktree masked lane 2's deleted one. Path existence must scan the full lines."""
+    out: list[str] = []
+    seen: set[str] = set()
+    for line in text.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if line.startswith("SHELL=") or line.startswith("HOME=") or line.startswith("PATH="):
+            continue
+        if not SCHEDULE_RE.match(line):
+            continue
+        s = line.strip()
+        if s not in seen:
+            seen.add(s)
+            out.append(s)
+    return out
 
 
 def live_crontab(path: str | None) -> str:
@@ -100,6 +161,10 @@ def main() -> int:
     a.add_argument("--heartbeat", default="", help="JSON heartbeat path; exit 1 if last_run older than --max-age-min")
     a.add_argument("--max-age-min", type=int, default=45, help="heartbeat staleness budget (default 45 = 3x the 15-min cadence)")
     a.add_argument("--canon", default=CANON)
+    a.add_argument("--allow-missing", action="store_true",
+                   help="skip the live-missing-path check (for a host that is not the box)")
+    a.add_argument("--check-paths", action="store_true",
+                   help="only report live jobs whose cd target / script file is missing; exit 1 if any")
     args = a.parse_args()
 
     if args.heartbeat:
@@ -118,10 +183,12 @@ def main() -> int:
         return 2
     declared = parse_jobs(open(args.canon, encoding="utf-8").read())
     try:
-        live = parse_jobs(live_crontab(args.live_file or None))
+        live_text = live_crontab(args.live_file or None)
     except SystemExit as e:
         print(str(e))
         return 2
+    live = parse_jobs(live_text)
+    live_lines = parse_lines(live_text)
 
     if args.check:
         tok = args.check if args.check.endswith((".py", ".sh")) else args.check
@@ -133,12 +200,26 @@ def main() -> int:
             print(f"{'OK  ' if installed else 'DRIFT'} {tok} {'installed' if installed else 'declared but NOT in live crontab'}")
         return 0 if installed else 1
 
+    if args.check_paths:
+        bad = missing_paths(live_lines)
+        if args.json:
+            print(json.dumps({"ok": not bad,
+                              "live_missing_path": [{"job": t, "path": p} for t, p in bad]},
+                             ensure_ascii=False, indent=1))
+        else:
+            print(f"live jobs with missing path: {len(bad)}")
+            for t, p in bad:
+                print(f"  MISSING_PATH     {t}  <- live job needs {p} which does not exist")
+        return 0 if not bad else 1
+
     missing = sorted(t for t in declared if t not in live)
     live_only = sorted(t for t in live if t not in declared)
-    ok = not missing and not live_only
+    bad_paths = [] if args.allow_missing else missing_paths(live_lines)
+    ok = not missing and not live_only and not bad_paths
     if args.json:
         print(json.dumps({"ok": ok, "declared": len(declared), "live": len(live),
-                          "declared_not_live": missing, "live_not_declared": live_only},
+                          "declared_not_live": missing, "live_not_declared": live_only,
+                          "live_missing_path": [{"job": t, "path": p} for t, p in bad_paths]},
                          ensure_ascii=False, indent=1))
     else:
         print(f"declared={len(declared)} live={len(live)} drift={'NONE' if ok else 'FOUND'}")
@@ -146,6 +227,8 @@ def main() -> int:
             print(f"  MISSING_IN_LIVE  {t}  <- declared ACTIVE in box-worker-crontab.txt")
         for t in live_only:
             print(f"  UNDECLARED_LIVE  {t}  <- installed but not in the canonical file")
+        for t, p in bad_paths:
+            print(f"  MISSING_PATH     {t}  <- live job needs {p} which does not exist")
     return 0 if ok else 1
 
 

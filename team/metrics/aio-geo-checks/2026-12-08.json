@@ -6,39 +6,61 @@
     "q1": {
       "n": 3,
       "mention": 0,
-      "cited": 0
+      "cited": 0,
+      "competitors": {
+        "CBT-i": 3,
+        "Calm": 3,
+        "Headspace": 3,
+        "Loona": 3,
+        "Insight Timer": 2,
+        "MindShift": 1
+      }
     },
     "q2": {
       "n": 3,
       "mention": 3,
-      "cited": 3
+      "cited": 3,
+      "competitors": {
+        "Calm": 3,
+        "Daily Affirm": 3,
+        "I am": 3,
+        "Aloe Bud": 2,
+        "HiFutureSelf": 2,
+        "Thryve": 1
+      }
     },
     "q3": {
       "n": 3,
       "mention": 0,
-      "cited": 0
+      "cited": 0,
+      "competitors": {
+        "ACT Coach": 3,
+        "Clear Fear": 3,
+        "MindShift": 3,
+        "NOCD": 3,
+        "OCD.app": 2,
+        "FreeCBT": 2,
+        "How We Feel": 1
+      }
     }
   },
   "competitors": {
-    "Calm": 4,
+    "Calm": 6,
+    "MindShift": 4,
     "CBT-i": 3,
     "Headspace": 3,
-    "Insight Timer": 3,
+    "Loona": 3,
     "Daily Affirm": 3,
     "I am": 3,
+    "ACT Coach": 3,
     "Clear Fear": 3,
-    "FreeCBT": 3,
-    "MindShift": 3,
     "NOCD": 3,
+    "Insight Timer": 2,
     "Aloe Bud": 2,
-    "ACT Coach": 2,
-    "Loona": 1,
-    "All Good": 1,
-    "Dewlight": 1,
-    "HiFutureSelf": 1,
+    "HiFutureSelf": 2,
+    "OCD.app": 2,
+    "FreeCBT": 2,
     "Thryve": 1,
-    "Dailies": 1,
-    "How We Feel": 1,
-    "MoodTools": 1
+    "How We Feel": 1
   }
 }

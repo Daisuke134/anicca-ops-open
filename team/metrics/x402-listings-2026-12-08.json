@@ -1,0 +1,17 @@
+{
+ "ran_at_utc": "2026-12-08T01:2xZ",
+ "why": "aniccaai.com の 3 本が 2026-12-07 に初の有料コール（2 件 $0.01）を取ったが hive402 カタログでは 0 件だったため、無料・即時・アカウント不要の 2 面へ登録した（支出 0・署名なし）",
+ "origin": "https://aniccaai.com",
+ "hive402": [
+  {"path": "/.netlify/functions/x402-naive-reflect", "status": 201, "verified": true, "probeReason": "live 402 challenge matches a listed payment route (network, asset, amount, payTo)"},
+  {"path": "/.netlify/functions/x402-maritime-nudge", "status": 201, "verified": true, "probeReason": "live 402 challenge matches a listed payment route (network, asset, amount, payTo)"},
+  {"path": "/.netlify/functions/x402-affirm", "status": 201, "verified": true, "probeReason": "live 402 challenge matches a listed payment route (network, asset, amount, payTo)"}
+ ],
+ "hive402_catalog": {"checked_at": "2026-12-08T01:3xZ", "q": "aniccaai.com", "total": 0, "fetchedAt": "2026-12-07T22:40:27.778Z", "note": "カタログ再構築待ち（前回 12-07T22:40Z）"},
+ "x402dash": [
+  {"path": "/.netlify/functions/x402-naive-reflect", "status": 201, "verified": true},
+  {"path": "/.netlify/functions/x402-maritime-nudge", "status": 201, "verified": true},
+  {"path": "/.netlify/functions/x402-affirm", "status": 409, "note": "Endpoint already registered (source api_submitted)"}
+ ],
+ "x402dash_readback": {"query": "aniccaai.com", "items": 6, "note": "既存の ?mood=…&lang=en 付き 3 件 + capafy-skill + 今回の正規 URL 2 件（liveness 0.0＝監視開始前）。重複は次回整理候補"}
+}

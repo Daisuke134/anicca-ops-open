@@ -299,3 +299,39 @@ date,app,rc_app_id,rc_project,rc_revenue_usd,rc_transactions,rc_new_trials,rc_ne
 2026-12-04,ASC: Daily Affirmations - Anicca,,,,,,,1,0.0, ,2026-12-06 15:2x JST,ASC Sales SUMMARY DAILY v1_0 (参謀 hourly watch backfill)
 2026-12-04,ASC: Thankful - Gratitude Journal,,,,,,,1,0.0, ,2026-12-06 15:2x JST,ASC Sales SUMMARY DAILY v1_0 (参謀 hourly watch backfill)
 2026-12-05,ASC: Daily Affirmations - Anicca,,,,,,,1,0.0, ,2026-12-07 15:3x JST,ASC Sales SUMMARY DAILY v1_0 (参謀 hourly watch backfill)
+2026-12-06,HonneAI,app3bbd298d22,projbb7b9d1b,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project projbb7b9d1b app_id app3bbd298d22
+2026-12-07,HonneAI,app3bbd298d22,projbb7b9d1b,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project projbb7b9d1b app_id app3bbd298d22
+2026-12-08,HonneAI,app3bbd298d22,projbb7b9d1b,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project projbb7b9d1b app_id app3bbd298d22
+2026-12-06,BreathReset,app498e23effc,projbb7b9d1b,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project projbb7b9d1b app_id app498e23effc
+2026-12-07,BreathReset,app498e23effc,projbb7b9d1b,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project projbb7b9d1b app_id app498e23effc
+2026-12-08,BreathReset,app498e23effc,projbb7b9d1b,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project projbb7b9d1b app_id app498e23effc
+2026-12-06,anicca,app511ef26659,projbb7b9d1b,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project projbb7b9d1b app_id app511ef26659
+2026-12-07,anicca,app511ef26659,projbb7b9d1b,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project projbb7b9d1b app_id app511ef26659
+2026-12-08,anicca,app511ef26659,projbb7b9d1b,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project projbb7b9d1b app_id app511ef26659
+2026-12-06,SleepRitual,app92143da86e,projbb7b9d1b,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project projbb7b9d1b app_id app92143da86e
+2026-12-07,SleepRitual,app92143da86e,projbb7b9d1b,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project projbb7b9d1b app_id app92143da86e
+2026-12-08,SleepRitual,app92143da86e,projbb7b9d1b,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project projbb7b9d1b app_id app92143da86e
+2026-12-06,Desk Stretch Timer,appca8d955a75,projbb7b9d1b,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project projbb7b9d1b app_id appca8d955a75
+2026-12-07,Desk Stretch Timer,appca8d955a75,projbb7b9d1b,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project projbb7b9d1b app_id appca8d955a75
+2026-12-08,Desk Stretch Timer,appca8d955a75,projbb7b9d1b,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project projbb7b9d1b app_id appca8d955a75
+2026-12-06,Micro Mood,appdda58236fa,projbb7b9d1b,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project projbb7b9d1b app_id appdda58236fa
+2026-12-07,Micro Mood,appdda58236fa,projbb7b9d1b,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project projbb7b9d1b app_id appdda58236fa
+2026-12-08,Micro Mood,appdda58236fa,projbb7b9d1b,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project projbb7b9d1b app_id appdda58236fa
+2026-12-06,Thankful,app2672aee816,7aaf9429,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project 7aaf9429 app_id app2672aee816
+2026-12-07,Thankful,app2672aee816,7aaf9429,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project 7aaf9429 app_id app2672aee816
+2026-12-08,Thankful,app2672aee816,7aaf9429,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project 7aaf9429 app_id app2672aee816
+2026-12-06,Dhamma,appbe1e2ee955,86624956,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project 86624956 app_id appbe1e2ee955
+2026-12-07,Dhamma,appbe1e2ee955,86624956,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project 86624956 app_id appbe1e2ee955
+2026-12-08,Dhamma,appbe1e2ee955,86624956,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project 86624956 app_id appbe1e2ee955
+2026-12-06,Sleep Reset,appd13f39e1cf,77301666,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project 77301666 app_id appd13f39e1cf
+2026-12-07,Sleep Reset,appd13f39e1cf,77301666,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project 77301666 app_id appd13f39e1cf
+2026-12-08,Sleep Reset,appd13f39e1cf,77301666,0.0,0.0,0.0,0.0,,,,2026-12-09 15:40 JST,RevenueCat v2 charts project 77301666 app_id appd13f39e1cf
+2026-12-06,ASC: Daily Affirmations - Anicca,,,,,,,1,0.0,JPY,2026-12-09 15:40 JST,ASC Sales SUMMARY DAILY v1_1
+2026-12-06,ASC: STUDIO CHERIE,,,,,,,0,0.0,JPY,2026-12-09 15:40 JST,ASC Sales SUMMARY DAILY v1_1
+2026-12-07,ASC: STUDIO CHERIE,,,,,,,0,0.0,JPY,2026-12-09 15:40 JST,ASC Sales SUMMARY DAILY v1_1
+2026-12-07,ASC: Daily Affirmations - Anicca,,,,,,,0,0.0,JPY,2026-12-09 15:40 JST,ASC Sales SUMMARY DAILY v1_1
+2026-12-07,ASC: Anicca - Your Twin,,,,,,,0,0.0,USD,2026-12-09 15:40 JST,ASC Sales SUMMARY DAILY v1_1
+2026-12-08,ASC: Daily Affirmations - Anicca,,,,,,,0,0.0,JPY,2026-12-09 15:40 JST,ASC Sales SUMMARY DAILY v1_1
+2026-12-08,ASC: Anicca - Your Twin,,,,,,,0,0.0,USD,2026-12-09 15:40 JST,ASC Sales SUMMARY DAILY v1_1
+2026-12-08,ASC: STUDIO CHERIE,,,,,,,0,0.0,SAR,2026-12-09 15:40 JST,ASC Sales SUMMARY DAILY v1_1
+2026-12-08,ASC: Honne: Text Message Decoder,,,,,,,1,0.0, ,2026-12-09 15:40 JST,ASC Sales SUMMARY DAILY v1_1

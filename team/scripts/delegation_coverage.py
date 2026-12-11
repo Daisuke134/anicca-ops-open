@@ -33,7 +33,10 @@ from pathlib import Path
 
 JST = dt.timezone(dt.timedelta(hours=9))
 FRESH_MIN = 30
-TASK_ID_RE = re.compile(r"\b(T\d{4}-[0-9A-Z][0-9A-Za-z-]*)\b")
+# Task ids use a 4-digit date code (T1203-...) or, since 2026-12-11, a 6-digit
+# one (T261211-...). The old `T\d{4}-` silently missed every 6-digit id, so a
+# box-loop task was invisible to every metric built on it.
+TASK_ID_RE = re.compile(r"\b(T\d{4,6}-[0-9A-Z][0-9A-Za-z-]*)\b")
 LINE_RE = re.compile(r"^-\s+\[([ xX~!])\]\s+(.*)$")
 # A task or heading a writer emitted as one string with a literal two-character
 # "\n" instead of a real line break. Every inbox reader anchors ^ at a real line
@@ -138,6 +141,49 @@ def load_activity_times(text: str) -> dict[str, dt.datetime]:
     return latest
 
 
+BOX_LOOP_ACTOR_RE = re.compile(r"\(box loop\)", re.I)
+
+
+def box_loop_starts(text: str) -> dict[str, dt.datetime]:
+    """Latest START timestamp per task id written by a `(box loop)` actor.
+
+    T261211-1835: the box loop STARTed/DONE a task every ~10 min, yet
+    in_progress_real stayed 0. Counting the loop's own START within FRESH_MIN as
+    in-progress makes the metric follow the loop even before/without the inbox
+    claim line landing.
+    """
+    out: dict[str, dt.datetime] = {}
+    for raw in text.splitlines():
+        m = ACT_RE.match(raw)
+        if not m or not BOX_LOOP_ACTOR_RE.search(m.group(2)):
+            continue
+        if m.group(3).strip().upper() != "START":
+            continue
+        ts = parse_ts(stamp_text(m.group(1)) or "")
+        if not ts:
+            continue
+        for tid in TASK_ID_RE.findall(m.group(4)):
+            if tid not in out or ts > out[tid]:
+                out[tid] = ts
+    return out
+
+
+def load_done_times(text: str) -> dict[str, dt.datetime]:
+    """Latest DONE timestamp per task id (used to release a finished stale claim)."""
+    latest: dict[str, dt.datetime] = {}
+    for raw in text.splitlines():
+        m = ACT_RE.match(raw)
+        if not m or m.group(3).strip().upper() != "DONE":
+            continue
+        ts = parse_ts(stamp_text(m.group(1)) or "")
+        if not ts:
+            continue
+        for tid in TASK_ID_RE.findall(m.group(4) + " " + m.group(2)):
+            if tid not in latest or ts > latest[tid]:
+                latest[tid] = ts
+    return latest
+
+
 def iter_open_tasks(inbox_text: str, worker: str) -> list[dict]:
     out = []
     for raw in normalize_inbox_text(inbox_text).splitlines():
@@ -221,9 +267,11 @@ def dedupe(rows: list[dict], closed: set[str]) -> list[dict]:
 def compute(root: Path, now: dt.datetime | None = None, *, inbox_texts: dict[str, str] | None = None) -> dict:
     now = now or dt.datetime.now(JST)
     activity = {}
+    act_text = ""
     act = root / "team" / "ACTIVITY.md"
     if act.exists():
-        activity = load_activity_times(act.read_text())
+        act_text = act.read_text()
+        activity = load_activity_times(act_text)
     rows = []
     closed: set[str] = set()
     waiting = 0
@@ -240,6 +288,16 @@ def compute(root: Path, now: dt.datetime | None = None, *, inbox_texts: dict[str
                        for line in normalize_inbox_text(text).splitlines())
         rows.extend(iter_open_tasks(text, worker))
         closed |= closed_ids_in(text)
+    # A fresh `(box loop)` START is in-progress proof even when its claim line has
+    # not landed (or the claimed id is unseen in any inbox). Count it.
+    known_ids = {t["id"] for t in rows if t["id"]}
+    for tid, ts in box_loop_starts(act_text).items():
+        if tid in known_ids or tid in closed:
+            continue
+        if now - ts <= dt.timedelta(minutes=FRESH_MIN):
+            rows.append({"id": tid, "worker": "box-loop", "status": "claimed",
+                         "claim_ts": ts, "has_owner_handle": True, "box_loop": True})
+            known_ids.add(tid)
     raw_n = len(rows)
     for t in rows:
         t["bucket"] = classify(t, activity, now)
@@ -301,12 +359,66 @@ def as_score_metric(d: dict) -> dict:
     }
 
 
+def release_stale_claims(root: Path, now: dt.datetime, ids: set[str] | None = None,
+                         *, min_age_h: int = 24) -> list[str]:
+    """Retire a `[~]` claim whose task already has a DONE in ACTIVITY after the claim.
+
+    Status-only, idempotent, never deletes a line: `[~]` -> `[x]` plus a dated
+    RELEASED note naming the DONE evidence. A claim with no later DONE (real
+    in-progress or genuinely stuck work) is left untouched, so the gate is not
+    weakened. `ids` scopes the release to the named task ids.
+    """
+    act = root / "team" / "ACTIVITY.md"
+    if not act.exists():
+        return []
+    done = load_done_times(act.read_text(encoding="utf-8", errors="replace"))
+    written: list[str] = []
+    for name in LIVE_INBOXES:
+        path = root / "team" / "inbox" / name
+        if not path.exists():
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        out_lines: list[str] = []
+        changed = False
+        for raw in text.splitlines():
+            m = LINE_RE.match(raw)
+            if m and m.group(1) == "~":
+                tid_m = TASK_ID_RE.search(m.group(2))
+                claim = CLAIM_TS_RE.search(m.group(2))
+                tid = tid_m.group(1) if tid_m else None
+                if tid and claim and (ids is None or tid in ids):
+                    claim_ts = parse_ts(stamp_text(claim.group(1)) or "")
+                    done_ts = done.get(tid)
+                    if (claim_ts and done_ts and done_ts >= claim_ts
+                            and now - claim_ts >= dt.timedelta(hours=min_age_h)):
+                        note = (f" — RELEASED {now.strftime('%Y-%m-%d %H:%M')} JST: "
+                                f"stale claim (claimed {claim_ts.strftime('%Y-%m-%d %H:%M')} JST); "
+                                f"already DONE {done_ts.strftime('%Y-%m-%d %H:%M')} JST in team/ACTIVITY.md")
+                        out_lines.append(re.sub(r"^-\s+\[~\]", "- [x]", raw) + note)
+                        written.append(f"{name}: {tid} released")
+                        changed = True
+                        continue
+            out_lines.append(raw)
+        if changed:
+            path.write_text("\n".join(out_lines) + ("\n" if text.endswith("\n") else ""), encoding="utf-8")
+    return written
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", default=None)
     ap.add_argument("--root", default=None)
+    ap.add_argument("--release-stale", default="",
+                    help="retire a stale [~] claim for this TASK_ID whose task already has a DONE in ACTIVITY")
     args = ap.parse_args(argv)
     root = Path(args.root) if args.root else root_from()
+    if args.release_stale:
+        written = release_stale_claims(root, dt.datetime.now(JST), {args.release_stale})
+        for w in written:
+            print(f"RELEASED {w}")
+        if not written:
+            print(f"no stale finished claim found for {args.release_stale}")
+        return 0
     d = compute(root)
     text = json.dumps(d, ensure_ascii=False, indent=2)
     out = Path(args.out) if args.out else root / "team" / "benchmark" / "delegation-coverage.json"

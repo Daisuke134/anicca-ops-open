@@ -328,3 +328,13 @@ Do not post, reply or quote about the backend layer until it launches: no model,
 - Release day post: "After N days in review, Anicca 1.12.0 is live on the App Store." + 7-25s video, only once the store shows it (@MartinTale, @FieldAccessCo).
 - Comedy: 60-71s act clip, line 1 = the setup (@JiaoyingSummers, @jeffdunham).
 
+## 2026-12-08 AM rule update (2+ sources agree; marketing/X-GROWTH-SOURCES.md R133-R137, O36; X-LIVE-TACTICS 2026-12-08 07:2x)
+- EN app originals open with the origin line "Most of us ... and never ..., so I built an app that ..." + 15-25s product video (5 of 8 biggest EN app rows: R133 69,302 views, R134 164,757, R135, R136; own O36 scene-line EN app posts 20-27 views in-window).
+- US windows for EN originals (14 BIGGEST rows): 01:00-07:30 JST (11:00-17:30 ET) primary, 19:45-22:45 JST secondary. Supersedes the 12-07 evening windows.
+- Connect identity line describes the new app, never the old lock-screen line.
+- Comedy: 60-70s act clip, line 1 = best spoken line in quotes or the setup (R131, R137); EN clips at 05:00 JST.
+## 2026-12-11 evening rule update (2+ sources agree; marketing/X-GROWTH-SOURCES.md R138-R141, J45, O37)
+- Comedy show countdown: 3 days and 1 day before a live, post a real stage clip (60-90s) or a real still with line 1 = countdown + date, then show name and start time. Follows @TheComedyStore https://x.com/TheComedyStore/status/2128580036131225847 (627,321 views, 87s), @dorayuta1998 https://x.com/dorayuta1998/status/2130245635869929695 (2,132 views from 2,050), @yukainamitame https://x.com/yukainamitame/status/2130583313509470532 (833 views, 「３日後！」). No hashtags, no organization names.
+- EN app origin line now has 9 winners (R133-R136, R139, @GearlessJoooe, @uxbykai): when the clip is 15s+, add one line "<N> seconds on how it works:" (R139 @amitkushh).
+- EN update post: "Just shipped: <one thing you can now do> in <app> on iPhone." + 2-3 plain lines + 12-15s real screen video, US window (R141 @sharedotxyz 1,690 views, @heyadeel 561).
+- Volume floor holds even on quiet days: O37 shows 6 originals + 66 replies in 24h and followers -25 in 3.5 days; the 12/08 level was 16 originals + 296 replies.

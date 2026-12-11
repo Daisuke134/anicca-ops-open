@@ -4,7 +4,7 @@
 Turns the weekly AI-answer citation check into one repeatable command instead of
 a hand-counted markdown file. It runs the fixed, unguided prompt set (brand name
 NOT in the query) through the real engine on the box (``agy`` = Gemini 4 Neon on
-the Antigravity OAuth login, RULE SUBSCRIPTION-FIRST), N repetitions per query,
+the configured Antigravity OAuth route), N repetitions per query,
 and writes both a machine-readable JSON and the human ``team/metrics/aio-geo-checks/<date>.md``
 in the shape ``measurement_loop_fetch.geo_citation()`` parses.
 
@@ -79,7 +79,7 @@ def run_engine(query: str, timeout: int) -> str:
         return ""
 
 
-def run_all(reps: int, timeout: int, out_dir: Path) -> dict[str, list[str]]:
+def run_all(reps: int, timeout: int, out_dir: Path, workers: int = 1) -> dict[str, list[str]]:
     jobs = [(qid, i, qtext) for qid, qtext in QUERIES for i in range(1, reps + 1)]
     out_dir.mkdir(parents=True, exist_ok=True)
     answers: dict[str, list[str]] = {qid: [] for qid, _ in QUERIES}
@@ -90,9 +90,16 @@ def run_all(reps: int, timeout: int, out_dir: Path) -> dict[str, list[str]]:
         (out_dir / f"{qid}-{i}.out").write_text(text, encoding="utf-8")
         return qid, i, text
 
-    with ThreadPoolExecutor(max_workers=min(len(jobs), 9)) as ex:
-        for qid, i, text in ex.map(do, jobs):
+    # agy (Antigravity OAuth) returns empty answers on concurrent calls, so the
+    # default is strictly serial. `--workers N` is opt-in only.
+    if workers <= 1:
+        for job in jobs:
+            qid, _i, text = do(job)
             answers[qid].append(text)
+    else:
+        with ThreadPoolExecutor(max_workers=min(len(jobs), workers)) as ex:
+            for qid, i, text in ex.map(do, jobs):
+                answers[qid].append(text)
     return answers
 
 
@@ -112,6 +119,7 @@ def summarise(answers: dict[str, list[str]]) -> dict:
     comp_counter: dict[str, int] = {}
     for qid, texts in answers.items():
         q_mention = q_cited = 0
+        q_comp: dict[str, int] = {}
         for t in texts:
             c = count(t)
             total += 1
@@ -124,10 +132,12 @@ def summarise(answers: dict[str, list[str]]) -> dict:
                 q_mention += 1
             for comp in c["competitors"]:
                 comp_counter[comp] = comp_counter.get(comp, 0) + 1
+                q_comp[comp] = q_comp.get(comp, 0) + 1
         per_q[qid] = {
             "n": len(texts),
             "mention": q_mention,
             "cited": q_cited,
+            "competitors": dict(sorted(q_comp.items(), key=lambda kv: -kv[1])),
         }
     return {
         "answers_total": total,
@@ -180,6 +190,19 @@ def render_md(date: str, summary: dict, engine_note: str) -> str:
     ]
     for comp, n in summary["competitors"].items():
         lines.append(f"| {comp} | {n} |")
+    # "Where competitors are cited and we are not" — generated from the measured
+    # per-query data so a re-run cannot drop it.
+    gaps = [(qid, v) for qid, v in summary["per_query"].items()
+            if v["n"] and v["mention"] == 0]
+    lines += ["", "## Where competitors are cited and we are not", ""]
+    if not gaps:
+        lines.append("Anicca was mentioned in every query this run — no measured gap.")
+    else:
+        lines.append("Queries where Anicca is mentioned 0 times, and who is cited instead:")
+        lines.append("")
+        for qid, v in gaps:
+            top = ", ".join(list(v.get("competitors", {}).keys())[:8]) or "(no listed competitor)"
+            lines.append(f"- **{qid}** 0/{v['n']} — cited instead: {top}.")
     return "\n".join(lines) + "\n"
 
 
@@ -215,28 +238,35 @@ def main() -> int:
     ap.add_argument("--run", action="store_true", help="run the real engine")
     ap.add_argument("--from-dir", help="re-summarise saved <qid>-<n>.out files")
     ap.add_argument("--reps", type=int, default=3)
+    ap.add_argument("--workers", type=int, default=1, help="parallel agy calls (default 1 = serial; agy returns empty on concurrency)")
     ap.add_argument("--timeout", type=int, default=240)
     ap.add_argument("--date", default=dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d"))
     ap.add_argument("--engine-note", default=(
-        "**Measured engine:** Gemini 4 Neon via `agy` on the box's Antigravity OAuth login "
-        "(RULE SUBSCRIPTION-FIRST; no pay-per-token key). ChatGPT/Claude/Perplexity were not "
-        "run on this box (no usable login/key), so this is a PARTIAL 1-engine measurement."))
+        "**Measured engine:** Gemini 4 Neon via `agy` on the box's Antigravity OAuth route. "
+        "This describes the route used for this measurement, not a blanket company-key restriction. "
+        "ChatGPT/Claude/Perplexity were not run on this box (no usable login/key), so this is a PARTIAL 1-engine measurement."))
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
 
     if a.selftest:
         return selftest()
 
-    if a.from_dir:
+    if a.run:
+        # --run wins over --from-dir: never let a stale/empty dir silently
+        # replace a real engine run and zero out today's measurement.
+        tmp = Path(a.from_dir) if a.from_dir else Path(os.environ.get("TMPDIR", "/tmp")) / "cc-geo-1208"
+        answers = run_all(a.reps, a.timeout, tmp, a.workers)
+    elif a.from_dir:
         answers = load_dir(Path(a.from_dir))
         tmp = Path(a.from_dir)
-    elif a.run:
-        tmp = Path(a.from_dir) if a.from_dir else Path(os.environ.get("TMPDIR", "/tmp")) / "cc-geo-1208"
-        answers = run_all(a.reps, a.timeout, tmp)
     else:
         ap.error("pass --run, --from-dir or --selftest")
 
     summary = summarise(answers)
+    if a.run and not any(v.strip() for vs in answers.values() for v in vs):
+        print("REFUSING to overwrite a real check with all-empty engine answers "
+              "(agy returns empty on concurrency; rerun serial).", file=sys.stderr)
+        return 4
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / f"{a.date}.md").write_text(render_md(a.date, summary, a.engine_note), encoding="utf-8")
     (OUT_DIR / f"{a.date}.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

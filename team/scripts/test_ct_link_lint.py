@@ -23,9 +23,22 @@ def test_go_link_without_ct_flagged():
     assert lint("Install https://aniccaai.com/go/anicca") == ["missing-ct"]
 
 
-def test_go_link_with_bad_ct_flagged():
-    assert lint("Install https://aniccaai.com/go/anicca?ct=BAD_CT") == ["bad-ct"]
+def test_go_link_with_placeholder_ct_flagged():
     assert lint("Install https://aniccaai.com/go/anicca?ct=abc") == ["bad-ct"]
+    assert lint("Install https://aniccaai.com/go/anicca?ct=test") == ["bad-ct"]
+
+
+def test_go_link_with_invalid_ct_flagged():
+    # Characters the live handler refuses (it would rewrite these to web_direct).
+    assert lint("Install https://aniccaai.com/go/anicca?ct=BAD%3CCT") == ["bad-ct"]
+    assert lint("Install https://aniccaai.com/go/anicca?ct=" + "a" * 65) == ["bad-ct"]
+
+
+def test_handler_preserved_bio_ct_passes():
+    # Real published bio ct slugs use '_' and '.', which the /go handler keeps.
+    assert lint("https://aniccaai.com/go/anicca?ct=tiktok_anicca_buddha_bio") == []
+    assert lint("https://aniccaai.com/go/anicca?ct=instagram_anicca.en_bio") == []
+    assert lint("https://aniccaai.com/go/anicca?ct=mastodon_anicca_affirm_bio") == []
 
 
 def test_valid_go_link_passes():

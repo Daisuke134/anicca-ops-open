@@ -237,3 +237,35 @@ def test_append_only_conflict_still_resolves_without_retry(tmp_path):
     text = (repo / DOC).read_text()
     assert "engine appended" in text and "other appended" in text
     assert "append-only conflicts resolved" in notes
+
+
+def test_guard_and_collect_preserves_crlf_patch_for_git_apply(tmp_path):
+    """Regression (T1209-1156-GM-PRO): REVENUE-BY-SOURCE.csv uses CRLF. Capturing
+    `git diff --cached --binary` with `text=True` stripped `\\r`, so `git apply --3way`
+    failed with no conflicts to settle. `guard_and_collect` must preserve raw CRLF."""
+    repo = _init(tmp_path)
+    csv_path = repo / "team/finance/REVENUE-BY-SOURCE.csv"
+    csv_path.parent.mkdir(parents=True, exist_ok=True)
+    csv_path.write_bytes(b"date,platform,amount\r\n2026-11-01,Coconala,5000\r\n")
+    _commit(repo, "add crlf csv")
+
+    csv_path.write_bytes(
+        b"date,platform,amount\r\n2026-11-01,Coconala,5000\r\n2026-11-30,CrowdWorks,689\r\n"
+    )
+    deliv = repo / DELIVERABLE
+    deliv.parent.mkdir(parents=True, exist_ok=True)
+    deliv.write_text("# Deliverable\n\nUpdated CRLF ledger.\n\nProof: ok\n")
+
+    patch = A.guard_and_collect(repo, DELIVERABLE, "ok")
+    assert "\r\n" in patch
+
+    pf = tmp_path / "crlf.patch"
+    with pf.open("w", encoding="utf-8", errors="surrogateescape", newline="") as f:
+        f.write(patch)
+
+    _git(repo, "reset", "-q", "--hard", "HEAD")
+    _git(repo, "clean", "-qfd")
+
+    ok, err, _ = A.apply_engine_patch(repo, pf, DELIVERABLE)
+    assert ok, err
+    assert b"2026-11-30,CrowdWorks,689\r\n" in csv_path.read_bytes()

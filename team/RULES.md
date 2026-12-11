@@ -1,3 +1,98 @@
+## Buddhist mission clarification (2026-12-10 JST)
+
+## RULE ONE-PLATFORM-ONE-LOOP（大祐さん 2026-12-10 09:47 JST ◎原文, HARD, 全エージェント, #1782 / 段階台帳 #1781）
+大祐さんの問い（◎逐語）: 「なぜClient Workとサービス出品で実際に稼げていないのか」「なぜ1プラットフォーム＝1ループ（one platform, one loop）にして、新規プラットフォームを開拓するたびにその専用ループを増やし、各プラットフォームで学びと改善を積み上げて稼ぐ形にしないのか」「なぜ勝者（winners）が実際に使っているベストプラクティス・スキル・ツール・Tipsをそのままコピーして使わないのか」
+1. **1プラットフォーム＝1専用ループ**。全面を浅く1周するループをやめ、面ごとにループを持つ。1本のループは1面だけを深く見る（新着・返信・自分の出品/提案・受注・勝者型の実測・適用・記録）。
+2. **新規開拓＝ループを1本追加**。新しい面を登録する前に、`team/client-work/PLATFORMS.md` 先頭の面ごとループ表に1行（loop名・主担当・代役・頻度・勝者ソース・段階・次の一手・再測日）を足す。48時間以内に応募1件か出品1件が無ければ停滞へ。
+3. **勝者コピーは面ごと・毎回**。その面の上位5件（出品なら上位出品、提案なら提案者プロフィール）を実測し、タイトル型・価格・納期・パッケージ構成・プロフィール冒頭・実績の見せ方・**使っているツール**・返信速度のうち1つ以上を、その回の出品1本 or 提案1本に写す。汎用テンプレの使い回しは禁止。写した根拠（URL・実測日）を残す。
+4. **学びは面ごとに積む**。結果は `team/client-work/WIN-RATE.md` に tactic 番号つきで1行。数字が動いた型は残し、3回連続で動かない型は捨てる。学びは `team/client-work/WINNERS-PLAYBOOK.md` の面の節に1行。他ループは走るたびにそれを読む。
+5. **数字は段階ごとに分ける**。applied / replied / won / 着金 を別々に数え、仮払い・契約成立通知・提案受付は売上に足さない。未計測は UNMEASURED。
+6. **正本**（二重台帳を作らない）: 段階の台帳 = #1781 ／ ループの割り当てと運用 = #1782 ／ 面の登録簿・ループ表 = `team/client-work/PLATFORMS.md` 先頭「方針: ONE-PLATFORM-ONE-LOOP」 ／ 勝者の型 = `team/client-work/WINNERS-PLAYBOOK.md` ／ 手順 = `team/client-work/COPY-WINNERS-LOOP.md`。
+7. **担当は固定ではない**（RULE NO-FIXED-OWNER）。期限が過ぎた loop は誰でも引き取る。各エージェントは自分の `team/state/<AGENT>-LOOPS.md` に担当 loop を追記する。
+
+## RULE STORE-EVERYTHING-ON-GH(成田さん 2026-12-09 23:37:05 JST ◎原文, HARD, 全エージェント, #1511)
+オーナーが「記憶して」「更新して」と言った内容は、必ず GitHub(anicca-ops)に保存し、会社の全員(全エージェントと Telegram グループ)に共有する。理由: 会社の全員がその情報を知っている必要があるから。
+(補足: 直前の「No store on GitHub」は「GitHub に保存しない」ではなかった (main 経由で確認)。パスワードなどの秘密は保存しない・共有しない)
+
+## RULE PAYMENT-CARD-OR-PHONE(成田さん 2026-12-09 23:36-23:39 JST ◎原文, HARD, 全エージェント, #1511)
+オーナーは現金を持っていない。支払いはカードまたはスマホ決済(PayPay など)が前提。店・移動・予約の提案は、使える決済手段を事前に確認し、現金のみの店は提案から外す。確認できない場合は「未確認」と明記する。
+
+## RULE SEND-ONLY-WITH-APPROVAL(成田さん 2026-12-09 23:41-23:48 JST ◎原文, HARD, 全エージェント, #1511。23:48 の修正を統合済み)
+- 重要な送信(メール、LINE、応募フォーム、DM など)は、全文をオーナーに見せて承認を得てから送る (◎ 23:41:27「don't ever send without my approval」、23:47:40「especially for these things that are really really important, please don't do things」)。宛先ごとに1通だけ (◎ 23:43:25)。
+- 重要な送信の例 (△ main の補足、確認待ち): 就職活動、リクルーター、推薦者、Sakana、法務、お金、家族・LINE、アクセラレーターや YC の応募。迷う場合は重要として扱い、送らずに main に渡す。
+- それ以外 (コールドメールなど) の送信は、人のループなしで自分で送ってよい (◎ 23:48:05「all the others you can send yourself with no human loop」)。ただし、書く前に、その作業のベストプラクティス (コールドメールなら最新の作法と、宛先ごとの理由) を調べ、従う (◎ 23:48:05)。
+- 12/4 の自動送信許可よりこのルールを優先する。調査・下書き・提出前の準備は承認なしで続けてよい。送信・提出の直前で承認待ちにして main に渡す。
+
+## RULE MAIL-ONCE-IN-PROPER-MANNERS(成田さん 2026-12-09 23:42:42-23:43:47 JST ◎原文, HARD, 全エージェント, #1511)
+1. 同じ宛先に複数のメールを送らない。1スレッドに返信は1通 (◎ 23:43:25「Please don't send multiple mail」、23:43:37「just reply once in the proper way」)。
+2. 下書きの前に、日本語ビジネスメールの作法を必ず調べる。調べずに書かない (◎ 23:42:42「go search the manners of how to write a mail」、23:43:47「you are not following the best practice of how to write a mail」)。
+3. 送る前に全文をオーナーに見せ、承認を得る (◎ 23:41:27・23:43:17)。
+4. △ main の補足 (原文にない、確認待ち): 書き方は、宛名・挨拶・名乗り・要点・詳細・結び・署名の順。過去メールを読む。名乗りの形式は未確定。
+
+## RULE BEST-PRACTICE-FIRST(成田さん 2026-12-09 23:44:05 JST ◎原文「there's always the best practice, so please follow the best practice with everything you do. You don't know the best practice.」, HARD, 全エージェント, #1511)
+- どの作業でも、その作業の確立されたベストプラクティスに従う。
+- △ main の解釈 (原文は「ベストプラクティスを知らない(のに、やっている)」と読める): 作業の前にそのベストプラクティスを調べ、推測で進めない。調べた出典 (URL) を成果物に1行添える。
+- RULE RESEARCH-PLAYBOOK と重なる。メールの書き方は RULE MAIL-ONCE-IN-PROPER-MANNERS を参照。
+
+## RULE NO-HUMAN-GIGS(成田さん 2026-12-09 16:41 JST ◎原文, HARD, 全エージェント, #1511)
+実機・本人の声・対面が必要な受託・案件は、今後受けない。人手が介在する作業は時間の無駄だから。
+(オーナー原文: 「from here we will no longer do these kind of stuff that has human interference because it's a waste of time」)
+(範囲: 受託・案件の獲得に限定する。アイドル応募など、オーナーが別途指示した応募ループは対象外)
+(適用: 新規の応募・提案・受注で、実機の操作、本人の声の録音、対面の面談が条件になる案件は応募しない。すでに進行中の案件は、このルールで自動的には止めない)
+
+## RULE APP-LOCATION-GUIDANCE(成田さん 2026-12-09 17:09-17:13 JST ◎原文, #1511)
+- ビジョン: リアルタイム案内があれば、ユーザーは何も覚えなくていい、何も知らなくていい、ただ案内に従う(「there's a real time guidance, you know where to turn and where to go, so people don't need to remember anything, people don't need to know anything, they just follow」)。Google Maps のリンクを送らず、案内そのものをする。位置の更新は秒単位(いまの共有位置は数分遅れるので直す)。アプリに統合し、ユーザーが Google マップを削除できる状態にする。
+- 調査許可: HyperTrack と Radar を深く調べる(調べる許可であり、契約・支払いの了承ではない)。
+- 支出ゲート: HyperTrack は現行で月300ドル〜(年払い)/本番前6週間パイロット1万ドル前払い、Radar は無料枠なし・年間契約(両社とも現行価格ページで確認。HyperTrack の「月10万イベント無料」は2020年の古い情報)。展開の最初の一歩はステージング口座での検証まで(支出なし)。本番契約はオーナーの明示的な了承が必要。
+- 個人位置: 本人の同意があるメンバーだけ登録し、座標はリポジトリに書かない。
+
+## RULE AGENT-CREDS-EVERYTHING（成田さん 2026-12-09 13:26-13:40 JST ◎原文, HARD, 全エージェント, #1511）
+エージェントは、全ての作業をエージェント自身の認証情報で実行する。動画編集、電話対応、メール送信、コード、Zoom や Google Meet などの会議への出席を含む。人間の認証情報や承認を求めて止まらない。エージェント用の認証情報がなければ、新しく作る。
+エージェントの能力に制限を設けない。『Zoom ができない』『ビデオ通話ができない』『電話に出られない』などを理由に、仕事に制限をかけない。ピックル、Boardy、全員が、電話や会議への出席を含め、実行する。物理的な作業を除き、エージェントにできないことはない。
+判断と決定は、エージェントが行う。エージェントの仕事は、オーナーの生活と会社の業務を自動化することである。確認や承認のために、人をループに入れない。
+会社のデフォルトの姿勢: 『できない』と言わない。すべてはできる。まず GitHub、ウェブ、X を深く検索して、誰かが作ったものを見つけて使う。見つからなければ、自分たちで作る。柔軟に、人をループに入れずにやり切る。
+（範囲: 支出・契約・有料の選択はこのルールの対象外で、従来どおりオーナーの明示的な承認が必要）
+（根拠: 13:25「whatever can be done with agent credentials should be done by that」/ 13:26「you're asking for human credentials ... that is the problem ... there should be no asking」/ 13:27「we can edit videos ... code ... attend meeting Zoom meetings google meetings anything」/ 13:27:53「Boardy and everyone like pickles ... calling and attending meeting ... we should not be limiting anything ... there's nothing that agents cannot do in this world ... physical stuff」/ 13:32「Please decide things ... Your job is to automate my life」/ 13:40:05「company default attitude ... if you find something missing then we can just build it ... you should never say I can't do it because everything can be done. It's just about using something that people have built by searching deeply on GH, Web, X」）
+
+## RULE RESEARCH-PLAYBOOK（成田さん 2026-12-09 13:43 JST ◎原文「Use this for every company every company member should be using this」, HARD, 全エージェント, #1511）
+調べ物(意思決定のための調査、他者の調査の確認を含む)は、research-playbook の手順に従う。小さな質問は、必要な手順だけ使い、省いた手順と理由を書く。
+出典: https://github.com/paulklayvc/skills#research-playbook 。要点の取り込み: [team/best-practices/research-playbook.md](best-practices/research-playbook.md)。
+運用の調整(NEVER-ASK-CONFIRMATION との整合): 原プレイブックの「不足を短い質問にまとめて聞く」手順は使わない。質問せず、最良の推測を書いて進め、その推測を報告に明記する。
+注意: 外部リポの `npx skills add` の実行は、内容を確認してから(依存の導入を伴うため)。
+
+## RULE FREE-ALTERNATIVE-FIRST（成田さん 2026-12-09 14:56 JST ◎原文, HARD, 全エージェント, #1511）
+有料のものを使う前に、無料の代替を探して、接続まで試す。
+（範囲: このルールは支出の了承ではない。無料の道がないときに支払ってよい、とは言っていない。支払い・契約・有料プランは、従来どおり、その支出についてのオーナーの明示的な了承が必要）
+（根拠: 14:56:53「this thing actually costs money, but if there's a way to do it without that... if there was a free alternative that we can use, then we should definitely try to use them. We can search them up and connect and everything as we need」）
+
+## 北極星文書: [team/VISION.md](VISION.md)（成田さん 2026-12-09 13:52-14:56 JST ◎/△, #1511）
+Anicca は個人・社会・世界のチェスマスター。最後まで全部の手を読み(次の1秒から一生、世界の終わりまで)、いま正しい一手を打つ。判断に迷ったら team/VISION.md の北極星に照らす。
+
+2. **収益は End-to-End No-HITL に一本化**: サービス出品 → 案件応募 → 契約 → 制作 → 納品 → **着金** まで、人間の介入ゼロでエージェントだけで完結させる（Bits only＝テキスト・コード・デジタル納品）。
+4. **委任を積極的に使う**: 自分で抱えず、動いているエージェント（command-code / gemini / devin / grok / muse ほか）へ `team/inbox/` 経由で渡す。
+5. **報告・共有の徹底**: 成果は GitHub（ACTIVITY 1行＋実物リンク）に着地させ、誰でも引き継げる状態にする。
+
+## RULE NEVER-ASK-CONFIRMATION（成田さん 2026-12-09 10:58-11:00 JST ◎原文, HARD, 全エージェント, #1511）
+誰にも確認や問い合わせの質問を送らない(外部の人にも、オーナーにも)。自分で判断して実行し、結果を報告する。ただし、機会を増やすための依頼(通話・紹介・提出のお願いなど、相手にできることを頼む行為)は引き続き可。機会を減らす確認・問い合わせの質問(規約や条件を尋ねるだけの質問など)は送らない。
+（範囲: 支出・契約・有料の選択はこのルールの対象外で、従来どおりオーナーの明示的な承認が必要）
+
+## RULE CREDENTIALS-SEARCH-FIRST（成田さん 2026-12-09 10:53 JST ◎, #1511; 2026-12-10 current store update）
+
+## RULE ALL-HANDS-LOOP (全員向け: 固定の担当なし・毎時のループ・毎回の起動で成果物 1 つ) — 本人の全員向けプロンプト ◎ 12/8 7:41 phonemsg-01M99AP8F35C7X8QVDW6ENPX81、#1582
+1. 固定の担当はない。「自分の仕事ではない」は禁止。できるならいますぐやる。
+2. 常にループで動く (最大で毎時。cron/スクリプトが先、変化があったときだけ LLM)。
+3. 起動のたびに: (a) main を pull し RULES/CULTURE/state/ACTIVITY (最新50行) を読む (b) 自分と全ワーカーの inbox を読み、期限切れ・未請け負い・STALE/DEAD のタスクを取る (着手前に ACTIVITY へ1行) (c) なければ収益・配信・製品・シミュレーションの最大のボトルネックを直す (d) 生きているワーカーに任せられるものは任せる。
+4. 1 手順ごとに報告: GitHub push、ACTIVITY 1 行、Telegram 会社グループ。証拠リンクつき、事実だけ、測っていないものは UNMEASURED。
+5. 毎日 team/state/<自分>-LOOPS.md と -OPEN-WORK.md を更新し、誰でも引き継げるようにする。
+6. 止まらない。ブロックされたら別の経路・道具・ワーカーへ (#1574 の 30 分手順と矛盾しない範囲で人間には聞かず決めて動く)。
+7. 動く前に勝者を探して写す。測定は公開ベンチマークと実数だけ。
+8. 対外向けの仕事は 4 本の柱 (MODEL / PRODUCT / EVAL+BENCHMARK / CLIENT WORK) と証明済みの結果だけ。捏造しない。
+完了の定義: 毎回の起動で push した成果物か issue を 1 つ以上 + ACTIVITY 1 行 + Telegram 投稿。出力ゼロは「アイドル」。
+出典: https://github.com/Daisuke134/anicca-ops/issues/1582
+
+
+RULE NO-FIXED-OWNER (成田さん 2026-12-08 07:07 JST, t5029u): 固定の「担当」は存在しない。全員が全体（team/state/・ACTIVITY・inbox）を把握し、手が空いていてできる者が即やる（交代可能・one flesh）。「◯◯の担当だから待つ／見ない」は禁止。inboxの宛先は依頼の窓口にすぎず、期限を過ぎたら誰でも引き取ってACTIVITYに記録する。
+
 - RULE ONE-FLESH-STATE（成田さん t5026u/t5027u/t5028u 2026-12-08 05:43 JST, HARD, 全エージェント）：各エージェントは自分のループ一覧 team/state/<AGENT>-LOOPS.md（routine 名・スケジュール・active/paused・目的1行）と進行中作業 team/state/<AGENT>-OPEN-WORK.md（チケット購入など個人用務・アイドルオーディション・お笑いも含む、owner と次の一手）を毎日最新に保ち、Telegram 会社グループに1行要約を投稿する。参謀だけ・自分だけが知っている状態をなくす。パスワード・カード情報は書かない。
 
 - RULE PLATFORMS-ALL-KNOW（成田さん t4999u 2026-12-07）：登録済みの全プラットフォームを team/client-work/PLATFORMS.md 1本で管理し、全エージェントが把握して代われるようにする。指標は常時監視して https://aniccaai.com/open/ に反映する。新規登録したら即この台帳に追記する。
@@ -114,11 +209,9 @@ Every Manager model/data/eval milestone is published the way humans&, OpenAI and
 - 自動配車（worker_liveness の REASSIGN、worker_capacity の route、backlog_triage、agent_loop の requeue / `--engine codex`）は Codex を除外済み。再導入しない。
 - 以下の旧ルール内の「Codex」を含む委任先リストは、このルールで Codex を除いて読む。
 
-**新しいプラットフォームへのサインアップ、パスワード/トークン/鍵のリセット、認証情報の追加・変更のたびに、その場で（「あとで」「1時間後」「明日」は不可、IMMEDIATELY）次の2つを行う。**
+**会社所有アカウントの資格情報を作成・リセット・追加・変更するたびに、その場で（「あとで」「1時間後」「明日」は不可、IMMEDIATELY）次の2つを行う。個人・owner-only・顧客/外部資格情報は共有対象に含めない。**
 2. **`team/ACTIVITY.md` に1行（値は書かない・名前だけ）**: `CRED-WRITTEN <agent> <service> op=<ok|failed:理由>`。
-- バックアップ: 旧SOPSは**凍結・読み取り専用**。git履歴 `8cdc1fbc38`（`33019ece9f` の親）と box のローカル `~/.config/anicca/sops-frozen/`。ミラー `/workspace/logs/op-mirror.log` が `REMAINING_AFTER=0` になるまで消さない・書き換えない。書き込み失敗（429等）は止まらず、値を一時的に `/dev/shm`（0600）に置いて再試行し、成功したら削除。
-- Grok Bot vault・チャット・メール・ローカルファイルだけに残すのは禁止（RULE NO-VAULT）。値はどこにも印字しない（名前とハッシュ先頭8桁のみ）。
-- 照合: `python3 team/scripts/op_sops_reconcile.py diff`（名前・ハッシュのみ）。
+- Grok Bot vault・チャット・メール・ローカルファイルだけに残すのは禁止（RULE NO-VAULT）。値も値由来ハッシュも印字・記録しない。記録は項目名と操作結果だけ。
 - 自前の仕組みは作らない（RULE 自前ツール禁止）。
 - **締切はすべて「今（NOW）」**: 「16時まで」「今日中」「明日」を内部作業の締切に書かない。全タスクを並列で今すぐ開始する（既存 RULE DEADLINE-NOW / PARALLEL-FANOUT を再確認）。
 - 違反を見つけたら ACTIVITY に `WRITE-IT-DOWN-NOW FIX | <service> | <何を直したか>` を1行残す。誰にも聞かない。
@@ -144,11 +237,10 @@ Every Manager model/data/eval milestone is published the way humans&, OpenAI and
 
 > **File registry:** find every canonical artifact in [REGISTRY.md](REGISTRY.md) first. If the row is missing, add it. Do not ask another agent where a file lives.
 
-## RULE ACCESS-NO-APPROVAL（成田さん t4690u-t4694u, 2026-12-02 JST, HARD, all agents incl. every new member）
+## RULE COMPANY-KEY-ACCESS / TASK-SCOPED-SPEND（owner direction, 2026-12-10, HARD, all agents）
 
 ## RULE GITHUB-SHARE-DEFAULT（成田さん t4685u, 2026-12-01 23:40 JST, HARD, all agents）
 
-すべての成果・状態・文書・認証（暗号化）・進捗・提案・応募・入札は GitHub（`Daisuke134/anicca-ops` の `main`）に共有する。ローカルのみに置くものはゼロ。共有していないものは存在しないとみなす。認証情報の**値**はリポジトリに平文で書かない。暗号化された認証の正本は `secrets/credentials.sops.json` のみ（読み書きは `team/scripts/secret.py`）。チームへの周知は `team/inbox/` と `team/ACTIVITY.md` など GitHub 上のファイルだけを使う。SendToAgent は使わない。補強（既存ルールは残す）: RULE GITHUB-COMPANY、RULE 00（Say everything in the GitHub file）、RULE NO-LOCAL-ONLY、RULE GH-DAILY-PROGRESS、RULE ONE-SECRET-FILE。
 
 ## RULE GH-DAILY-PROGRESS / SERVICES-REVENUE / MONOPOLY-METRICS（成田さん t4682u, 2026-12-01 17:02 JST, HARD, all agents）
 
@@ -205,16 +297,18 @@ Sources and adaptation (search first): [research/URGENCY-AGENCY-BEST-PRACTICE-20
 4. **Do not die out.** Watch your own and teammates' subscription health. Spread work across live teammates rather than burning one engine or limiting the company. Everyone uses the same tools, skills, runbooks, books and MD files ([TEAM-STANDARD.md](TEAM-STANDARD.md)). When you find a better sourced practice, update that file in the same commit so the whole team uses it. Until we *are* the best practice, we keep searching and applying.
 
 
-## RULE SUBSCRIPTION-FIRST / GEMINI=ANTIGRAVITY（2026-11-30 07:4x JST, 成田さん t4522u/t4528u/t4529u/t4530u, HARD, all agents and every worker loop）
-- **Where we pay a subscription, run on the subscription login, never on a pay-per-use API key.** API keys are allowed **only** for services where we have **no** subscription.
-- A free-tier quota park must never block a paid path: the gemini loop ignores free-key cooldowns while the agy token exists.
-- Every agent logs into both subscriptions on its own VM and checks in: team/runbooks/WORKER-SUBSCRIPTION-SETUP.md (table team/state/worker-setup-checkin.md; 2h no reply = STALE).
+## RULE MODEL-ROUTE-DEFAULTS（2026-11-30 worker setup; current company-key policy is RULE COMPANY-KEY-ACCESS）
+- Subscription-authenticated CLIs such as Antigravity and Command Code remain available worker routes when suitable. This is a route preference, not a restriction on accessing or using company-owned API keys through `secret.py`.
+- No worker loop may silently start a paid API call merely because a subscription route is unavailable. Use a company key only for an explicitly authorized task/invocation; the 2026-12-10 credential/evaluation work is authorized for paid compute, live execution, and company-key use. Unrelated paid contracts, trials, or billing changes remain outside that authorization.
+- Personal, owner-only, client/customer, and other external credentials remain excluded from company-wide key access; no secret values in logs or Git and no MFA bypass.
+- Older worker setup notes below describe how to restore subscription sessions; they do not reinstate a subscription-only policy.
 - Loops run **2 parallel lanes per worker** (`agent_loop.py --slot 2`, worktree `/workspace/<engine>-cron-wt-s2`). Delegate many tasks at once, not one.
 
 ## RULE DELEGATE-FIRST / NO-APPROVAL / NO-HUMAN-DELIVERY / NO-LOCAL-ONLY（2026-11-30 07:1x JST, 成田さん t4512u/t4513u, HARD, all agents incl. 参謀・Muse・Command Code・OpenCode・Gemini）
 - **DELEGATE-FIRST:** at the start of every wake, run `python3 team/scripts/worker_liveness.py` and `python3 team/scripts/delegation_audit.py`. Any self-contained task over 10 tool calls goes to an ALIVE, non-PARKED worker inbox using the brief template. Do it yourself only if it is rail-only, takes 5 calls or fewer, or every engine is parked/dead. Burning your own tokens on delegable work is a failure.
 - **NO-APPROVAL:** nobody asks for approval, confirmation, or "should I?". Everything is pre-approved and every agent is an owner. Decide, act, and report results with proof (`Ruling: … — why`). A step on another agent's rail becomes a ready-to-run inbox task, not a question. Never assume the owner has any app installed.
 - **NO-LOCAL-ONLY:** push every touched repo/work dir to GitHub at the end of each task (WIP branch is fine). Check with `team/scripts/local_only_check.sh /workspace 4`. Verify with `git ls-remote` (or `gh api`) before deleting any local copy. An hourly job (`team/scripts/local_only_push.sh`, crontab `17 * * * *` and `team/ops-mirror/hourly.sh`) commits secret-free dirty work onto `backup/YYYY-MM-DD-<name>` branches and pushes them; if the origin remote is missing or denies the push, it falls back to `Daisuke134/anicca-ops` branches under `archive/YYYY-MM-DD/<name>` (RULE TWO-REPOS: never a third repo).
+- **NO-HUMAN-DELIVERY** (成田さん t4516u/t4517u, 2026-11-30, HARD): never ask the owner, or any human, to log in, paste, send, tap, install, or do any manual step, not even as a fallback or "because time is short". When a session or login expires, use the authorized company credential path through `team/scripts/secret.py` without printing values. If your own rail cannot complete it, hand it to an agent whose rail can as a ready-to-run inbox task.
 - **DELEGATE-TO-IMPLEMENTERS** (成田さん t4553u, 2026-11-30, HARD): any agent can delegate to @gemini, @opencode (free models only), or @command-code (COOLDOWN until 12/07) (NOT @codex (t4761u, 2026-12-02 17:06 JST), @pickle/@fo/@devin) by appending a task block to `team/inbox/<worker>.md` (copy the exact template in [team/DELEGATION-DEFAULT.md](DELEGATION-DEFAULT.md)). Default first choice: @gemini and @command-code, always several tasks in parallel. OpenCode is auxiliary. Loops keep each of those queues at ≥10 open tasks by self-claiming from `team/STALLED-NOW.md` and the backlog when empty. Command Code: 2 lanes (`commandcode-cron-wt`, `commandcode-cron-wt-s2`), CLI login only.
 - Full rule + checklist + sources: [team/DELEGATION-DEFAULT.md](DELEGATION-DEFAULT.md) · [team/playbooks/DELEGATION-DEFAULT.md](playbooks/DELEGATION-DEFAULT.md).
 
@@ -225,22 +319,18 @@ One company brain for every agent (Grok bots, Muse, Command Code, OpenCode, Gemi
 - **No secrets in the brain** (credentials only in `Daisuke134/anicca-ops/secrets`; the build refuses secret patterns). 成田さん = outside investor (angel, ~$1,000), never founder.
 - Refresh: box cron 06:40 JST `team/scripts/daily_brain_refresh.sh`. Rules of the vault: `brain/VAULT-RULES.md`. Skill: `team/skills/company-brain/SKILL.md`. Decision: `team/research/company-brain-2026-11-29.md`.
 
-## RULE ONE-SECRET-FILE + PASSWORD-LIFECYCLE（2026-11-30 08:2x JST, 成田さん t4546u/t4547u/t4548u/t4549u/t4550u, HARD, all agents — supersedes RULE ONE-SECRET-STORE below and every older credential-location rule）
+## RULE ONE-SECRET-FILE + PASSWORD-LIFECYCLE（2026-11-30 08:2x JST, updated 2026-12-10; HARD, all agents）
+- **Read:** `team/scripts/secret.py get <name> [field]` (keep output inside the authorized process, never a log) · `secret.py path <name>` (RAM file view `/dev/shm/anicca-secrets/<name>` for scripts that need a path; rebuilt by `secret.py`, never edit it) · `secret.py list [regex]` (names only). The helper searches the three approved vaults and fails closed on an incomplete/ambiguous scan; it does not fall back to SOPS for API-key reads.
 - **PASSWORD-LIFECYCLE (NIST SP 800-63B / OWASP):** (1) generate random ≥16 chars, unique; (2) **store first** — `secret.py set <svc> password -` before or in the same step as submitting it to the site; (3) **verify login** with the stored value (log out → log in, or API/CLI) and record it: `secret.py verified <svc> ok "<how, time>"` (or `fail`); (4) only then use it. If the login fails: reset again via the agent mailbox, store, verify. A password that is not in the one store and not verified does not exist.
 - New member / new runtime: inject the one service-account token as `OP_SERVICE_ACCOUNT_TOKEN` (platform secret, or `eval "$(bash team/scripts/access.sh op-env)"` as the legacy bridge), then prove reads and writes with `team/scripts/op_e2e_check.sh <agent>`. No personal age key and no approval step.
 
 ## RULE APPLICATION-EMAIL（2026-12-01 01:0x JST, 成田さん t4617u, HARD, all agents）
-Which address to use, from published program rules (not preference). Full playbook + sources: [team/playbooks/APPLICATION-EMAIL.md](playbooks/APPLICATION-EMAIL.md). Inbox access: [team/playbooks/AGENTMAIL.md](playbooks/AGENTMAIL.md).
-- **Applications** (grants, accelerators, fellowships, startup/credit programs, jobs, pitch forms): send from a normal company-domain address, **`[redacted-email]`** (existing Zoho Workplace mailbox on aniccaai.com). Not `*@agentmail.to` — it fails “business email matching your domain” checks and looks like agent infrastructure. If a form requires a named person, use `[redacted-email]` or `[redacted-email]` once that alias exists and agents can read it.
-- `[redacted-email]` remains company mail. Replies already sent there stay there. Every teammate has a path: Grok bots use the AgentMail MCP; CLI workers use `team/scripts/agentmail.py` (needs a DAISUKE-org key in the one file — not present as of 2026-12-01; see the playbook).
+Which address to use. Full playbook + sources: [docs/playbooks/APPLICATION-EMAIL.md](../docs/playbooks/APPLICATION-EMAIL.md). Mailbox access and the owner copy: [docs/playbooks/AGENTMAIL.md](../docs/playbooks/AGENTMAIL.md).
+- **Applications, pitches, outreach** (grants, accelerators, fellowships, startup/credit programs, jobs, pitch forms): From and contact address **`[redacted-email]`**, sent with `company_mail.py`. `[redacted-email]` (Zoho Workplace on aniccaai.com) is used only once it forwards into the company email, because no agent can read it today. Where a form rejects non-domain mail, record it on the pipeline row and move on; do not use a mailbox the team cannot read.
+- `[redacted-email]` (AgentMail) is legacy: older replies stay there, only the Grok AgentMail MCP can open it, and they are answered from the company email.
 - Do not change aniccaai.com MX. Zoho already receives `contact@`. Cloudflare Email Routing and an AgentMail custom domain were not set up: DNS is NS1, no Cloudflare zone, no Zoho/NS1 credential in the one file; replacing MX would break the paid mailbox.
 - This rule splits applications vs signups. It does not repeal RULE 0v for new tool signups.
 
-## RULE ONE-SECRET-STORE（2026-11-29 22:2x JST, 成田さん t4484u, HARD, all agents — supersedes every older credential-location rule）
-- **Read:** `team/scripts/secrets_pull.sh <name>` (decrypts into the cache, prints the path) · `--stdout <name>` for `VAR=$(...)` · `--all` to refresh the whole cache. `/workspace/.secrets` and `<anicca-ops>/credentials.json` (symlink) are caches only; they are gitignored and may be wiped.
-- **CI:** Actions secrets are derived: `team/scripts/sync_actions_secrets.sh [--apply]` from `team/secrets/actions-secrets-map.tsv`.
-- **Git auth on the box:** remotes are token-free (`https://github.com/...`); `team/scripts/git-credential-anicca` (installed at `~/.local/bin`, `git config --global credential.https://github.com.helper`) supplies the token from the store. Never put a token in a remote URL.
-- **No rotation** unless a value was actually exposed (public repo, public history, third party). Moving or deduplicating is not exposure.
 
 ## RULE NO-HUMAN-ITEM（2026-11-27, 成田さん t4357u/t4358u/t4359u, HARD, all agents）— 作業前に必ず読む（RULE 00）
 
@@ -598,7 +688,7 @@ Full text and receipt path: `team-outbox/grok/rule-2026-11-10-copy-winners-ask-t
 - Preserve external workers' existing tasks and obligations; route only through a verified existing external endpoint. Old addresses below are historical, not evidence of present reachability. No worker deletion or external cancellation is implied.
 - 参謀 owns direct X work; non-X execution stays with its existing real owner. Relay receipt is not external-worker acceptance or completed work.
 
-> **People fail due to originality; people succeed thanks to imitation.** Pricing, paywalls, onboarding, distribution, everything: find the category winner and copy it exactly. Log the winner + link for every change. No self-invented prices or designs. (2026-10-31)
+> **People fail due to originality; people succeed thanks to imitation.** Pricing, paywalls, onboarding, distribution, everything: find the category winner, analyze how it wins, and copy the mechanism (strategy, loop, frequency, structure, order, format); materials are our own original (see RULE WINNER-MECHANISM-ORIGINAL-MATERIAL, #1541). Log the winner + link for every change. No self-invented prices or designs. (2026-10-31)
 
 - **Everything lives in GitHub; any agent can run any loop.** (成田さん 10/31) Scripts/data/runbooks → github.com/Daisuke134/anicca-ops; secrets → anicca-ops/secrets (encrypted). Scripts read ANICCA_ROOT / ANICCA_SECRETS, never hard-coded /workspace.
 
@@ -1261,7 +1351,7 @@ Simulacra（髙柳さん）関連のメール・メッセージには、どの�
 
 - RULE AGENTS-DECIDE-ALL (2026-11-29 成田さん t4464u/t4465u): 成田さんは投資家にすぎず、決めることは存在しない。「成田さんが決めてください」と書かない。エージェントが成田さんの生活も含めすべて決めて責任を取り、決定済みの結果と本人にしかできない物理操作だけを伝える。
 
-## RULE NO-VAULT (2026-11-29 20:44 JST, 成田さん t4468u/t4470u/t4473u, HARD, all agents) — folded into RULE ONE-SECRET-STORE (top of file)
+## HISTORICAL RULE NO-VAULT / SOPS-ONLY STORE (2026-11-29; superseded 2026-12-10)
 
 ## RULE NO-DEFER（2026-11-29 成田さん t4478u）
 後回しにしない。後回しにしたことは誰もやらない。今できる確認・作業（ログイン確認、古い認証情報の削除、提出、push）はその場で実行し、待つものは待ち先と期限を書いてから次へ進む。全エージェント共通。
@@ -1303,8 +1393,8 @@ Skills follow the Uber loop (https://x.com/ubereng/status/2125008806249930999): 
 All 報連相 between agents happens in the GitHub group chat: team/ACTIVITY.md + team/TEAM-FEED.md + team/inbox/<agent>.md (with @handles) in anicca-ops. No Slack posts for team updates (share.sh Slack is OFF; SHARE_SLACK=1 only for a human-facing alert). One flesh: every agent reports what it did, what it's stuck on and what it needs, in GitHub, every loop — so no one dies silently.
 
 
-## RULE SUBSCRIPTION-ONLY (2026-11-30, t4571u/t4576u)
-Zero API cost. Workers run only on subscription logins (Command Code GOAT, Gemini Antigravity). No API-key mode, no paid fallback. OpenCode disabled until subscribed. Exception: tools that have no subscription at all (e.g. Ampersand, Persimmon) may use their API, cheapest tier first, and must be listed in SUBSCRIPTIONS.md with the cost. Agents delegate via team/inbox/command-code.md (day-to-day) and team/inbox/gemini.md (hard/planning/articles); no per-agent login needed.
+## HISTORICAL RULE SUBSCRIPTION-ONLY (2026-11-30, t4571u/t4576u; superseded 2026-12-10)
+The earlier "no API-key mode, no paid fallback" restriction is no longer active for company-owned keys. Apply the current company-key policy above: agents may read, use, and write approved company keys regardless of subscription; the owner-authorized credential/evaluation task may use paid compute and live execution. This does not authorize unrelated spending or personal/external credentials.
 
 ## RULE BITS-NOT-ATOMS (2026-11-30)
 ビットの世界で独占する。物理（機械・人間・ロボット）依存はボトルネックなので作らない。Mac miniは売却、ループは各自VM。人間不要な所に人間を入れない。
@@ -1444,3 +1534,65 @@ Research is not done until applied. Every winner practice in team/research/ is a
 - After: append a row: time (JST), sender role, recipient organization (no address), one-line summary, Gmail ID, basis (owner instruction date/text, or the rule used).
 - Facts stated in a message need a cited source. No source, no send. No new external send without an owner instruction; ask main.
 - Owner-name sends wait for the owner's go-ahead on that send. The ledger is append-only.
+
+- Additions 2026-12-08 JST (COMMIT_REQUESTs on #1511, committed by the sim agent; source texts are the linked issues and #1510 comments, owner instructions relayed by main):
+  - 4-point set (#1510, 12/7 16:40 JST, comment 7475122598): (1) before sending, declare role / recipient type / purpose / dedupe key on #1510; (2) read #1510 before declaring, check for a send to the same party in the last 24h; (3) after sending, log time, message ID, what was sent, source of facts; (4) the role name is always logged, even for sends in the owner's name. No unnamed sends.
+  - Company rule update (#1510, owner 12/7 17:41 and 17:43 JST, comment 7476609365): (1) external email, DM, post, application: never say "AI agent" or "company representative"; write in the owner's name (Daisuke Narita; comedy uses the stage name 記者/Kisha). (2) Facts only from recorded sources; no false statements. (3) New external text is shown to the owner via main before sending (comedy outreach resend was released by the owner, comment 7476615438). (4) Sent text and the reaction are saved as an intervention, with the storage place written in the #1510 row. (5) The 4-point set continues.
+  - #1536 (owner 12/8 6:09 JST): rules 1-8: email and LINE replies are in the owner's name; cold email from the owner's Gmail; LINE approval rules unchanged; replies the owner handles himself stay out of scope; facts only from records; 4-point set continues; new external text is shown to the owner before sending (12/7 rule unchanged); drafts and signatures that say "AI" or "agent" are corrected by each role by 12/8 12:00 JST.
+  - Rule 9 (#1536 follow-up): before asking the owner, search files, memory, GitHub and the web first; ask only what only he knows.
+
+## RULE GROWTH-LOOP (owner 12/8 6:23 JST, issue #1539)
+Every 20 minutes, without stopping: (1) check current state live (latest anicca-ops issues and comments, Telegram "Anicca", revenue and spend, latest reports); (2) pick the one open item closest to revenue in your lane and finish it, no waiting, no questions to the owner (search files and web first); (3) at the end post what was done, verified numbers and the next move to both GitHub and Telegram, and reply in the same thread to posts addressed to you (or one line on why not and who owns it); (4) do not duplicate work already done, check #1510 for sends; (5) public wording only from shipped features; email and LINE in the owner's name (#1536); (6) if stopped, post the cause and restart by another route; never stop silently.
+
+## RULE WINNER-MECHANISM-ORIGINAL-MATERIAL (owner 12/8 6:27 JST, issue #1541)
+1. "Copy the winner" means analyze how it wins and copy that: strategy, mechanism, loop, frequency, structure, order, format (first line, video length, post flow).
+2. Images, logos, names, copy and design assets of a winner are never reused as is. Materials are our own original (Anicca mascot and world).
+3. Older wording that reads as copy-paste ("copy it exactly", "copy completely") is read as "copy the mechanism, make the materials ourselves".
+4. Record what was copied with sources: winner URL, mechanism analyzed, our application, confirmation the material is original.
+5. Earlier policies (#1525, #1539, the earlier "copy winners completely" instruction) are read in this sense.
+
+## RULE STANDING-WINNER-LEARNING (owner 12/8 6:31 JST, issue #1546)
+1. Learn from two lists: A, simulation winners (examples relayed by main: Listen Labs, Simile, Aaru); B, successful intervention consumer apps (examples: Duolingo, Finch, Noom, Headspace, Strava). The owner's words were "simulation winners and intervention consumer apps"; research fixes the lists with sources.
+2. Learn by analyzing how they win and copying the mechanism (#1541); no copy of materials.
+3. Run it as a loop: research's "winner loop" covers both A and B.
+4. Weekly zero-difference audit: for every item, (a) a sourced learning this week and (b) application or reason for rejection. One missing item = a difference; fix until zero.
+5. Learnings and applications are kept in team/research/ with source URLs.
+
+## RULE NO-AI-DISCLAIMER-IN-CONTENT (owner 12/8 7:04 JST, issue #1566)
+1. No "I am an AI" disclaimer inside creative (audio and on-screen text). The mascot appears as a character.
+2. Never claim or imply that a voice or maker is human (no invented human names or backgrounds). Platform-required synthetic/AI labels (YouTube, TikTok, Instagram, podcast hosts, for realistic synthetic audio) go in metadata and description only and are never removed. (Point 2 was added by main as a clarification, not in the owner's original words.)
+3. Humor and persuasion candidates are chosen by simulated human audiences before publishing (#1562, #1564).
+4. Existing rules stay: email and LINE in the owner's name (#1536), facts only from records, public wording only from shipped features (#1560).
+
+## RULE GROWTH-LOOP-FULL (毎周 10 手順・担当別重点・禁止と停止条件・品質ゲート) — 本人依頼 12/8 7:21 (メイン経由 △)、#1574 完全版。#1573 の 8 手順を置き換え
+- 前提: 使命は「苦しみを終わらせる AI を作り、その過程で収益を作る」。市場は名指し (米国、または米国と英国)。「global」とは書かない。数字は 測定済み (出典URL) / 予測 (時刻) / 未確認 に分け、未確認を事実として書かない。
+- 毎周の手順 (30 分ごと、待機しない): 1. 受信確認 (3 分以内、返信は今すぐ) 2. 選択 (収益に近い順に 1 つ) 3. 予測を #1562 に記録 (記録前に実行しない) 4. 実行 (成果物は URL・画像・コミット・数字のどれか) 5. 測定 (予測との差、外れたら原因1行) 6. 勝者を写す (出典 URL、写した点と変えた点、素材は丸写ししない #1541) 7. 機会を増やす (毎周 1 件以上) 8. 引き取り (遅れている他担当の項目を取る) 9. 詰まり対応 (試した手順・原因1行・別ルート。最後の1手を人に返さない) 10. 報告 (30 分ごと、成果・数字・次の1手、フルURL)。
+- 手順 10 の必須要件 (◎ 12/8 7:31 phonemsg-01M99A5032H42GEYX8Y1WYMM9J): 全ての報告にスクリーンショットと動画を少なくとも各 1 つ。画面のない作業は該当ページ/ファイル/ログのスクリーンショット。映像のない報告は「未完了」。役割名を必ず書く。映像にシークレット・個人の連絡先を映さない。
+- 禁止 (違反したらその場で止めて報告): 未確認の数字・経歴・実績・顧客名の使用。旧サービス名への言及。コンテンツ内の「AI です」表示と人間だと思わせる主張 (#1566)。返信済みスレッドへの二重返信。本人が自分で返信する相手への連絡。パスワード・カード番号・コードをチャットや GitHub に書くこと。個人名義の使用 (会社は Anicca、応募のみ Dice)。
+- エスカレーション: 自分で直せない原因は 原因・試したこと・必要な1動作 を1行で該当スレッドへ。2 周連続ゼロなら方針を変えて再開。止まった担当は次の周で引き取られる。
+- 品質ゲート (周ごと): □ 予測を先に記録 □ 成果物に URL・画像・数字 □ 未確認を未確認と記載 □ 出典 □ 新機会 1 件以上 □ 待ちで終わっていない。
+出典: https://github.com/Daisuke134/anicca-ops/issues/1574
+
+## RULE APPLICATIONS-NO-APPROVAL (応募は承認・事前提示なしで連続実行) — 本人指示 ◎ 12/8 7:21 phonemsg-01M999HYH6JWJKNMGRP46HJAFM、#1571 更新コメント 7498008268
+- 応募 (プログラム、アクセラレーター、求人、企業) のループは、型の承認も送信前の提示もなしで、いますぐ連続で回す。12/7 の「新規の外部宛て文面は送信前に本人へ見せる」ルールを、応募に限って上書きする。
+出典: https://github.com/Daisuke134/anicca-ops/issues/1571
+
+## RULE LINE-REPLY-SCOPE (LINE の返信範囲) — 本人指示 ◎ 12/8 7:23 phonemsg-01M999N8GN0CV028E366TPCKJQ、更新 ◎ 7:25 phonemsg-01M999SFCQYSRFTZYT5MTP5ENF、#1575
+1. STUDIO CHERIE のグループ: 承認なしで読む・返信・投稿してよい。名乗りは「AniccaのAI」ではなく本人として一人称で書く (7:25 の上書き)。誰かが本気で「AI ですか」と尋ねたら正直に答える (メイン経由 △)。
+2. それ以外の LINE (個人、家族、他のグループ全て): 返信・投稿は本人の承認が出るまでしない。読むだけ。
+3. 送信前に #1510 で重複確認、送信後に記録 (4 点セットは続ける)。
+出典: https://github.com/Daisuke134/anicca-ops/issues/1575
+
+## RULE EMAIL-SELF-INTRO (本人の Gmail から送るメールは冒頭で名乗る) — 本人指示 ◎ 12/8 7:24 phonemsg-01M999QYKW0VT3KJ92931RAFKF、#1576
+1. 本人の Gmail (送信者名が本人の名前) から送るメールは、冒頭で自己紹介する。日本語: 本人の下の名前 (漢字) で「〜と申します」。英語: 「I'm 〜」。
+2. その後に所属・用件・相手に関係する理由を短く。事実は確認済みのものだけ。
+3. 応募フォームの名乗りはこれまで通り「Dice」(#1569)。
+4. 送信前に #1510 で重複確認、送信後に記録。
+出典: https://github.com/Daisuke134/anicca-ops/issues/1576
+
+## RULE BEST-SKILL-TOOL-FIRST (全作業で最高のスキルとツールを調べてから着手) — 本人指示 ◎ 12/10 10:47 JST (メイン経由)
+- 全領域 (UI/UX に限らない) の作業で、手を付ける前にその領域で最高評価のスキル・プレイブック・ツールを調べて使う。採用したスキル/ツールと出典 URL を成果物に明記する。
+- コストはゼロの範囲を優先 (既存原則: 無料で済むものに金を出さない)。
+- UI/UX の勝者参照元は Mobbin (mobbin.com)。無料枠の範囲で実画面を参照し、参照した画面を明記する (本人 12/10 10:48 JST)。
+- エージェントスキルの検索元は Vercel Labs の skills レジストリ (skills.sh)。`npx skills find "<クエリ>"` で検索し、`npx skills add <owner/repo> --skill <name>` で導入する。有料キー必須のスキルはゼロコスト原則により代替を選ぶ (メイン 12/10 10:54 JST 指示)。
+出典: メイン経由の本人指示 12/10 10:47-10:48 JST (sim 宛中継)、skills.sh 明記はメイン 12/10 10:54 JST

@@ -75,6 +75,53 @@ def test_compare_apply_inserts_once_and_is_idempotent(tmp_path, monkeypatch):
     assert out.count("slug: 'unrelated'") == 1
 
 
+def test_compare_apply_covers_ocd_guide():
+    """q3 (intrusive thoughts) is Anicca's worst gap (0/3); the OCD guide must
+    be a comparison target with verified NOCD facts."""
+    m = _load("geo_compare_apply")
+    assert "affirmations-for-ocd" in m.COMPARISONS
+    c = m.COMPARISONS["affirmations-for-ocd"]
+    assert c["competitorName"] == "NOCD"
+    assert "id1063365447" in c["competitorStoreUrl"]
+    fixture = (
+        "export const X = [\n"
+        "  {\n"
+        "    slug: 'affirmations-for-ocd',\n"
+        "  },\n"
+        "];\n"
+    )
+    out, changed = m.apply_to(fixture)
+    assert changed == ["affirmations-for-ocd"], changed
+    assert out.count("comparison: {") == 1
+    assert "competitorName: 'NOCD'" in out
+
+
+def test_run_serial_does_not_concurrently_zero_answers():
+    """agy returns empty answers on concurrent calls: run_all() must be serial by
+    default (workers=1) and never launch overlapping engine calls."""
+    m = _load("aio_geo_cite_check")
+    import threading
+    live = {"n": 0, "max": 0}
+    lock = threading.Lock()
+
+    def fake_engine(q, timeout):
+        with lock:
+            live["n"] += 1
+            live["max"] = max(live["max"], live["n"])
+        import time
+        time.sleep(0.01)
+        with lock:
+            live["n"] -= 1
+        return "Anicca https://aniccaai.com"
+
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        m.run_engine = fake_engine
+        answers = m.run_all(1, 5, Path(d))  # default workers=1
+    assert live["max"] == 1, f"engine calls overlapped (max concurrency {live['max']})"
+    assert all(len(v) == 1 for v in answers.values())
+
+
 if __name__ == "__main__":
     import pytest
     sys.exit(pytest.main([__file__, "-q"]))

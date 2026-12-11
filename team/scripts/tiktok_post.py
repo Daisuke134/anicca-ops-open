@@ -37,6 +37,8 @@ import re
 import subprocess
 import sys
 import uuid
+import urllib.error
+import urllib.parse
 import urllib.request
 
 MAX_PHOTO_BYTES = 20 * 1024 * 1024  # TikTok Content Posting API photo limit (20 MB)
@@ -71,8 +73,11 @@ def owners_block() -> list[list[str]]:
         raise SystemExit("BLOCKED: post-gate-owners block not found in team/ACCOUNT-OWNERS.md")
     rows = []
     for line in m.group(1).splitlines():
-        line = line.strip()
-        if not line or line.startswith("#"):
+        # strip inline comments the same way post_gate.load_owners does: an owner/integration id
+        # with a trailing `# ...` note (e.g. `| cmt4l2jd... # sole publisher since ...`) must parse
+        # to the bare id, not the id plus prose (T1210-0717-CC-PRO: @selawmqt was unreachable).
+        line = line.split("#", 1)[0].strip()
+        if not line:
             continue
         rows.append([c.strip() for c in line.split("|")])
     return rows
@@ -100,6 +105,37 @@ def req(method: str, path: str, key: str, data: bytes | None = None, headers: di
                                headers={"Authorization": key, **(headers or {})})
     with urllib.request.urlopen(r, timeout=300) as resp:
         return json.loads(resp.read().decode() or "{}")
+
+
+def _readback_published(key: str, iid: str, caption: str, *, hours: int = 2):
+    """Uncertain-submit read-back (T1209-1300-SNSRECOVERY-ANICCASLIDES). After a POST /posts
+    error (client read timeout / connection reset) the server may already have created the post.
+    Return a Postiz-shaped [{"postId": ...}] if a PUBLISHED post for this integration with this
+    exact caption exists recently, else None. Callers must NOT blind-retry on None (that would
+    post the same creative twice); the 2026-12-09 15:05 run created strong5 but reported FAILED,
+    which left it unrecorded and would have been re-posted on the next retry slot."""
+    now = dt.datetime.now(dt.timezone.utc)
+    q = urllib.parse.urlencode({
+        "startDate": (now - dt.timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "endDate": (now + dt.timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    })
+    try:
+        data = req("GET", "/posts?" + q, key)
+    except Exception:
+        return None
+    posts = data.get("posts") if isinstance(data, dict) else (data if isinstance(data, list) else [])
+    norm = re.sub(r"\s+", " ", (caption or "").strip())
+    for p in posts or []:
+        if not isinstance(p, dict):
+            continue
+        if (p.get("integration") or {}).get("id") != iid:
+            continue
+        if str(p.get("state", "")).upper() != "PUBLISHED":
+            continue
+        if re.sub(r"\s+", " ", (p.get("content") or "").strip()) != norm:
+            continue
+        return [{"postId": p.get("id"), "integration": iid, "releaseId": p.get("releaseId")}]
+    return None
 
 
 def prepare_media(path: str, *, photo: bool = False) -> tuple[str, str, bytes]:
@@ -148,12 +184,26 @@ def prepare_media(path: str, *, photo: bool = False) -> tuple[str, str, bytes]:
     return f"upload{ext}", "application/octet-stream", blob
 
 
-def upload(key: str, path: str, *, photo: bool = False) -> dict:
+def upload(key: str, path: str, *, photo: bool = False, attempts: int = 3, backoff: float = 5.0) -> dict:
     filename, ctype, blob = prepare_media(path, photo=photo)
     bnd = uuid.uuid4().hex
     body = (f"--{bnd}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{filename}\"\r\n"
             f"Content-Type: {ctype}\r\n\r\n").encode() + blob + f"\r\n--{bnd}--\r\n".encode()
-    up = req("POST", "/upload", key, body, {"Content-Type": f"multipart/form-data; boundary={bnd}"})
+    # 2026-12-09 T1209-1215-SNSRECOVERY-ANICCASLIDES: Postiz /upload over a shared network can hang
+    # past the 300 s socket timeout (a real transient: the other 9 accounts in the same 11:05 run
+    # uploaded fine). The upload is idempotent (it only stores media; the post is created later), so a
+    # bounded retry turns a one-off hang into a success instead of a MISSING slot for the whole day.
+    last = None
+    for attempt in range(attempts):
+        try:
+            up = req("POST", "/upload", key, body, {"Content-Type": f"multipart/form-data; boundary={bnd}"})
+            break
+        except (TimeoutError, ConnectionError, urllib.error.URLError) as exc:
+            last = exc
+            if attempt + 1 < attempts:
+                time.sleep(backoff)
+    else:
+        raise SystemExit(f"BLOCKED: Postiz /upload failed after {attempts} attempts for {path}: {last}")
     if not isinstance(up, dict) or not up.get("id") or not str(up.get("path") or "").startswith("https://"):
         raise SystemExit(f"BLOCKED: Postiz /upload returned incomplete media payload for {path}: {up}")
     return up
@@ -328,7 +378,15 @@ def main() -> int:
 
     body = json.dumps(payload).encode()
     post_gate.guard_postiz("POST", API + "/posts", body)
-    created = req("POST", "/posts", key, body, {"Content-Type": "application/json"})
+    try:
+        created = req("POST", "/posts", key, body, {"Content-Type": "application/json"})
+    except OSError as exc:
+        # The server may have created the post before the client read failed (uncertain submit).
+        # Read it back and treat a caption match as success; never blind-retry (would duplicate).
+        created = _readback_published(key, iid, caption)
+        if not created:
+            raise SystemExit(f"BLOCKED: POST /posts failed ({type(exc).__name__}: {exc}) and no matching "
+                             f"PUBLISHED post was found on read-back; not retrying to avoid a duplicate")
 
     receipt.update({"uploads": [m["id"] for m in medias], "postiz": created})
     os.makedirs(os.path.dirname(LEDGER), exist_ok=True)

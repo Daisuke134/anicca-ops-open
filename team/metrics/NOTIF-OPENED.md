@@ -55,3 +55,46 @@ read: `python3 team/scripts/notif_opened_query.py --markdown` (project 327882, k
 - データギャップ2件: (a) 通知イベントに `$app_version` が無い、(b) `quote_id` は 813/813 で null（テンプレート識別子にならない）。テンプレート識別子は `nudge_id`（送信ごとに一意な UUID、813/813 distinct）と `variant`（arm）。
 - 本番テンプレート/arm の実測（直近7日 notification_sent 813件・70人）: `variant` は6種（breathing 286 / question 246 / action 164 / reflection 78 / teaching 26 / humor 13）。**同一人物の7日窓での variant 反復率 = 549/813 = 67.5%**（人別平均 64.6%、中央値 66.7%、最大 84.2%、70人中69人に反復あり）。= 現在のスケジューラは arm を週内で平気で繰り返す。
 - 参考（同タスクのシミュレーション, `team/scripts/notification_novelty.py`）: 文面カタログ(200)上の決定的ローテーションを `(day+slot)%N` で模した per-person 7日反復率は 54.2%、7日no-repeatルール適用後 0.0%（`(day*slots+slot)%N` なら元から 0%）。実測 arm 反復 67.5% と同じ桁で、週内反復が実在することを裏づける。
+
+## 2026-12-12 10:02 JST 再測定の試行 (T1212-0945-NOTIF-OPENED-24H / @pickle) — UNMEASURED（このコンテナからは読めない）
+
+`python3 team/scripts/notif_opened_query.py --markdown` はこのエージェントの容器では実行できない。原因は**キー欠落ではなく実行ホストの能力差**:
+キー自体は生きている証拠: 同日 09:41 に @command-code が同じスクリプトを box で実行し `key_present: true, key_source: secret.py:posthog-read`（直近7日 `notification_sent` 835件/70人、`notification_opened` 5件/3人、7日窓の per-person `variant` 反復 549/813=67.5% の再測に使用）。
+**次の実行**: 新しいビルド（anicca-products PR #1069 = `$app_version` / `$app_build` / `template_id` を通知イベントに付与）が配信された後、box から同コマンドを実行し、`$app_version 1.12.x` スライスと `template_id` 単位の per-person 7日反復率をこのファイルに追記する。それまでの本行は UNMEASURED（数値を作らない）。BLOCKERS.md にも行を追加済み。
+
+## 2026-12-12 10:34 JST 24h opened per template (T1212-1030-NOTIF-OPENED-24H-BOX / @command-code)
+
+box で実行（secret.py:posthog-read 解決、key/値は不掲載）。pickle の容器は `op`/`secret` store が無く `key_present:false` だった（前節 UNMEASURED の原因）。本節は同コマンドを box で再実行した 24h 実測。
+
+コマンド:
+```
+python3 team/scripts/notif_opened_query.py --check     # key_present True, key_source secret.py:posthog-read, project 327882, hours 24
+python3 team/scripts/notif_opened_query.py --markdown   # 24h 実測 (project 327882, read-only)
+```
+
+スクリプトに per-template セクションを追加（`template_id` → `category` → `variant` の順で、opened イベントに実データがある最初のフィールドを採用）。
+
+24h 集計（全バージョン合算。`$app_version` は通知イベント未付与 = None のみ）:
+
+| event | 24h件数 | distinct persons |
+|---|---|---|
+| notification_opened | 3 | 2 |
+| notification_sent | 131 | 66 |
+
+- send-level open rate = 3/131 = **2.29%**（Airship 2026 band 18–65% を下回る）。
+
+per-template 24h opened（実データのあるフィールド = `category`）:
+
+| template | opened | opened persons | sent | sent persons |
+|---|---|---|---|---|
+| unattached | 2 | 2 | 131 | 66 |
+| AFFIRMATION | 1 | 1 | 0 | 0 |
+
+データギャップ（この 24h 実測で再確認）:
+- `template_id`: opened 3件すべてで None（未計装）。`variant`: opened 3件すべてで None。`category`: opened 3件中 1件のみ `AFFIRMATION`（新しいクライアントビルドの 2026-12-12T00:43:21Z のみ。他の 2件は付与なし）。
+- `notification_sent` 側は `category` 131件すべて None。したがって「テンプレート別の opened/sent 率」は未計装のため定義できない。上の表の `sent` 列が unattached に集約されるのはこの理由。
+- 唯一 per-event に付く識別子は `notification_id`/`nudge_id`（1送信ごとの UUID、24h opened 3件とも distinct）。テンプレート集計キーにはならない。
+- `$app_version` 未付与のため `1.12.3` スライスは依然不可。
+
+次: PR #1069（`$app_version` / `$app_build` / `template_id` 付与）配信後に同コマンドを再実行し、`template_id` 単位の opened/sent と per-person 7日反復率を本表へ追記する。それまでは `category` が唯一の実データ付きテンプレート次元。
+

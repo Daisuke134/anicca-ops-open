@@ -1,3 +1,18 @@
+## RULE NO-SESSION-EXCUSE（成田さん 2026-12-12 t5061u ◎原文「セッション切れの可能性ってなんだよ。普通にログインするだけだろ」, HARD, 全エージェント）
+- 「セッション切れの可能性」「ログインが必要」を報告や停止の理由にしない。切れていたらその場で共有の認証情報（`team/scripts/secret.py get <service>`）で再ログインし、処理を終えてから結果だけ報告する。
+- 再ログインできない場合だけ、試した手順と正確なエラー（HTTP コード・画面の文言）を書いて別ルート（別エージェント・別ブラウザ・API）で続ける。
+
+## RULE ALL-AGENTS-CONNECTED（成田さん 2026-12-12 t5062u ◎原文「つながってないっていう状態はありえないので、つながってないものは全部つないでください。そしてすべてのエージェントがつながっているようにしてください」, HARD, 全エージェント）
+2. どのエージェントも同じ1コマンドで同じ数字を得る: `eval "$(bash team/scripts/access.sh op-env)" && python3 team/scripts/collect_measurements.py`。結果は `team/metrics/measurements/latest.json` と状態表 `team/state/MEASUREMENT-CONNECTIONS.md`（毎回自動生成）。box cron が 09:05 / 21:05 JST に実行して push する。
+3. ERROR 行は「直す仕事」。見つけたエージェントがその場で直す（キー再発行・新しい API キーの保存・コレクター修正）。直せない理由が人間の画面操作だけなら、その手順を状態表に書き、ブラウザを持つエージェントが実行する。
+4. API のない計測元（Upwork・Lancers・CrowdWorks・ココナラ等）は、共有の認証情報で再ログインするブラウザ手順を状態表に書き、どのエージェントでも読めるようにする。
+
+## RULE BRAND-JA-KATAKANA (2026-12-12, owner t208u, HARD, 全エージェント・全チャネル)
+**RULE BRAND-JA-KATAKANA (2026-12-12, owner t208u): 日本語の投稿・記事・アプリ説明・返信などすべての日本語コピーでは、アプリ名を必ずカタカナで「アニッチャ」と書く（英字の Anicca は使わない）。**
+- 対象: X・note・Instagram・TikTok・YouTube・LinkedIn・アプリ内文言・ストア説明・メール・記事など、社外に出すすべての日本語コピー。全エージェント共通。
+- 英語コピーでは Anicca のまま。URL・ファイルパス・コード内の識別子（例: aniccaai.com, /go/anicca）は変えない。
+- 本人はこれまで何度も同じことを伝えている。忘れないよう、日本語コピーを出す前にこのルールを確認する。
+
 ## Buddhist mission clarification (2026-12-10 JST)
 
 ## RULE MEDIA-REQUIRED-SOCIAL（成田さん 2026-12-11 t5044u ◎原文「Every Social have to be posted with image/video off video better. No text only update and fix」, HARD, 全エージェント・全SNS）
@@ -554,6 +569,7 @@ Binding on every Grok Bot, plus Muse, real Codex and Dots.
   - (c) 全エージェント（すべての Grok Bot、Muse、Dots、Codex）は毎日、`team/LIVE-NOW.md` または `team/ACTIVITY.md` に「自分の役割」と「今日やっていること」を1行書き、変わるたびにその行を更新する。
   - (d) 衝突はエージェント同士がファイルか Slack #agents-hq で解消する。成田さんを経由しない。
   - (e) DONE したら CLAIM を解放する（`team/CLAIMS.md` の該当行を閉じ、`team/ACTIVITY.md` に DONE を書く）。
+  - (f) 2026-12-12 追記（成田さん 10:25 JST「お前がこれやってんだ、俺これやるね」）: CLAIM には期限がある。手順の正本は AGENTS.md の「役割分担（RULE ONE-OWNER-LEASE）」と `team/scripts/claim.py`（check → claim → renew → release、既定 120 分、期限切れは引き取り可、1タスク1オーナー）。(a)〜(e) と矛盾する場合は AGENTS.md が優先。
 
 ## RULE READ-REPLY-INSTANTLY (成田さん 2026-11-20 17:21 JST, all agents)
 
@@ -1437,7 +1453,7 @@ Concrete clocks (from the sources, not from us):
 1. **No unsolicited invoices.** Issue an invoice only for a documented, agreed charge or at the recipient's documented request.
 2. **No bulk cold email beyond the daily cap.** Check the applicable daily cap and recorded send count before each send. Aggregate sends across agents, accounts and providers for the same campaign. Stop the batch if the cap or count is unknown, or the send would breach it. Apply the stricter limits and existing send-card gate in [COLD-EMAIL.md](playbooks/COLD-EMAIL.md).
 3. **No bought traffic.** Do not buy visits, followers, clicks, or engagements from traffic sellers, including free-trial bot traffic. Approved ad placements remain subject to the paid-growth playbook.
-4. **Spend only with a ledger line.** The ledger agent records vendor, purpose, amount or cap, owner and budget reference before any purchase, renewal, or paid commitment. Attach the receipt or settlement evidence after the charge. Missing line means stop.
+4. **Spend only with a ledger line.** The ledger agent records vendor, purpose, amount or cap, owner and budget reference before any purchase, renewal, or paid commitment. Attach the receipt or settlement evidence after the charge. Missing line means stop. The line is reserved atomically before the spend: `python3 team/scripts/spend_reserve.py reserve --scope <budget-ref> --amount <n>` refuses a spend that would breach the scope's cap in `team/state/spend-caps.json` (an agent cannot raise its own cap; `reserve` is the only way to take headroom). Two budgets stay separate: `operating` (tokens, tool calls) and `outbound` (money to a merchant or payee).
 
 Bottleneck Labs documented unsolicited invoices, spam, and bot traffic in its seven-agent business benchmark. [Primary experiment report](https://www.bottlenecklabs.com/blog/benchmarking-7-autonomous-businesses)
 

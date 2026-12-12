@@ -28,6 +28,7 @@ import urllib.request
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(REPO, "team", "metrics", "agent-rails.json")
+DRIFT_CHECK = os.path.join(REPO, "team", "scripts", "x402_payto_drift_check.py")
 MAKEFUN_CREDS = os.path.expanduser("~/.makefun/credentials")
 SOLANA_RPC = "https://api.mainnet-beta.solana.com"
 BASE_RPC = "https://base-rpc.publicnode.com"
@@ -630,6 +631,39 @@ def probe_inflow_scan():
     return out
 
 
+def probe_payto_drift(run=None):
+    """Run the payTo drift ratchet (live 402 vs canonical, read-only) and record its verdict.
+
+    Wired in 2026-12-12 after INC-2026-12-12-X402-RAILWAY-WALLET-SWITCH: a live Railway
+    402 switched its payTo to 0xe461…, an address in no commit and no team wallet list, and
+    nothing in the daily Agent-Rails pass compared the live payTo to the canonical payout.
+    `exit_code()` makes the whole probe exit non-zero while any origin is off-canonical, so a
+    second switch cannot pass silently. Fail closed: a check that cannot run is drift, not OK.
+    `run` is injectable so the exit logic is testable offline.
+    """
+    import subprocess
+    run = run or subprocess.run
+    out = {"script": "team/scripts/x402_payto_drift_check.py"}
+    try:
+        p = run([sys.executable, DRIFT_CHECK, "--json"],
+                capture_output=True, text=True, timeout=120)
+        out["rc"] = p.returncode
+        try:
+            out["result"] = json.loads(p.stdout)
+        except json.JSONDecodeError:
+            out["stdout_tail"] = (p.stdout or "").strip()[-2000:]
+    except Exception as e:  # a run failure must not read as clean
+        out["rc"] = None
+        out["error"] = str(e)[:200]
+    out["drift"] = out.get("rc") != 0
+    return out
+
+
+def exit_code(report):
+    """Non-zero when the payTo drift check reports drift (or could not run)."""
+    return 1 if (report.get("payto_drift") or {}).get("drift") else 0
+
+
 def main():
     creds = load_credentials()
     agora = next((c for c in creds.get("credentials", [])
@@ -655,11 +689,13 @@ def main():
     report["directory_coverage"] = probe_directory_coverage()
     report["receipt_custody"] = probe_receipt_custody(report["x402"], report["agent_wallets"])
     report["treasury"] = probe_treasury(report["x402"], report["agent_wallets"])
+    report["payto_drift"] = probe_payto_drift()
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
         json.dump(report, f, ensure_ascii=False, indent=1)
     print(json.dumps(report, ensure_ascii=False, indent=1))
+    return exit_code(report)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

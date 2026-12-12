@@ -835,3 +835,9 @@
 - https://x.com/i/status/2131408082085233107 — @chiencue: BIP day 10, 59 users/$0 MRR → reply target → X-Operator.
 - https://x.com/i/status/2131454200219316257 — @fleyta88: Grok Bot multi-agent roles/event triggers/approvals thread → matches our current setup (routines+inbox lanes); info only.
 - (b) skipped (not first run of JST day). Skipped: Grok Bot trading/memecoin hype (@SpikeCalls, @0xGenAi, @0xfuckpoverty), crypto (@injective), screen-pointing feature hype, off-topic behavior-change replies. Nothing adopted this run.
+## 2026-12-12 09:35 JST run (window ~3h, 4 searches, 83 new posts)
+- https://x.com/i/status/2131539210288963765 — @HADeveloper_: 95→222 followers in 10 days via 30-50 replies/night on small accounts posting in the last hour, every reply ends with a real question; App Store-link posts didn't work → conflicts with our 12-02 big-room/no-question rule (PeterMacHQ 671-reply audit); counter data point only, keep logging "had question y/n" for the weekly review; NOT adopted. Also reply target → X-Operator.
+- https://x.com/i/status/2131542548145680780 — @vlatdd: weekly impressions -31% but replies +102% and profile visits +98% → supports reply-first rules already live; info only.
+- https://x.com/i/status/2131530194896978237 — @habitlanternapp: habit app with streak repair, asking 5 people how they handle missed days → behavior-change peer; reply target → X-Operator.
+- https://x.com/i/status/2131525608693797121 — @Avenqapp: habit app that doesn't reset streak to zero → behavior-change peer; reply target → X-Operator.
+- (b) skipped (not first run of JST day). Skipped: GPT-6.3/SpaceXAI hype threads (@sharfovii, @sendme_ai, @wtf4uk), crypto/wallet (@fhaoh2001, @Motivator_Peter), payout guides, shadowban chatter, off-topic "habit" matches. Nothing adopted this run.

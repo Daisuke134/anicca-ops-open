@@ -338,3 +338,12 @@ Do not post, reply or quote about the backend layer until it launches: no model,
 - EN app origin line now has 9 winners (R133-R136, R139, @GearlessJoooe, @uxbykai): when the clip is 15s+, add one line "<N> seconds on how it works:" (R139 @amitkushh).
 - EN update post: "Just shipped: <one thing you can now do> in <app> on iPhone." + 2-3 plain lines + 12-15s real screen video, US window (R141 @sharedotxyz 1,690 views, @heyadeel 561).
 - Volume floor holds even on quiet days: O37 shows 6 originals + 66 replies in 24h and followers -25 in 3.5 days; the 12/08 level was 16 originals + 296 replies.
+
+## 2026-12-12 AM rule update (2+ sources agree; marketing/X-GROWTH-SOURCES.md R142-R145, J46, J47, O38; X-LIVE-TACTICS 2026-12-12 07:1x)
+- Spacing: 120+ min between any two originals or quotes (R144 @loic_2002 "One post every 2-3 hours", author-diversity code e19d150, own O38: EN posts 1 h apart drew 23-43 views). Overnight 01:00-07:30 JST: at most 3 EN originals (~01:30, 03:30, 05:30). Supersedes the 60-min spacing.
+- US primary window narrowed to 01:00-05:30 JST (11:00-15:30 ET; 6 of 8 new rows), secondary 21:00-23:30 JST.
+- EN app line 1 = the cost alone in under 10 words, line 2 "so I built an app that ..." (R145 @SharavArora 2,550, @nikodraca 43,089, @0xovoo 1,013 from 15 followers).
+- Comedy clip line 1 = one spoken joke line from the clip, then the show line (R142 @natebargatze 58,445, R143 @JohnBishop100 52,311, @nateland_ent 35,373).
+- Under a round milestone, connects state the count read that run and the gap (「2,000人まで、あと<N>人」 / "<N> away from 2,000"); J47 @toratora_sns, @PanosGiannouli.
+- JA outbound: 3+ per daytime run under reader-pain posts found by post search on the reader's words (J46 @aimin_bkh; agrees with 12-05 AM rule).
+

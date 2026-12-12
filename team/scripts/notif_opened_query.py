@@ -102,6 +102,33 @@ def version_breakdown_query(hours: int = 24) -> str:
     )
 
 
+# Template identifier candidates, in preference order. `template_id` is the
+# canonical field (anicca-products PR #1069) but is not yet on every event; fall
+# back to the older `category`, then the scheduler arm `variant`.
+TEMPLATE_FIELDS = ("template_id", "category", "variant")
+
+
+def template_field_query(field: str, hours: int = 24) -> str:
+    return (
+        "SELECT count() AS n, "
+        f"countIf(properties.{field} IS NOT NULL) AS nonnull "
+        "FROM events "
+        "WHERE event = 'notification_opened' "
+        f"AND timestamp >= now() - interval {hours} hour"
+    )
+
+
+def template_query(field: str, hours: int = 24) -> str:
+    return (
+        f"SELECT properties.{field} AS tpl, event, count() AS n, "
+        "countDistinct(person_id) AS persons "
+        "FROM events "
+        "WHERE event IN ('notification_opened','notification_sent') "
+        f"AND timestamp >= now() - interval {hours} hour "
+        "GROUP BY tpl, event ORDER BY event, n DESC LIMIT 100000"
+    )
+
+
 def hogql(key: str, sql: str) -> list:
     req = urllib.request.Request(
         HOGQL_URL,
@@ -122,7 +149,8 @@ def _rows_to_map(rows: list) -> dict:
 
 
 def interpret(app_version: str, hours: int, version_rows: list, all_rows: list,
-              breakdown: list) -> dict:
+              breakdown: list, template_field: str = "",
+              template_rows: Optional[list] = None) -> dict:
     vmap = _rows_to_map(version_rows)
     amap = _rows_to_map(all_rows)
     sent = amap.get("notification_sent", {}).get("n", 0)
@@ -132,6 +160,19 @@ def interpret(app_version: str, hours: int, version_rows: list, all_rows: list,
     vers_on_notif = {r[1] for r in breakdown}
     # $app_version is unattached when the only value is None
     version_unattached = (breakdown and vers_on_notif == {None})
+
+    per_template: dict = {}
+    for row in (template_rows or []):
+        tpl, ev, n, persons = row
+        name = "unattached" if tpl is None else str(tpl)
+        d = per_template.setdefault(name, {"opened": 0, "opened_persons": 0,
+                                           "sent": 0, "sent_persons": 0})
+        if ev == "notification_opened":
+            d["opened"] += n
+            d["opened_persons"] += persons
+        elif ev == "notification_sent":
+            d["sent"] += n
+            d["sent_persons"] += persons
 
     if version_rows:
         verdict = "VERSION_FILTERED"
@@ -162,6 +203,8 @@ def interpret(app_version: str, hours: int, version_rows: list, all_rows: list,
         "open_rate_send_level": open_rate,
         "open_rate_band": band,
         "airship_band": [AIRSHIP_LOW, AIRSHIP_HIGH],
+        "template_field": template_field,
+        "per_template": per_template,
     }
 
 
@@ -195,6 +238,23 @@ def render_markdown(res: dict) -> str:
         )
     else:
         lines.append("- send-level open rate: 分母 0 で定義不能。")
+    tfield = res.get("template_field")
+    if tfield:
+        pt = res.get("per_template") or {}
+        lines.append("")
+        lines.append(f"### per-template {res['hours']}h opened (field = `{tfield}`)")
+        lines.append("")
+        lines.append("| template | opened | opened persons | sent | sent persons |")
+        lines.append("|---|---|---|---|---|")
+        if pt:
+            for tpl in sorted(pt, key=lambda k: (-pt[k]["opened"], k)):
+                d = pt[tpl]
+                lines.append(
+                    f"| {tpl} | {d['opened']} | {d['opened_persons']} | "
+                    f"{d['sent']} | {d['sent_persons']} |"
+                )
+        else:
+            lines.append("| (no rows) | 0 | 0 | 0 | 0 |")
     lines.append("")
     lines.append("- read: `python3 team/scripts/notif_opened_query.py --markdown` (key/値を出さない)。")
     return "\n".join(lines)
@@ -224,10 +284,23 @@ def selftest() -> int:
     # no events at all
     res3 = interpret("1.12.3", 24, [], [], [])
     assert res3["verdict"] == "NO_EVENTS_24H", res3["verdict"]
-    # markdown renders the verdict line
+    # template breakdown: opened/sent aggregated per template, unattached kept distinct
+    res4 = interpret("1.12.3", 24, [], [["notification_sent", 10, 5, "a", "b"]], [],
+                     template_field="category",
+                     template_rows=[["AFFIRMATION", "notification_opened", 2, 2],
+                                    [None, "notification_opened", 1, 1],
+                                    ["AFFIRMATION", "notification_sent", 8, 6]])
+    pt = res4["per_template"]
+    assert pt["AFFIRMATION"] == {"opened": 2, "opened_persons": 2, "sent": 8, "sent_persons": 6}, pt
+    assert pt["unattached"]["opened"] == 1, pt
+    assert template_query("category", 24).count("properties.category") == 1
+    assert TEMPLATE_FIELDS[0] == "template_id"
+    # markdown renders the verdict line and the per-template table
     md = render_markdown(res)
     assert "VERSION_UNATTACHED" in md and "notification_sent" in md
-    print("notif_opened_query selftest: PASS (5 checks)")
+    md4 = render_markdown(res4)
+    assert "per-template" in md4 and "AFFIRMATION" in md4, md4
+    print("notif_opened_query selftest: PASS (7 checks)")
     return 0
 
 
@@ -257,6 +330,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 "version": version_query(args.app_version, args.hours),
                 "all_versions": all_versions_query(args.hours),
                 "breakdown": version_breakdown_query(args.hours),
+                "template_fields": list(TEMPLATE_FIELDS),
+                "template_breakdown": template_query("category", args.hours),
             },
         }, indent=2))
         return 0
@@ -274,7 +349,24 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print(f"BLOCKED: PostHog read failed: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 4
 
-    res = interpret(args.app_version, args.hours, vrows, arows, brow)
+    # Pick the template field that actually carries data on opened events, in
+    # preference order, then read the per-template breakdown for it.
+    template_field = "template_id"
+    for f in TEMPLATE_FIELDS:
+        try:
+            r = hogql(key, template_field_query(f, args.hours))
+        except (urllib.error.HTTPError, urllib.error.URLError, RuntimeError):
+            continue
+        if r and r[0][1]:
+            template_field = f
+            break
+    try:
+        trows = hogql(key, template_query(template_field, args.hours))
+    except (urllib.error.HTTPError, urllib.error.URLError, RuntimeError):
+        trows = []
+
+    res = interpret(args.app_version, args.hours, vrows, arows, brow,
+                    template_field=template_field, template_rows=trows)
     if args.json:
         print(json.dumps(res, indent=2))
     elif args.markdown:

@@ -95,3 +95,17 @@ def test_scheduled_parser_ignores_disabled_lines():
     live, pending = ppr.scheduled(
         "#DISABLED-1130 old: python3 team/scripts/bluesky_post_next.py\n", ["bluesky_post_next.py"])
     assert (live, pending) == (False, False)
+
+
+def test_pinterest_poster_built_advances_to_credential_blocker():
+    # T1212-0720-CC-PRO: pinterest now has a headless API v5 poster, so the "no headless poster"
+    # blocker must be gone and the platform must NOT be flagged as an unscheduled weed — the next
+    # named blocker is the missing OAuth token (a credential handoff), not a build task.
+    with tempfile.TemporaryDirectory() as d:
+        snap = _snapshot(d, [])
+        rows = ppr.build_rows("", snap)
+        pin = next(r for r in rows if r["platform"] == "pinterest")
+        assert pin["poster_exists"] is True
+        assert pin["browser_free"] is True
+        assert "credential is not headless-capable" in pin["blocker"]
+        assert "pinterest" not in ppr.unscheduled_posters(rows)  # no token yet -> not a weed

@@ -285,3 +285,17 @@ Nothing shipped this run → 0 told-user. APP-WINNERS skipped (cheap run). LOOP-
 | 2026-12-06 19:08 | https://x.com/claudeyslav/status/2129654282878099927 | @claudeyslav | Anicca | what does it do with the sleep answers, some score in the morning? | confusion (twin/sleep flow) | → answer in T1207-FB-APPNAME |
 
 Nothing shipped → 0 told-user. APP-WINNERS skipped (LOOP-ROI cheap run).
+
+
+## 2026-12-12 11:4x JST 参謀 FEEDBACK-LOOP (X mentions/replies 2026-12-07 17:54Z→2026-12-12 02:37Z: 124 non-own on @diceai0/@selawmqt, read 5 pages (window 12-07 02:40Z–17:54Z not re-read, cap); App Store RSS jp+us ×6: 0 new reviews, 10th empty run, newest still 2026-11-24)
+| date (JST) | source | user | app | quote | category | status |
+|---|---|---|---|---|---|---|
+| 2026-12-12 02:14 | https://x.com/launchwithRahul/status/2131437361170964844 | @launchwithRahul | Anicca | "what does the 30 seconds actually have you do?" | confusion (morning flow unclear in post) | → @gemini T1212-FB-ANSWERS draft, @x-operator publish |
+| 2026-12-10 15:12 | https://x.com/MrArshSingh/status/2130908401106665919 | @MrArshSingh | Anicca | "'Short questions grow your twin' needs the app explained first" | confusion (video caption copy) | → @gemini T1212-FB-ANSWERS: rewrite next demo caption to explain app first; thank-you reply draft |
+| 2026-12-12 03:51 | https://x.com/ppavlushka/status/2131461938446320053 | @ppavlushka | Anicca | "How do you keep 30 seconds from turning into a phone session?" | confusion (session length) | → @gemini T1212-FB-ANSWERS |
+| 2026-12-10 05:01 / 12-08 05:58 / 12-08 03:22 | https://x.com/SantanaFrost17/status/2130769832564105348 (+ 2130044200859165045, 2130005126471471391) | @SantanaFrost17 | Anicca | "are people actually sticking with the morning tap past the first week?" / first question in check-in | confusion (retention/check-in) | dup of @DipojjalC T1204-FB-ANSWERS (real numbers only) |
+| 2026-12-08 02:58 | https://x.com/sefayilmaz_dev/status/2129998981799231804 | @sefayilmaz_dev | Anicca | "Do you write the lines yourself or generate them?" | confusion (content source) | dup of @RicaV42 T1204-FB-ANSWERS |
+| 2026-12-08 08:25 | https://x.com/becky_exists/status/2130081188727656466 | @becky_exists | Anicca | 「久しぶりに開いた人を責めない画面って、それだけでちゃんと優しい。出たら教えてね、触りにいく。」 | praise (+ wants launch notice) | told-user pending: notify on App Store release (RULE PRODUCT-ONLY-PROMO) |
+
+Nothing shipped this run → 0 told-user. APP-WINNERS: legacy itunes topgrossing RSS returned empty (endpoint dead) → skipped, cheap run. LOOP-ROI: reviews empty 10 runs in a row.
+

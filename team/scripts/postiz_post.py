@@ -16,6 +16,29 @@ sys.path.insert(0, HERE)
 import tiktok_post as tp  # reuse key/owners/upload helpers
 
 LEDGER = os.path.join(tp.ROOT, "team", "metrics", "postiz-posts.jsonl")
+DEST = os.path.join(tp.ROOT, "team", "distribution", "shortform", "marketing-destinations.json")
+
+
+def resolve_account(platform: str, account: str) -> tuple[str, str]:
+    """(owner, integration_id). The owners block carries a wildcard owner row (e.g.
+    `instagram | * | muse`) for accounts whose Postiz integration id lives only in
+    marketing-destinations.json, so fall back to that canonical file instead of failing
+    'no integration id'. Ownership still comes from the post-gate-owners block."""
+    try:
+        return tp.resolve(platform, account)
+    except SystemExit:
+        pass
+    owner_row = next((r for r in tp.owners_block()
+                      if len(r) >= 3 and r[0] == platform and r[1] == "*"), None)
+    if owner_row is None:
+        raise SystemExit(f"BLOCKED: {platform}:{account} has no owner row in the post-gate-owners block")
+    dest = json.loads(open(DEST, encoding="utf-8").read())
+    for t in (dest.get("targets") or []) + (dest.get("holds") or []):
+        if (t.get("platform") or "") != platform:
+            continue
+        if account in {t.get("postiz_profile"), t.get("native_handle")} and t.get("integration_id"):
+            return owner_row[2], t["integration_id"]
+    raise SystemExit(f"BLOCKED: no integration id for {platform}:{account}")
 
 
 def settings_for(platform, title, photo):
@@ -55,7 +78,7 @@ def main():
     for p in x.media:
         is_photo = x.photo or (x.platform in ("tiktok", "instagram") and not p.lower().endswith((".mp4", ".mov")))
         tp.prepare_media(p, photo=is_photo)
-    owner, iid = tp.resolve(x.platform, acct)
+    owner, iid = resolve_account(x.platform, acct)
     if owner != x.poster:
         raise SystemExit(f"BLOCKED: {x.platform}:{acct} owned by {owner}")
     if not x.dry_run and tp.disabled_in_postiz(tp.postiz_key(), iid, refresh=x.refresh_integrations):

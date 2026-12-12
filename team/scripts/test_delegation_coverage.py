@@ -8,7 +8,8 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from delegation_coverage import (
     JST, box_loop_starts, classify, compute, iter_open_tasks,
-    load_activity_times, parse_ts, release_stale_claims, retired_ids_in, stamp_text,
+    is_dormant_backlog, load_activity_times, parse_ts, release_stale_claims,
+    retired_ids_in, stamp_text, task_date,
 )
 
 NOW = dt.datetime(2026, 12, 1, 9, 20, tzinfo=JST)
@@ -234,6 +235,91 @@ class TestReleaseStaleFinishedClaim(unittest.TestCase):
                 "— CLAIMED commandcode@box 2026-12-05 12:13 JST\n",
             )
             self.assertEqual(release_stale_claims(root, self.NOW, {"T1203-0040-PROFILE-PASTE"}), [])
+
+
+class TestCoverageDenominator(unittest.TestCase):
+    """T1212-1030-COVERAGE-METRIC: a 300-line graveyard of id-less notes and 7d+
+    dormant queue pinned coverage at ~0 while the box loop finished a task every
+    ~4 min. Work the id-keyed claim pipeline can never touch (id-less notes) and
+    stale unclaimed backlog must not sit in the coverage denominator."""
+
+    NOW = dt.datetime(2026, 12, 12, 11, 0, tzinfo=JST)
+
+    def _root(self, d, inbox, act=""):
+        root = Path(d)
+        (root / "team" / "inbox").mkdir(parents=True)
+        (root / "team" / "ACTIVITY.md").write_text(act)
+        (root / "team" / "inbox" / "command-code.md").write_text(inbox)
+        return root
+
+    def test_task_date_parses_both_id_forms_and_leading_date(self):
+        self.assertEqual(task_date("T261211-1835-X", None), dt.date(2026, 12, 11))
+        self.assertEqual(task_date("T1203-0040-X", None), dt.date(2026, 12, 3))
+        self.assertEqual(
+            task_date(None, "2026-11-20 10:00 JST from @sanbo: old nudge"),
+            dt.date(2026, 11, 20))
+        self.assertEqual(task_date(None, "@muse 2026-12-01 do x"), dt.date(2026, 12, 1))
+        self.assertIsNone(task_date(None, "STALE: hold; only S1 work if you come back."))
+        self.assertIsNone(task_date("T999999-X", None))  # invalid month -> no date
+
+    def test_idless_and_dormant_excluded_from_denominator(self):
+        notes = "".join(
+            f"- [ ] 2026-11-20 10:0{i} JST from @sanbo: old nudge {i}\n" for i in range(3)
+        )
+        old_ids = "".join(
+            f"- [ ] @command-code T1115-090{i}-OLD: never worked {i}\n" for i in range(3)
+        )
+        live = ("- [~] @command-code T1212-1100-LIVE: do it "
+                "— CLAIMED commandcode@box 2026-12-12 10:59 JST\n")
+        with tempfile.TemporaryDirectory() as d:
+            root = self._root(d, notes + old_ids + live)
+            out = compute(root, self.NOW)
+            self.assertEqual(out["open_tasks"], 7)
+            self.assertEqual(out["idless_open"], 3)
+            self.assertEqual(out["stale_backlog"], 6)  # 3 notes + 3 old ids
+            self.assertEqual(out["active_open"], 1)
+            self.assertEqual(out["in_progress_real"], 1)
+            self.assertEqual(out["coverage"], 1.0)  # not 1/7 ~= 0.14
+
+    def test_recent_unclaimed_id_stays_in_denominator(self):
+        recent = "- [ ] @command-code T1212-1100-QUEUED: today's queue\n"
+        live = ("- [~] @command-code T1212-1101-LIVE: do it "
+                "— CLAIMED commandcode@box 2026-12-12 10:59 JST\n")
+        with tempfile.TemporaryDirectory() as d:
+            root = self._root(d, recent + live)
+            out = compute(root, self.NOW)
+            self.assertEqual(out["stale_backlog"], 0)
+            self.assertEqual(out["active_open"], 2)
+            self.assertEqual(out["coverage"], 0.5)
+
+    def test_stale_claim_never_ages_out(self):
+        # A silent [~] claim is a delegation defect, not backlog — it must stay in
+        # the denominator (and be penalised), never be hidden as dormant.
+        live = ("- [~] @command-code T1115-0900-STUCK: silent claim "
+                "— CLAIMED commandcode@box 2026-11-15 09:00 JST\n")
+        with tempfile.TemporaryDirectory() as d:
+            root = self._root(d, live)
+            out = compute(root, self.NOW)
+            self.assertEqual(out["stale_backlog"], 0)
+            self.assertEqual(out["active_open"], 1)
+            self.assertEqual(out["stale_claimed"], 1)
+            self.assertEqual(out["coverage"], 0.0)
+            self.assertEqual(out["score"], 0.0)
+
+    def test_box_loop_health_visible_over_old_backlog(self):
+        # The reported symptom: 30 old [ ] lines + one fresh box-loop START read
+        # in_progress_real=0 / coverage 0.0. After the fix the fresh START counts.
+        old = "".join(f"- [ ] @command-code T1115-08{i:02d}-OLD: {i}\n" for i in range(30))
+        act = ("- 2026-12-12 10:58 JST | @command-code (box loop) | START | "
+               "T1212-1058-FRESH claimed by commandcode@box (self-driven loop)\n")
+        with tempfile.TemporaryDirectory() as d:
+            root = self._root(d, old, act)
+            out = compute(root, self.NOW)
+            self.assertEqual(out["open_tasks"], 31)
+            self.assertEqual(out["stale_backlog"], 30)
+            self.assertEqual(out["active_open"], 1)
+            self.assertEqual(out["in_progress_real"], 1)
+            self.assertEqual(out["coverage"], 1.0)
 
 
 if __name__ == "__main__":

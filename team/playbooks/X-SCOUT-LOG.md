@@ -873,3 +873,19 @@
 - https://x.com/i/status/2131726247214330362 — @Nowak1990P: claims X replaced public view count with a Grok button → info only; x-metrics-reader reads API impression_count, so no change. NOT adopted.
 - https://x.com/i/status/2131722679346749801 — @mohdkamil05: prompt injection = RCE for tool-using agents → already covered by untrusted-data rules; info only.
 - (b) skipped (not first run of JST day). Skipped: GitHub-repo listicles, crypto/airdrop, giveaway/promo spam, @grok auto-replies, own post. Nothing adopted this run.
+## 2026-12-13 00:3x JST run (window ~3h + daily remote-role search, 5 searches)
+- https://x.com/i/status/2131421057898746208 — @Thee_klaan(845f, L65): Begun AI list of 60 remote AI-training expert roles ($70–200/h) → QUEUED to LM loop: scan list for fintech/AML/JA-language rows only (no PM/engineer).
+- https://x.com/i/status/2131740270509375972 — @Rohan_p15: AI habit coach, hardest part = day-3 open → behavior-change peer; reply target → X-Operator.
+- https://x.com/i/status/2131766696197136702 — @aifirstapps: asks why people renew habit/health apps after month 1 → reply target → X-Operator.
+- https://x.com/i/status/2131732448413458668 — @xMattDemon(804f, L19): BIP day 15, first 2 trials (yearly+weekly) → BIP app peer; reply target → X-Operator.
+- https://x.com/i/status/2131768537689792561 — @Baconbrix(71K, L42): iPhone simulators in Grok Bot via npx serve-sim --tunnel → Grok Bot peer, big account; reply target → X-Operator. Info only (iOS demo recording is pickle's existing flow; not adopted).
+- https://x.com/i/status/2131731149613596743 — @kepochnik(25K, L45): built free X Wrapped, reply-guy 6.9M impressions → growth data; reply target → X-Operator.
+- https://x.com/i/status/2131769026946670715 — @elizze_aa: Grok bot quota burned by chat-style use, 7 mistakes/4 rules → info only (grok-bot-overhead-reduction skill already covers); NOT adopted.
+- Skipped: Grok Bot "trading desk" prompt shills, $40→$1,328 trading claims, "comment DATA" / typist-translator freshers jobs (scam pattern), micro1 engineer/consultant roles (PM/engineer excluded or not a true fit), crypto/airdrop. Nothing adopted this run.
+## 2026-12-13 03:36 JST run (window 3h, 4 searches; jobs search skipped — daily only)
+- https://x.com/i/status/2131811445637599378 — @Texas_Twins_Dad(13.8K, L8): "was using Grok Bot all wrong", moving from per-task bots to a company of bots → zero-human peer; reply target → X-Operator.
+- https://x.com/i/status/2131811799179677880 — @jimaggie(17.6K): daily Grok Bot tips account (map inside Pages) → big Grok Bot peer; reply target → X-Operator. Info only.
+- https://x.com/i/status/2131812893100327290 — @shalom_luke(1.2K): replaced 3 team members with Grok Bot this quarter → zero-human-company peer; reply target → X-Operator.
+- https://x.com/i/status/2131817624803647622 — @lauradfiedler: one bot email inbox + plus-aliases (+invoices,+hr) routed per department bot → info only (we already run per-agent AgentMail inboxes); NOT adopted.
+- https://x.com/i/status/2131806410853822918 — @justinfredette: Army SMEAC brief (situation/mission/intent…) as agent prompt format → info only; existing dispatch rules (goal/context/success criteria) already cover; NOT adopted.
+- Skipped: trading-desk/memecoin prompt shills, "f*cking insane" quote-bait, @grok auto-replies, Vger/ExpoBizAI promo, Task Center recruiting. Nothing adopted this run.

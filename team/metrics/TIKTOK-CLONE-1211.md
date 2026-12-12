@@ -108,3 +108,9 @@ Note: per-post views are lifetime-to-read cumulative, ~4.5 days after the 12/08 
 | @obou_anicca hook (source B) | cmxe2avpq05bjlw07tzohby3f | 836 | 13 | 0 | 0 | 2026-12-12 |
 
 Both hook posts read identical to the 12/08+4.5d read (898/15, 836/13) — plateau or provider-side sync lag; weak signal either way. Baseline for the 12/13 IG clone re-measure stands at these numbers. Side effect: fill_post_metrics.py ran on import — POST-LOG.csv filled 102 rows (no source 96), post-metrics.json refreshed (61 posts, 0 errors).
+
+## R3 read — 2026-12-13 04:10 JST (Postiz analytics API, fo 0400 fire)
+R3 listicle-hook batch read via Postiz public API (posts since 12/12 19:00 JST):
+- Same-hour tag posts: jp 118/3, jp4 84/1, obou 76/0, buddha 28/0.
+- CAVEAT: Postiz analytics does not reconcile with the 12/08 TikTok-direct read (Hook B cmxjt46hb0vldmx07v21sbz7x reads 157/6 in Postiz vs 898/15 direct). Treat Postiz numbers as provider-side lag, not platform truth. Authoritative re-check stays the T1212-0945 direct reads (Hook A 12/13 15:30 JST, Hook B 21:30 JST).
+- No laggard posts for he/jpx/jp in this window yet.

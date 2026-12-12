@@ -79,6 +79,18 @@ def decontaminate(eval_items, train_texts):
             leaks.append((i, "substring50"))
     return leaks
 
+Z_BETA_80 = 0.8416212335729143  # one-sided power 0.80
+
+def detectable_delta(baseline_p, n_per_arm):
+    """Smallest DR gain detectable at one-sided alpha=0.05, power=0.80
+    (normal approximation, equal arms). At n=1000 and p=0.2 this is ~0.045:
+    the n>=1000 gate alone cannot certify a 2pt gain."""
+    return (ALPHA_Z + Z_BETA_80) * math.sqrt(2 * baseline_p * (1 - baseline_p) / n_per_arm)
+
+def required_n_per_arm(baseline_p, delta):
+    """Per-arm n for one-sided alpha=0.05, power=0.80 to detect `delta`."""
+    return math.ceil((ALPHA_Z + Z_BETA_80) ** 2 * 2 * baseline_p * (1 - baseline_p) / delta ** 2)
+
 def two_prop_z(x1, n1, x2, n2):
     """z for p_candidate - p_incumbent > 0. x=successes."""
     if n1 <= 0 or n2 <= 0:
@@ -143,7 +155,15 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--manifest")
     ap.add_argument("--seal", help="print SHA-256 of a canonical eval file and exit")
+    ap.add_argument("--power", nargs=2, type=float, metavar=("BASELINE_P", "DELTA"),
+                    help="print required n/arm and the delta detectable at n=1000/arm")
     a = ap.parse_args(argv)
+    if a.power:
+        p, delta = a.power
+        print(f"baseline_p={p} delta={delta}: required n/arm={required_n_per_arm(p, delta)} "
+              f"(one-sided alpha=0.05, power=0.80); detectable delta at n=1000/arm="
+              f"{detectable_delta(p, MIN_N):.4f}")
+        return 0
     if a.seal:
         print(sha256_file(Path(a.seal)))
         return 0

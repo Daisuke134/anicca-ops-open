@@ -59,5 +59,47 @@ class ParsePostCtPairs(unittest.TestCase):
         self.assertTrue(all(p["day"] == "2026-12-01" for p in pairs))
 
 
+DOTTED = """## 2026-12-02 09:00 JST run (09:00 slot) @diceai0
+- EN connect o1: 2131817817359991005 link self-reply o1link: 2131817817359991006 ct=instagram_anicca.en_bio
+- Day 33 d1: 2131817817359991007 link self-reply d2: 2131817817359991008 ct=x-diceai0-connect-en-1129.
+"""
+
+
+class DottedSlug(unittest.TestCase):
+    """Dotted canonical ct slugs (bio links) must parse whole, not truncate at the dot.
+
+    Before 2026-12-13 the ct regex stopped at the first dot, so `instagram_anicca.en_bio`
+    parsed as `instagram_anicca` and its taps were attributed to a ct that never maps
+    back to the post. The trailing sentence period on `ct=...-1129.` must be dropped,
+    not glued onto the ct.
+    """
+
+    def setUp(self):
+        fh = tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8")
+        fh.write(DOTTED)
+        fh.close()
+        self.path = fh.name
+
+    def tearDown(self):
+        os.unlink(self.path)
+
+    def test_interior_dot_kept(self):
+        by_ct = {p["ct"]: p for p in ctt.parse_post_ct_pairs(self.path, "2026-12-02", "2026-12-02")}
+        self.assertIn("instagram_anicca.en_bio", by_ct)
+        self.assertNotIn("instagram_anicca", by_ct)
+
+    def test_trailing_period_stripped(self):
+        by_ct = {p["ct"] for p in ctt.parse_post_ct_pairs(self.path, "2026-12-02", "2026-12-02")}
+        self.assertIn("x-diceai0-connect-en-1129", by_ct)
+        self.assertNotIn("x-diceai0-connect-en-1129.", by_ct)
+
+    def test_parsed_cts_satisfy_canonical_contract(self):
+        # Every ct the parser extracts must be one the live /go handler preserves
+        # unchanged, so the two rules cannot drift (ct_contract parity).
+        import ct_contract
+        for p in ctt.parse_post_ct_pairs(self.path, "2026-12-02", "2026-12-02"):
+            self.assertTrue(ct_contract.handler_preserves(p["ct"]), p["ct"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

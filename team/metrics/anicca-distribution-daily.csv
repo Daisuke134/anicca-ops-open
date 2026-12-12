@@ -43,3 +43,7 @@ date,source,metric,value,note
 2026-12-12,revenuecat,active_subs_mrr,"4 subs / MRR 12.34","active trials 1 (was 0 on 12-08: first new trial); revenue28d 0; new customers28d 301 (+21 vs 12-08)"
 2026-12-12,asc,first_downloads,unknown,"ios-daily.csv not refreshed"
 2026-12-12,tumblr,posts_published,0,"Saturday: no post by rule; stop decision due 2026-12-14 if 0 human clicks"
+2026-12-13,posthog,human_app_store_click,unknown,"PostHog connector still needsAuth; not estimated"
+2026-12-13,revenuecat,active_subs_mrr,unknown,"not re-read this pass; last known 12-12: 4 subs / MRR 12.34"
+2026-12-13,asc,first_downloads,unknown,"ios-daily.csv not refreshed"
+2026-12-13,tumblr,posts_published,0,"Sunday: no post by rule; 0 human Tumblr clicks, stop decision due 2026-12-14"

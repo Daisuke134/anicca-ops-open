@@ -70,6 +70,16 @@ def test_missing_rollback_blocks():
         m, base = make(t, [LONG], ["other"], rollback={})
         assert any("rollback" in r for r in g.evaluate(m, base))
 
+def test_power_at_n1000_cannot_certify_small_gain():
+    # p=0.2, n=1000/arm detects only ~4.5pt at 80% power; a 2pt gain needs ~4.9k/arm
+    assert 0.04 < g.detectable_delta(0.2, 1000) < 0.05
+    assert 4900 < g.required_n_per_arm(0.2, 0.02) < 5000
+    assert g.required_n_per_arm(0.2, 0.05) < 1000
+
+def test_power_monotone_in_n_and_delta():
+    assert g.detectable_delta(0.2, 4000) < g.detectable_delta(0.2, 1000)
+    assert g.required_n_per_arm(0.2, 0.01) > g.required_n_per_arm(0.2, 0.02)
+
 if __name__ == "__main__":
     for name, fn in sorted(dict(globals()).items()):
         if name.startswith("test_"):

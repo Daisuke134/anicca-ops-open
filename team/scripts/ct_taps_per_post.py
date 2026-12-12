@@ -47,9 +47,25 @@ PROJECT = "327882"
 HOGQL_URL = f"https://us.posthog.com/api/projects/{PROJECT}/query/"
 
 ID_RE = re.compile(r"\b(21\d{17})\b")
-CT_RE = re.compile(r"\bct=([a-zA-Z0-9_\-]+)")
-SLUG_RE = re.compile(r"\bslug (?:ct=)?([a-zA-Z0-9_\-]+)")
-CT_SPACE_RE = re.compile(r"\bct ([a-z0-9][a-z0-9\-]{5,79})")
+# A ct token in prose. The charset/limit mirror the canonical handler contract
+# (team/scripts/ct_contract.py HANDLER_CT_PATTERN = ^[A-Za-z0-9._-]{1,64}$). Dots
+# are part of real canonical slugs (`instagram_anicca.en_bio`) the live /go
+# handler preserves, so the token must include them. A trailing sentence period
+# (`ct=x-diceai0-connect-en-1129.`) is stripped after capture, not treated as
+# part of the ct. Before this, the parser stopped at the first dot and truncated
+# every dotted slug, so those posts' taps were attributed to a ct that never
+# resolved back to the post (attribution fragmentation).
+CT_TOKEN = r"[A-Za-z0-9._-]{1,64}"
+CT_RE = re.compile(r"\bct=(" + CT_TOKEN + r")")
+SLUG_RE = re.compile(r"\bslug (?:ct=)?(" + CT_TOKEN + r")")
+CT_SPACE_RE = re.compile(r"\bct ([a-z0-9][a-z0-9._-]{5,63})")
+
+
+def _clean_ct(token):
+    """Drop a trailing sentence period from a captured ct, keep interior dots."""
+    return token.rstrip(".")
+
+
 SECTION_RE = re.compile(r"(?m)^## ")
 OVERRIDES = os.path.join(REPO, "files", "eval", "distribution", "ct-post-overrides.json")
 
@@ -129,7 +145,7 @@ def parse_post_ct_pairs(path: str, day_from: str, day_to: str):
             ct = None
             mm = CT_RE.search(line) or SLUG_RE.search(line) or CT_SPACE_RE.search(line)
             if mm:
-                ct = mm.group(1)
+                ct = _clean_ct(mm.group(1))
             ids = ID_RE.findall(line)
             if ct and ids:
                 # ct belongs to the nearest post id on the line (the reply), else the original

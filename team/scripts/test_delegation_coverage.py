@@ -134,6 +134,81 @@ class TestBoxLoopAndSixDigitIds(unittest.TestCase):
         self.assertIn("T261211-1835-GEMINI-LOOP-LIVENESS", starts)
 
 
+class TestBoxLoopStartOrHeartbeatCounts(unittest.TestCase):
+    """T1213-0231-COVERAGE-COUNT-BOXLOOP: a fresh box-loop START or heartbeat is
+    in-progress proof — it must count as in_progress_real even when the inbox
+    claim line has not landed — and a stale one must not. The synthetic row also
+    has to survive the loose `| STATUS TASK_ID:` shape and the HEARTBEAT/PROGRESS
+    statuses (a running task writes those, not only START)."""
+
+    NOW = dt.datetime(2026, 12, 13, 3, 10, tzinfo=JST)
+
+    def _run(self, act, inbox=None):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "team" / "inbox").mkdir(parents=True)
+            (root / "team" / "ACTIVITY.md").write_text(act)
+            if inbox:
+                (root / "team" / "inbox" / "command-code.md").write_text(inbox)
+            return compute(root, self.NOW)
+
+    def test_fresh_start_without_inbox_line_is_in_progress(self):
+        act = ("- 2026-12-13 03:05 JST | @command-code (box loop) | START | "
+               "T1213-0305-FRESH claimed by commandcode@box (self-driven loop)\n")
+        out = self._run(act)
+        self.assertEqual(out["in_progress_real"], 1)
+        self.assertEqual(out["samples"]["in_progress_real"][0]["id"], "T1213-0305-FRESH")
+
+    def test_fresh_heartbeat_without_inbox_line_is_in_progress(self):
+        # A running loop task that has only a heartbeat line (no START in window,
+        # no inbox claim) is still in progress.
+        act = ("- 2026-12-13 03:05 JST | @command-code (box loop) | HEARTBEAT | "
+               "T1213-0305-BEAT still working\n")
+        out = self._run(act)
+        self.assertEqual(out["in_progress_real"], 1)
+        self.assertEqual(out["samples"]["in_progress_real"][0]["id"], "T1213-0305-BEAT")
+
+    def test_loose_start_shape_without_inbox_line_is_in_progress(self):
+        # `| START TASK_ID:` (no pipe after the status) — a real @fo/loop shape —
+        # must count, not be dropped for formatting.
+        act = ("- 2026-12-13 03:05 JST | @command-code (box loop) | START "
+               "T1213-0305-LOOSE: claimed, working\n")
+        out = self._run(act)
+        self.assertEqual(out["in_progress_real"], 1)
+
+    def test_stale_start_and_heartbeat_are_not_in_progress(self):
+        # One fresh sample + one stale sample: the 40-min-old heartbeat is not
+        # in progress, so it must not be counted nor read in_progress_real.
+        act = ("- 2026-12-13 02:30 JST | @command-code (box loop) | HEARTBEAT | "
+               "T1213-0230-STALE still working\n")
+        out = self._run(act)
+        self.assertEqual(out["in_progress_real"], 0)
+
+    def test_done_status_is_not_in_progress(self):
+        act = ("- 2026-12-13 03:05 JST | @command-code (box loop) | DONE | "
+               "T1213-0305-DONE → out/T1213-0305-DONE.md\n")
+        out = self._run(act)
+        self.assertEqual(out["in_progress_real"], 0)
+
+    def test_claimed_task_with_fresh_heartbeat_is_in_progress(self):
+        # The `[~]` claim exists (no CLAIMED stamp) and the only fresh proof is a
+        # box-loop heartbeat — the exact "claim + fresh START/heartbeat" ask.
+        act = ("- 2026-12-13 03:05 JST | @command-code (box loop) | HEARTBEAT | "
+               "T1213-0305-CLAIM working\n")
+        inbox = "- [~] @command-code T1213-0305-CLAIM: do it\n"
+        out = self._run(act, inbox)
+        self.assertEqual(out["in_progress_real"], 1)
+        self.assertEqual(out["stale_claimed"], 0)
+
+    def test_claimed_task_with_stale_heartbeat_is_stale(self):
+        act = ("- 2026-12-13 02:20 JST | @command-code (box loop) | HEARTBEAT | "
+               "T1213-0220-CLAIM working\n")
+        inbox = "- [~] @command-code T1213-0220-CLAIM: do it\n"
+        out = self._run(act, inbox)
+        self.assertEqual(out["in_progress_real"], 0)
+        self.assertEqual(out["stale_claimed"], 1)
+
+
 class TestRetiredIdsNotDoubleCounted(unittest.TestCase):
     """T261212-0230-COVERAGE-REAL-PRUNE: a task retired in one inbox ([x], [!],
     **SUPERSEDED**, or [-] OBSOLETE) must not read as open work from a requeued

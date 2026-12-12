@@ -162,6 +162,28 @@ def test_activity_pipe_message_without_status_not_credited() -> None:
         assert workers["fo"].proofs == []
 
 
+def test_bluesky_jetstream_registered_and_heartbeat_reads_alive() -> None:
+    # T1213-0135: the Bluesky Jetstream daemon writes a health JSON that the
+    # liveness board must read, and it must be a registered worker or its proof
+    # is silently ignored.
+    import json
+    import tempfile
+    assert "bluesky-jetstream" in wl.CORE
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        (root / "team" / "health").mkdir(parents=True)
+        (root / "team" / "health" / "bluesky-jetstream.json").write_text(json.dumps({
+            "worker": "bluesky-jetstream", "status": "OK", "host": "box",
+            "as_of_jst": NOW.strftime("%Y-%m-%d %H:%M:%S JST"),
+            "last_heartbeat_jst": NOW.strftime("%Y-%m-%d %H:%M:%S JST"),
+            "messages_seen": 4276, "events_last_hour": 3,
+        }))
+        workers = {"bluesky-jetstream": wl.Worker("bluesky-jetstream")}
+        wl.collect_health_files(root, workers, NOW)
+        assert workers["bluesky-jetstream"].proofs, "heartbeat JSON was not read"
+        assert workers["bluesky-jetstream"].status(NOW) == "ALIVE"
+
+
 if __name__ == "__main__":
     for fn in sorted(k for k in dict(globals()) if k.startswith("test_")):
         globals()[fn]()

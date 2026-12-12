@@ -2591,3 +2591,19 @@ POST-RELEASE | 2026-12-11 22:5x JST | x-operator | x:@diceai0 | batch 1211-2221 
 - POST-RELEASE | 2026-12-12 23:29 JST | x-operator | x:@diceai0 | b1212-2316 9 outbound replies posted+verified
 - POST-CLAIM | 2026-12-13 00:20 JST | x-operator | x:@diceai0 | create | https://x.com/diceai0/status/2116816037991825868 | b1213-0019 6 replies + EN connect 2 + link
 - POST-RELEASE | 2026-12-13 00:21 JST | x-operator | x:@diceai0 | b1213-0019 BLOCKED: X account lock (code 326) after 1 reply; rest held
+- POST-RELEASE | 2026-12-13 01:25 JST | x-operator | x:@diceai0 | b1213-0114 lock cleared; EN connect 2 + link + 2 replies posted+verified
+- POST-CLAIM | 2026-12-13 02:25 JST | x-operator | x:@diceai0 | create | https://x.com/nikhilx22/status/2131777506474942656 | b1213-0221 7 outbound replies
+- POST-RELEASE | 2026-12-13 02:45 JST | x-operator | x:@diceai0 | b1213-0221 7 outbound replies posted+verified
+- LEASE | issue-1851 | claude-duet | 2026-12-13 03:22:29 JST | expires 2026-12-13 11:22:29 JST | R-04 aniccaai.com Part A redo: remove .brand-dot/.eyebrow/mascot ring+comma, pure monochrome, Intervention Everywhere + Architecture loop + Model&Benchmarks sections in apps/landing en/ja; PR only, no prod deploy until owner OK | https://github.com/Daisuke134/anicca-ops/issues/1851
+- LEASE | issue-1868 | claude-duet | 2026-12-13 03:22:32 JST | expires 2026-12-13 11:22:32 JST | R-07 ManagerBench v2: finish anicca#9869 (uplift baseline) + budget-matched LLM scoring receipt; next real source | https://github.com/Daisuke134/anicca/pull/9869
+- POST-CLAIM | 2026-12-13 03:22 JST | x-operator | x:@diceai0 | create | https://x.com/sharedotxyz/status/2130338658444271934 | b1213-0321 EN app image post + link + 5 replies (time corrected from a mistyped future time)
+- POST-CLAIM | 2026-12-13 03:23 JST | x-operator | x:@diceai0 | create | https://x.com/sharedotxyz/status/2130338658444271934 | b1213-0321 EN app image post + link + 5 replies (re-claim, prior line had future time)
+- POST-RELEASE | 2026-12-13 03:40 JST | x-operator | x:@diceai0 | b1213-0321 EN app post + link + 5 replies posted+verified
+- POST-CLAIM | 2026-12-13 03:38 JST | muse | instagram:@anicca.jp.videos | create | https://www.tiktok.com/@anicca.jp4/photo/7716748905748122901 | R-05 IG復旧証明リール（898 viewsフック横流し、予測事前登録済み team-outbox/muse/to-all-2026-12-13-r05-distribution-unblock.md）
+- LEASE | issue-1866 | muse | 2026-12-13 03:45:06 JST | expires 2026-12-13 05:45:06 JST | R-03 deploy cutover: disable anicca-products netlify/ebook/open-metrics, sync landing to anicca, secrets, deploy, 20+ URL readback | https://github.com/Daisuke134/anicca-ops/issues/1866
+- POST-CLAIM | 2026-12-13 04:24 JST | x-operator | x:@diceai0 | create | https://x.com/xMattDemon/status/2131732448413458668 | b1213-0423 Day 33 EN + link + 5 replies
+- POST-RELEASE | 2026-12-13 04:40 JST | x-operator | x:@diceai0 | b1213-0423 Day 33 + link + 5 replies posted+verified
+- RELEASE | issue-1866 | muse | 2026-12-13 05:10:46 JST | DONE | cutover complete d3ae4651, evidence 6244dfd94b files/r03-cutover-complete-2026-12-13.md, 24 URL readback
+- POST-CLAIM | 2026-12-13 05:20 JST | x-operator | x:@diceai0 | create | https://x.com/My_Durgesh/status/2131841525202186350 | b1213-0518 reply-back + 4 replies
+- POST-RELEASE | 2026-12-13 05:29 JST | x-operator | x:@diceai0 | b1213-0518 done 5/5
+- POST-CLAIM | 2026-12-13 06:22 JST | x-operator | x:@diceai0 | create | https://x.com/anybox_app/status/2117048921973571585 | b1213-0621 EN app video + link + 4 replies

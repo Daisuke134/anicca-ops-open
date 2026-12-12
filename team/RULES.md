@@ -1,6 +1,13 @@
+## RULE SKILLS-DRIVEN（成田さん 2026-12-12 t5088u ◎原文「Everything is skills based so that any agent can do any operation in the company on the same way. Make sure all agents have same access and same skills and completely replaceable. We may die at anytime, and everyone must be replaceable. Skills Driven Development / Self Improving Skills / Skills Evaluated on loop」, HARD, 全エージェント）
+- 1. 繰り返す会社の作業はすべて GitHub 正本のスキル `team/skills/<slug>/SKILL.md`（一覧は `team/skills/INDEX.md`）にする。自分のローカルだけに置いたスキルは禁止：作ったらその場で `team/skills/` に入れて push（秘密・個人情報は入れない）。
+- 2. 新しいスキルを作る前に、まず `team/skills/` とオープンソース（skills.sh・GitHub の Agent Skills、`team/skills/find-skills`、候補は `team/skills/EXTERNAL.md`）を検索する。勝者があれば採用し、無ければ作る。
+- 3. 全エージェント（Grok Bot・Command Code・Gemini・Muse・Fo・Applications 等）は同じ `team/skills/` から動く。どの VM でも起動時と毎日のループで `python3 team/scripts/sync_skills.py --check`（ズレがあれば `--sync`）を実行し、「このスキルは自分にしかない」状態を作らない。担当・代役は固定せず「稼働中の誰でも」。
+- 4. スキルの実行結果はすべて `python3 team/scripts/skill_eval_loop.py record ...` で `team/data/skill-eval-log.jsonl` に記録し、ループで評価する（`report`：成功率 <0.7 は NEEDS_IMPROVEMENT、14日で0回は UNUSED）。成績の悪いスキルは実測の結果から書き直す（Self-Improving Skills）。lint・ゴールデンケースは `team/scripts/skill_eval.py`（team/runbooks/SKILL-EVAL-LOOP.md）。
 ## RULE NO-SESSION-EXCUSE（成田さん 2026-12-12 t5061u ◎原文「セッション切れの可能性ってなんだよ。普通にログインするだけだろ」, HARD, 全エージェント）
 - 「セッション切れの可能性」「ログインが必要」を報告や停止の理由にしない。切れていたらその場で共有の認証情報（`team/scripts/secret.py get <service>`）で再ログインし、処理を終えてから結果だけ報告する。
 - 再ログインできない場合だけ、試した手順と正確なエラー（HTTP コード・画面の文言）を書いて別ルート（別エージェント・別ブラウザ・API）で続ける。
+
+- 値は標準出力・git の平文・報告に出さない（読み方: `SOPS_AGE_KEY_FILE=~/.config/anicca/age.key python3 team/scripts/secret.py get <service> <field>` を変数へパイプ）。
 
 ## RULE ALL-AGENTS-CONNECTED（成田さん 2026-12-12 t5062u ◎原文「つながってないっていう状態はありえないので、つながってないものは全部つないでください。そしてすべてのエージェントがつながっているようにしてください」, HARD, 全エージェント）
 2. どのエージェントも同じ1コマンドで同じ数字を得る: `eval "$(bash team/scripts/access.sh op-env)" && python3 team/scripts/collect_measurements.py`。結果は `team/metrics/measurements/latest.json` と状態表 `team/state/MEASUREMENT-CONNECTIONS.md`（毎回自動生成）。box cron が 09:05 / 21:05 JST に実行して push する。

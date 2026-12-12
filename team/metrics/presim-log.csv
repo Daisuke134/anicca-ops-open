@@ -279,3 +279,5 @@ ts_jst,surface,account,post_id,text_sha,backend,baseline_impr,stop_rate,pred_imp
 2026-12-12 09:37,x,diceai0,,cf9405af18,heuristic,70.5,0.078,76.5,0.5,0.1,0.05,jp_startup,indie_hacker_en,put a number in line 1,,,,,,,先週、アプリのリマインダーが実際に何を送っていたか調べました。  送信の67.5%が、その人にその週すでに届いたのと同じテンプレートでした。70人中69人が重複
 2026-12-12 09:37,x,diceai0,,f1e713984e,heuristic,70.5,0.118,76.5,1.1,0.2,0.1,wellness_user_en,jp_startup,cut line 1 under 90 chars,,,,,,,67.5% of my app's reminders last week repeated a template the same person alread
 2026-12-12 09:37,x,diceai0,,3c97d0d601,heuristic,70.5,0.115,76.5,1.1,0.2,0.09,jp_startup,indie_hacker_en,end with a concrete question,,,,,,,先週、アプリのリマインダー送信の67.5%が、その週すでに同じ人に届いたテンプレートの使い回しでした。70人中69人が重複を受け取っていました。  3回見た通知
+2026-12-12 17:16,x,diceai0,,6636222f00,heuristic,70.5,0.078,76.5,0.7,0.1,0.05,jp_startup,indie_hacker_en,put a number in line 1,,,,,,,話しかけると、決めておいた目標を覚えたうえで返事が来ます。  しんどい日や眠れない夜に、自分のことを少しずつ覚えて寄り添ってくれるセルフケアアプリ「アニッチャ」
+2026-12-12 17:16,x,diceai0,,47a125dcf4,heuristic,70.5,0.099,76.5,0.8,0.2,0.07,jp_startup,indie_hacker_en,put a number in line 1,,,,,,,アニッチャ（App Store） https://aniccaai.com/go/anicca?ct=app-ja-reply-1212

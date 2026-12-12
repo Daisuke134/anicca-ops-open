@@ -1,9 +1,62 @@
 {
-  "generated_at": "2026-12-05 14:24 JST",
+  "generated_at": "2026-12-12 14:50 JST",
   "results": [
     {
-      "skill": "company-brain",
+      "skill": "x-growth-playbook",
       "findings": [],
+      "pass": true
+    },
+    {
+      "skill": "x-persuasion",
+      "findings": [
+        {
+          "level": "WARN",
+          "rule": "golden-cases",
+          "detail": "no team/eval/skills/<skill>/cases.json eval suite"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "skill": "x-diceai0-posting-run",
+      "findings": [],
+      "pass": true
+    },
+    {
+      "skill": "x-metrics-reader",
+      "findings": [
+        {
+          "level": "WARN",
+          "rule": "frontmatter-name",
+          "detail": "name='X metrics reader' != dir 'x-metrics-reader'"
+        },
+        {
+          "level": "WARN",
+          "rule": "error-recovery",
+          "detail": "no error-recovery section (failures -> fixes)"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "skill": "x-reply-targeting",
+      "findings": [
+        {
+          "level": "WARN",
+          "rule": "concrete-command",
+          "detail": "no concrete command block/inline command"
+        },
+        {
+          "level": "WARN",
+          "rule": "error-recovery",
+          "detail": "no error-recovery section (failures -> fixes)"
+        },
+        {
+          "level": "WARN",
+          "rule": "golden-cases",
+          "detail": "no team/eval/skills/<skill>/cases.json eval suite"
+        }
+      ],
       "pass": true
     }
   ]

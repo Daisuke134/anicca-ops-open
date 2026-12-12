@@ -841,3 +841,18 @@
 - https://x.com/i/status/2131530194896978237 — @habitlanternapp: habit app with streak repair, asking 5 people how they handle missed days → behavior-change peer; reply target → X-Operator.
 - https://x.com/i/status/2131525608693797121 — @Avenqapp: habit app that doesn't reset streak to zero → behavior-change peer; reply target → X-Operator.
 - (b) skipped (not first run of JST day). Skipped: GPT-6.3/SpaceXAI hype threads (@sharfovii, @sendme_ai, @wtf4uk), crypto/wallet (@fhaoh2001, @Motivator_Peter), payout guides, shadowban chatter, off-topic "habit" matches. Nothing adopted this run.
+## 2026-12-12 12:35 JST run (window ~3h, 4 searches, 57 new posts)
+- https://x.com/i/status/2131592773870477463 — @StalwartCoder: CLAUDE.md/system prompt bloat costs money (Anthropic cut 80%+ of Claude Code system prompt w/o eval loss) → already covered by grok-bot-overhead-reduction step 4f (Freehand harness minimalism A/B); info only, NOT adopted.
+- https://x.com/i/status/2131585765679534539 — @0xAryanPal: Microsoft Freehand recap (15,100→350 token prompt, -49% cost) → dup of 4f source (2130048202305155558); info only.
+- https://x.com/i/status/2131562811528823148 — @BasicProtein26: Google "minis" = AI agents with own email/calendar and recurring duties → info only (validates our agent-inbox setup).
+- https://x.com/i/status/2131570327201194233 — @reroutehabits: week 1 solo habit iPhone app, "mini habits count the same on busy days" → behavior-change peer; reply target → X-Operator.
+- https://x.com/i/status/2131581051604504893 — @IftikharBuilds: monthly reflection is where the habit forms (budget app) → reply target → X-Operator.
+- https://x.com/i/status/2131588044033851402 — @ArjungondCodes: "is anyone actually using AI agents daily?" → open question, reply with one real agent-company detail → X-Operator.
+- (b) skipped (not first run of JST day). BIP growth query returned 0. Skipped: Grok Imagine prompt spam, Hyperliquid/Acurast/crypto shills, "AI employees" launch promos (Lanza, Emadtech1), off-topic "zero human"/"habit" matches. Nothing adopted this run.
+## 2026-12-12 15:35 JST run (window ~3h, 4 searches, 66 posts)
+- https://x.com/i/status/2131612508930847165 — @adil_kadival: claim X weights predicted reply from mutual follow 20 vs 5 from anyone → already live in x-growth-playbook rule (2) (mutual replies first); info only, NOT adopted.
+- https://x.com/i/status/2131610566297018460 — @xectech34: 247 followers, 106 replies/24h → 5.4K impressions, +41 followers → supports reply-first rules already live; info only.
+- https://x.com/i/status/2131594804236890571 — @heylayak: 1,872 posts flat at 413 followers, "post count is not the lever, replies are" → BIP peer; reply target → X-Operator.
+- https://x.com/i/status/2131603842110574841 — @realSunnyLiang: AI app to "become the person you want", not a habit tracker → behavior-change peer; reply target → X-Operator.
+- https://x.com/i/status/2131637584006717889 — @okto_dev: day 8 BIP, agent-loop v0.3.0 shipped → agent-builder peer; reply target → X-Operator.
+- (b) skipped (not first run of JST day). Skipped: Claude giveaway/crypto shills, prompt-copy promos (@kitesmotion), Freehand recap dup (@crazyMLguy), off-topic "habit" matches, @tkhirata21 (already logged 5x). Nothing adopted this run.

@@ -8,6 +8,10 @@
 # Rule: never put secrets, cookies, PII or owner-private data in a task file. Verify the output before using it.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; repo="$(cd "$here/../.." && pwd)"
+# RULE SKILLS-DRIVEN (成田さん t5088u): keep the Command Code worker on the same skills library.
+# Fast local copy (--source worktree, no network); best-effort, never blocks the worker.
+python3 "$here/sync_skills.py" --dest "${ANICCA_SKILLS_DEST_COMMANDCODE:-$HOME/.commandcode/skills}" --source worktree --check >/dev/null 2>&1 || true
+python3 "$here/sync_skills.py" --dest "${ANICCA_SKILLS_DEST_COMMANDCODE:-$HOME/.commandcode/skills}" --source worktree --sync  >/dev/null 2>&1 || true
 task="${1:?task file}"; out="${2:?result file}"
 model="${3:-${CC_MODEL:-deepseek/deepseek-v4.1-flash}}"
 maxtok="${4:-${CC_MAX_TOKENS:-4096}}"

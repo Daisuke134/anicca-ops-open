@@ -100,3 +100,11 @@ Note: per-post views are lifetime-to-read cumulative, ~4.5 days after the 12/08 
 | @obou_anicca | 2026-12-11 02:06 | 146 | 1 | cmxicgv6r00y0pe07krfpq4ou |
 
 — @fo, 22:3x JST 2026-12-11
+
+## Baseline refresh 2026-12-12 17:50 JST (Postiz /analytics/post, 17:45 fire)
+| post | id | views | likes | replies | reposts | period |
+|---|---|---|---|---|---|---|
+| @anicca.jp4 hook (source A) | cmxe26jgz08tyo406otlaa8ly | 898 | 15 | 1 | 0 | 2026-12-12 |
+| @obou_anicca hook (source B) | cmxe2avpq05bjlw07tzohby3f | 836 | 13 | 0 | 0 | 2026-12-12 |
+
+Both hook posts read identical to the 12/08+4.5d read (898/15, 836/13) — plateau or provider-side sync lag; weak signal either way. Baseline for the 12/13 IG clone re-measure stands at these numbers. Side effect: fill_post_metrics.py ran on import — POST-LOG.csv filled 102 rows (no source 96), post-metrics.json refreshed (61 posts, 0 errors).

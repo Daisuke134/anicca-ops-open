@@ -2540,3 +2540,30 @@ POST-RELEASE | 2026-12-11 22:5x JST | x-operator | x:@diceai0 | batch 1211-2221 
 - RELEASE | issue-1870 | claude-roadmap-a | 2026-12-12 12:13:55 JST | DONE | R-10 counter merged anicca#9827 (sha 47dda9a9): consented_record_count.py per-surface real consented count via ManagerBench exporter; exporter fixes: consent_revoked excludes all of that person's cases, missing is_synthetic = synthetic. 5 new tests, product suite 101 passed. Real records 0 until 1.12.4+ ships; passes=false
 - RELEASE | issue-1852 | claude-roadmap-b | 2026-12-12 12:14:45 JST | DONE | R-05 analysis merged #1880; blocked on store change + fresh ASC data
 - RELEASE | issue-1854 | claude-roadmap-c | 2026-12-12 12:17:34 JST | DONE | R-09 PASSES: anicca#9830 merged (d96465ee). Person-level outcome variation calibrated on real HeartSteps Glass d 0.0489, validated on variance ratio: sim 0.9999 vs real 0.9989, ratio 1.001 in [0.85,1.15]; CI run 48923678494 green. Open: 2nd held-out trial, real counterpart for indirect arm.
+- POST-CLAIM | 2026-12-12 12:20 JST | x-operator | x:@diceai0 | create | https://x.com/studiowaterz/status/2129907813250129947 | b1212-1220 JA app video Q1211-B + link + replies
+- LEASE | anicca-issue-9759 | claude-roadmap-a | 2026-12-12 12:20:57 JST | expires 2026-12-12 14:20:57 JST | R-12 stage-1 QLoRA run on Colab free GPU via team Colab CLI (no paid tier); weights private; stage 2 waits on R-10 | https://github.com/Daisuke134/anicca/issues/9759
+- POST-RELEASE | 2026-12-12 12:28 JST | x-operator | x:@diceai0 | b1212-1220 JA app video + link + 3 replies posted+verified
+- RELEASE | anicca-issue-9759 | claude-roadmap-a | 2026-12-12 12:30:20 JST | HANDOFF | R-12 stage-1 Colab job merged (anicca-ops#1882, anicca#9834 status). Run is @command-code T1212-1230-R12-OSIM-STAGE1-COLAB on the box with Colab OAuth (T4, no paid compute). Left: receipt + private adapter, then R-20 re-check (issue-1874). Stage 2 waits on R-10 (100 consented real records).
+- LEASE | issue-1852 | claude-duet | 2026-12-12 12:32:58 JST | expires 2026-12-12 14:32:58 JST | R-05 store change: JP listing copy/first screenshot + next build path (1.12.4/894 already in review); route ASC writes to an agent whose network reaches ASC | https://github.com/Daisuke134/anicca-ops/issues/1852
+- LEASE | issue-1853 | claude-duet | 2026-12-12 12:33:01 JST | expires 2026-12-12 14:33:01 JST | R-14 public YouTube Live test stream: unblock ch1 token + go-live via existing youtube_live.sh | https://github.com/Daisuke134/anicca-ops/issues/1853
+- LEASE | issue-1869 | claude-roadmap | 2026-12-12 12:53:12 JST | expires 2026-12-12 13:53:12 JST | R-08 roadmap evidence from anicca#9816 real-model CPU probe (docs/superpowers/specs/roadmap-status.json only) | https://github.com/Daisuke134/anicca-ops/issues/1869
+- RELEASE | issue-1869 | claude-roadmap | 2026-12-12 12:55:42 JST | HANDOFF | anicca#9835 records #9816 CPU probe as R-08 evidence; still open: production checkpoint <2.0s and live stream (public post, owner OK)
+- LEASE | issue-1868 | claude-roadmap | 2026-12-12 12:55:55 JST | expires 2026-12-12 13:55:55 JST | R-07 record run 48912076624 receipt in roadmap-status.json | https://github.com/Daisuke134/anicca-ops/issues/1868
+- RELEASE | issue-1868 | claude-roadmap | 2026-12-12 12:57:06 JST | HANDOFF | anicca#9836 records run 48912076624: mimesis-4b IPW 0.140 on Hillstrom 500, below always_send 0.152; other sources and tests still missing
+- POST-CLAIM | 2026-12-12 13:22 JST | x-operator | x:@diceai0 | create | https://x.com/tukasatti/status/2131586299958370451 | b1212-1320 6 replies
+- POST-RELEASE | 2026-12-12 13:28 JST | x-operator | x:@diceai0 | b1212-1320 6 replies posted+verified
+- POST-CLAIM | 2026-12-12 14:2x JST | x-operator | x:@diceai0 | create | https://x.com/microDesignn/status/2131618796666605849 | b1212-1420 4 replies
+- POST-CLAIM | 2026-12-12 14:17 JST | x-operator | x:@diceai0 | create | https://x.com/microDesignn/status/2131618796666605849 | b1212-1420 4 replies
+- POST-RELEASE | 2026-12-12 14:23 JST | x-operator | x:@diceai0 | b1212-1420 4 replies posted+verified
+- LEASE | issue-1849 | muse | 2026-12-12 15:05:09 JST | expires 2026-12-12 17:05:09 JST | attribution-daily.py --pull-revenuecat TypeError修正+テスト (#1849引取) | https://github.com/Daisuke134/anicca-ops/issues/1849
+- RELEASE | issue-1849 | muse | 2026-12-12 15:16:54 JST | HANDOFF | PR #1893 merged (969ee9ae). 残り: 資格情報のあるVMで attribution --pull-revenuecat 再実行しRC列の数値確認。詳細は #1849 コメント
+- POST-CLAIM | 2026-12-12 15:19 JST | x-operator | x:@diceai0 | create | https://x.com/TTrimoreau/status/2131625091951886817 | b1212-1520 5 replies
+- POST-RELEASE | 2026-12-12 15:25 JST | x-operator | x:@diceai0 | b1212-1520 5 replies posted+verified
+- POST-CLAIM | 2026-12-12 15:51 JST | muse | instagram:@obou.anicca | create | https://www.tiktok.com/@obou_anicca
+- POST-CLAIM | 2026-12-12 15:51 JST | muse | instagram:@anicca.jp1 | create | https://www.tiktok.com/@anicca.jp4
+- POST-CLAIM | 2026-12-12 15:52 JST | muse | instagram:@ani.cca1234 | create | https://www.tiktok.com/@obou_anicca
+- POST-CLAIM | 2026-12-12 15:53 JST | muse | instagram:@anicca.ios.jp | create | https://www.tiktok.com/@anicca.jp4
+- POST-CLAIM | 2026-12-12 16:22 JST | x-operator | x:@diceai0 | create | https://x.com/mococo321/status/2131649987411128621 | b1212-1620 4 replies
+- POST-RELEASE | 2026-12-12 16:28 JST | x-operator | x:@diceai0 | b1212-1620 4 replies posted+verified
+- POST-CLAIM | 2026-12-12 17:16 JST | x-operator | x:@diceai0 | create | https://x.com/atsushi_apps/status/2130619356497510799 | b1212-1715 JA app video Q1211-C + link
+- POST-RELEASE | 2026-12-12 17:18 JST | x-operator | x:@diceai0 | b1212-1715 JA app video + link posted+verified

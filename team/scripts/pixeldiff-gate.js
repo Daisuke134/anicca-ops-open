@@ -4,9 +4,11 @@
 // turns the number into a verdict: exit 0 = inside the surface's proven
 // pass range, exit 1 = outside, exit 2 = usage/input error.
 // Pass ranges are the measured ranges from the 2026-11-15 rebuild
-// verification (AGENTS.md / Issue #1279):
+// verification (AGENTS.md / Issue #1279), with the EN surface recalibrated
+// 2026-12-12 to the frozen text-only format's measured winner-reference
+// distribution (files/pixelmatch-band-2026-12-12/EN-BAND-RECALIBRATION.md):
 //   jp    1.8–3.0 %   (Japanese slideshow surfaces)
-//   en    8.7–12.3 %  (English surfaces)
+//   en    2.0–7.5 %   (English surfaces; recalibrated 2026-12-12)
 //   honne 2.7–4.8 %   (Honne surfaces)
 // Usage:
 //   node gate.js <jp|en|honne> <imgA.png> <imgB.png> [label]
@@ -17,7 +19,7 @@ const fs = require('fs');
 
 const RANGES = {
   jp: [1.8, 3.0],
-  en: [8.7, 12.3],
+  en: [2.0, 7.5],
   honne: [2.7, 4.8],
 };
 

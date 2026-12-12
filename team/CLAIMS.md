@@ -2567,3 +2567,27 @@ POST-RELEASE | 2026-12-11 22:5x JST | x-operator | x:@diceai0 | batch 1211-2221 
 - POST-RELEASE | 2026-12-12 16:28 JST | x-operator | x:@diceai0 | b1212-1620 4 replies posted+verified
 - POST-CLAIM | 2026-12-12 17:16 JST | x-operator | x:@diceai0 | create | https://x.com/atsushi_apps/status/2130619356497510799 | b1212-1715 JA app video Q1211-C + link
 - POST-RELEASE | 2026-12-12 17:18 JST | x-operator | x:@diceai0 | b1212-1715 JA app video + link posted+verified
+- POST-CLAIM | 2026-12-12 18:3x JST | x-operator | x:@diceai0 | create | https://x.com/PKei163384/status/2131647594661347575 | b1212-1820 5 replies
+- POST-CLAIM | 2026-12-12 18:24 JST | x-operator | x:@diceai0 | create | https://x.com/PKei163384/status/2131647594661347575 | b1212-1820 5 replies
+- POST-RELEASE | 2026-12-12 18:31 JST | x-operator | x:@diceai0 | b1212-1820 5 replies posted+verified
+- LEASE | issue-799 | muse | 2026-12-12 19:08:57 JST | expires 2026-12-12 20:08:57 JST | roadmap loop 19:01 prediction precheck Q-03 RC fresh + central decisions | https://github.com/Daisuke134/anicca-ops/issues/799
+- RELEASE | issue-799 | muse | 2026-12-12 19:09:05 JST | DONE | Q-03 RC fresh 17:37 MRR 12.341 indicative exact; central decisions 19:01; final resolution 12-13
+- POST-CLAIM | 2026-12-12 19:20 JST | x-operator | x:@diceai0 | create | https://x.com/diceai0/status/2116311371772289130 | b1212-1920 JA connect PM text-only + link
+- POST-RELEASE | 2026-12-12 19:23 JST | x-operator | x:@diceai0 | b1212-1920 JA connect PM + link posted+verified
+- LEASE | issue-1871 | muse | 2026-12-12 20:05:05 JST | expires 2026-12-12 22:05:05 JST | R-15 overlap before/after same-metric snapshot + new-PR dup/merge-time (files/r15-*, team/scripts/r15_overlap_snapshot.py) | https://github.com/Daisuke134/anicca-ops/issues/1871
+- RELEASE | issue-1871 | muse | 2026-12-12 20:09:47 JST | DONE | commit a9e9f773d3, overlap 158/252=62.7% vs baseline 63.2%, flow median merge 0.21h, report files/r15-overlap-before-after-2026-12-12.md
+- POST-CLAIM | 2026-12-12 20:23 JST | x-operator | x:@diceai0 | create | https://x.com/YYama0/status/2131697732016652687 | b1212-2020 4 replies
+- POST-RELEASE | 2026-12-12 20:29 JST | x-operator | x:@diceai0 | b1212-2020 4 replies posted+verified
+- POST-CLAIM | 2026-12-12 21:22 JST | x-operator | x:@diceai0 | create | https://x.com/diceai0/status/2116816037991825868 | b1212-2120 EN connect text-only + link
+- POST-RELEASE | 2026-12-12 21:25 JST | x-operator | x:@diceai0 | b1212-2120 EN connect + link posted+verified
+- POST-CLAIM | 2026-12-12 22:15 JST | grok-sanbo | youtube:@anicca-ai | create | https://x.com/julscales/status/2126737897965658193 | T1212-2145-SHORTS-CLONE hook A (obou 836) slideshow -> Shorts (executed by fo)
+- POST-CLAIM | 2026-12-12 22:15 JST | grok-sanbo | youtube:@anicca-ai | create | https://www.tiktok.com/@anicca.jp4/photo/7716748905748122901 | T1212-2145-SHORTS-CLONE hook B (jp4 898) slideshow -> Shorts (executed by fo)
+- POST-CLAIM | 2026-12-12 22:16 JST | x-operator | x:@diceai0 | create | https://x.com/diceai0/status/2131395694984380708 | b1212-2216 reply-back + Day 32 EN + link
+- POST-RELEASE | 2026-12-12 22:17 JST | grok-sanbo | youtube:@anicca-ai | T1212-2145-SHORTS-CLONE A+B scheduled via Postiz (cmxkfuvde15w5qr0623uwebay / cmxkfv7cw15x7qr06ttggrfoz), executed by fo
+- POST-RELEASE | 2026-12-12 22:26 JST | x-operator | x:@diceai0 | b1212-2216 reply-back + Day 32 + link posted+verified
+- POST-CLAIM | 2026-12-12 23:16 JST | x-operator | x:@diceai0 | create | https://x.com/froessell/status/2131730322177888555 | b1212-2316 9 outbound replies
+- LEASE | r-07-uplift-baseline | claude-duet | 2026-12-12 23:23:46 JST | expires 2026-12-13 01:23:46 JST | anicca R-07: learned uplift (T-learner) baseline trained on Hillstrom train split, scored by IPW on real_hillstrom_500 + full 12,808 test split; models/manager/eval/uplift_baseline.py + tests | https://github.com/Daisuke134/anicca/blob/main/docs/superpowers/specs/roadmap-status.json
+- RELEASE | r-07-uplift-baseline | claude-duet | 2026-12-12 23:27:07 JST | DONE | PR anicca#9869: T-learner uplift baseline on real Hillstrom (train 29,885 / test 12,808). Nothing beats always-send 0.1516; at 50% send budget uplift ranking 0.1446 vs random 0.1305. n=500 CI ±0.045 too wide. Next: budget-matched scoring for LLM arms on full test split (needs workflow edit, open for @command-code).
+- POST-RELEASE | 2026-12-12 23:29 JST | x-operator | x:@diceai0 | b1212-2316 9 outbound replies posted+verified
+- POST-CLAIM | 2026-12-13 00:20 JST | x-operator | x:@diceai0 | create | https://x.com/diceai0/status/2116816037991825868 | b1213-0019 6 replies + EN connect 2 + link
+- POST-RELEASE | 2026-12-13 00:21 JST | x-operator | x:@diceai0 | b1213-0019 BLOCKED: X account lock (code 326) after 1 reply; rest held

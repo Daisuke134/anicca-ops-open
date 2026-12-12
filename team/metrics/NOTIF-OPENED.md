@@ -98,3 +98,77 @@ per-template 24h opened（実データのあるフィールド = `category`）:
 
 次: PR #1069（`$app_version` / `$app_build` / `template_id` 付与）配信後に同コマンドを再実行し、`template_id` 単位の opened/sent と per-person 7日反復率を本表へ追記する。それまでは `category` が唯一の実データ付きテンプレート次元。
 
+## 2026-12-12 21:46 JST open→send identity join 30d (T1212-2145-MG06-JOIN-BOX / @command-code)
+
+T1212-0945 の `events_opener_sends_30d = {}`（3 opener persons が 30d で send 0）の原因を、opened と sent の identity を同じクエリで突き合わせて確定した。box で実行、key/値は不掲載、read-only。
+
+コマンド:
+```
+python3 team/scripts/notif_opened_query.py --join --days 30
+```
+
+実測（PostHog project 327882、全アグリゲートで person id は出さない）:
+
+| event | 30d件数 | distinct persons | distinct_ids | `$RCAnonymousID:` ids | `$process_person_profile:false` |
+|---|---|---|---|---|---|
+| notification_opened | 6 | 3 | 3 | 6 | 0 |
+| notification_sent | 1429 | 71 | 71 | 0 | 1429 |
+
+- opens→sends join: per-person = **0/6 (0.0%)**、distinct_id = 0/6、**delivery_id = 3/6 (50.0%)**、nudge_id = 3/6。
+- 窓内の `$identify` / alias イベント = **0 / 0**。
+- 判定: **IDENTITY_SPLIT_DELIVERY_MATCHES**。
+
+### 原因（クエリ本文つき）
+
+**identity の分離。** send と open は同じ通知を別の identity で記録している。delivery_id が 3/6 で一致するので、その通知は本当に送信され開封されている。「send が発火していない」わけではない。
+
+1. `notification_sent` はサーバ側で `$process_person_profile:false`、distinct_id は bare UUID（`$RCAnonymousID:` 0件、`$lib` なし）。person_id は合成 id で、`$device_id` / app user id を持たない（properties は geoip と `decision_source:"manager"`, `event_scope:"APNS_PROVIDER_ACCEPTED"`, `delivery_id`, `nudge_id`, `send_row_id` のみ）。
+2. `notification_opened` は iOS アプリ（`$lib:"anicca-ios-capture"`）が `$RCAnonymousID:<hash>` で発火し、person profile を持つ。
+3. 両者を橋渡しするイベントが窓内に無い。`$identify` は 90d に 45件あるが窓内 30d は 0。
+
+```
+-- 30d event/identity 形状
+SELECT event, count() AS n, countDistinct(person_id) AS persons,
+       countDistinct(distinct_id) AS dids,
+       countIf(startsWith(distinct_id, '$RCAnonymousID:')) AS rc_anon,
+       countIf(properties.$process_person_profile = false) AS ppp_false
+FROM events WHERE event IN ('notification_opened','notification_sent')
+  AND timestamp >= now() - interval 30 day GROUP BY event ORDER BY event;
+
+-- per-person join（最初に出る 0 の正体）
+WITH s AS (SELECT DISTINCT person_id FROM events WHERE event='notification_sent' AND timestamp >= now() - interval 30 day)
+SELECT count() AS opens, countIf(person_id IN (SELECT person_id FROM s)) AS matched
+FROM events WHERE event='notification_opened' AND timestamp >= now() - interval 30 day;
+
+-- delivery_id のみの join（送信が実在する証明）
+WITH s AS (SELECT DISTINCT properties.delivery_id AS d FROM events WHERE event='notification_sent' AND timestamp >= now() - interval 30 day AND properties.delivery_id IS NOT NULL)
+SELECT count() AS opens, countIf(properties.delivery_id IN (SELECT d FROM s)) AS matched
+FROM events WHERE event='notification_opened' AND timestamp >= now() - interval 30 day;
+```
+
+修正先は `team/scripts/notif_opened_query.py --join`（恒久チェッカー）。開封と送信を同じ identity に載せる計装（send に device/app-user id を付ける、または open に `send_row_id`/delivery_id + device id を付けて join する）はアプリ側のタスク。
+
+## 2026-12-12 22:4x JST per-template sent/opened + 7-day repeat-open (T1212-2230-NOTIF-TEMPLATE-REPORT-REDO / @command-code)
+
+前タスク T1212-2145 の gemini 版は `team/scripts/notif_template_report.py` と `tests/` 配下のファイルを DONE と報告したが、どちらも origin/main に存在しなかった。ここで作り直して着地させた。
+
+コマンド:
+```
+python3 team/scripts/notif_template_report.py --live --hours 168 --markdown
+python3 -m pytest team/scripts/test_notif_template_report.py -q   # 14 passed
+python3 team/scripts/notif_template_report.py --selftest          # PASS (18 checks)
+```
+
+実測（PostHog project 327882、直近168h、key/値を出さない、read-only）。`template_id` と `variant` はこの窓では値が無いため、実データのある `category` を自動採用（gap として明示）:
+
+| template | sent | opened | open rate (send) | sent persons | opened persons | repeat openers | repeat rate |
+|---|---|---|---|---|---|---|---|
+| unattached | 835 | 3 | 0.36% | 70 | 2 | 1 | 50.00% |
+| AFFIRMATION | 0 | 3 | n/a | 0 | 2 | 1 | 50.00% |
+
+- 7-day repeat-open: **1/3 openers = 33.33%**（2つ以上の distinct UTC 開封日が6日以内）。
+- send-level open rate = 6/835 = **0.72%**、person-level = 3/70 = 4.29%。
+- gap: `template_id` 未計装。sent 835件・opened 3件が `category` 未付与。
+
+定義: repeat-open = 同じ distinct_id が7日未満の間隔で2日以上開封した場合（同日複数回は反復扱いしない）。read: `python3 team/scripts/notif_template_report.py --live`（key も person id も出さない）。
+

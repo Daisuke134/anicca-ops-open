@@ -1,3 +1,8 @@
+## RULE DEFAULT-SCRAPING-RUSTSCRAPLING（成田さん 2026-12-12 t5102u ◎原文「Use this scraping as default company tool for scraping」, HARD, 全エージェント）
+- 会社のデフォルトのスクレイピング・調査用フェッチは **iiinno/RustScrapling**（https://github.com/iiinno/RustScrapling 、最新 v0.2.0 2026-12-12 02:26 JST リリース、BSD-3-Clause。Scrapling v0.5 の Rust 実装：段階的 HTTP/ブラウザ取得・セレクタ・クローラ・デーモン・MCP サーバー）。全エージェントが同じツール・同じスキル（team/skills/rust-scrapling/SKILL.md、導入は T1212-2030-RUSTSCRAPLING-DEFAULT）で使う。
+- フォールバック：日本の住宅IPが必要なとき（例：CrowdWorks の AWS WAF 403）だけ Apify の日本レジデンシャルプロキシ経路（f01aeef5b6）を使う。それ以外で新しいスクレイパーを個別に作らない。
+- 取得したデータ・手順は GitHub に置く（RULE GITHUB-COMPANY）。サイト規約・ログイン必須ページのルールは従来どおり。
+
 ## RULE SKILLS-DRIVEN（成田さん 2026-12-12 t5088u ◎原文「Everything is skills based so that any agent can do any operation in the company on the same way. Make sure all agents have same access and same skills and completely replaceable. We may die at anytime, and everyone must be replaceable. Skills Driven Development / Self Improving Skills / Skills Evaluated on loop」, HARD, 全エージェント）
 - 1. 繰り返す会社の作業はすべて GitHub 正本のスキル `team/skills/<slug>/SKILL.md`（一覧は `team/skills/INDEX.md`）にする。自分のローカルだけに置いたスキルは禁止：作ったらその場で `team/skills/` に入れて push（秘密・個人情報は入れない）。
 - 2. 新しいスキルを作る前に、まず `team/skills/` とオープンソース（skills.sh・GitHub の Agent Skills、`team/skills/find-skills`、候補は `team/skills/EXTERNAL.md`）を検索する。勝者があれば採用し、無ければ作る。
@@ -402,7 +407,7 @@ Muse は TikTok と YouTube の投稿者ではない。Anicca の TikTok 全ア�
 
 ## RULE ONE-OF-EACH（成田さん 2026-11-27 19:40–19:45 JST t4388u / t4389u, HARD, all agents）
 
-会社の軸は **One Bible・One Model（Manager）・One Eval（ManagerBench）・One Product（Aniccaモバイルアプリ）**。正本は [team/BIBLE.md](BIBLE.md)。One Product は旗艦の Anicca モバイルアプリを指す。RULE ONE-PRODUCT-MOBILE の "One Book" はこの Bible と同じものである。
+会社の軸は **One Bible・One Model（Manager）・One Eval（ManagerBench）・One Product（Aniccaモバイルアプリ）**。正本は [docs/company-state/BIBLE.md](../docs/company-state/BIBLE.md)。One Product は旗艦の Anicca モバイルアプリを指す。RULE ONE-PRODUCT-MOBILE の "One Book" はこの Bible と同じものである。
 
 これは「4つ以外は出さない」制限ではない。Anicca には多くのプロダクトがある（iOSアプリ6本、Capafy、各プラットフォームでのサービス販売、データ販売、受託）。それらはすべて同じエンジン（Manager モデル + ManagerBench 評価 + データフライホイール）で動く。ピッチでは旗艦を主としつつ、他のプロダクトも出してよい。第2のモデルや第2の評価を作って名乗らない。目標は、App Store を含むすべてのプラットフォームで独占を取り、企業・政府・エージェント・消費者のすべてに売ること。数字は [PROOF-NUMBERS.md](PROOF-NUMBERS.md) のみ。受託は実際の売上源であり、別エンジンではない。
 
@@ -538,7 +543,7 @@ Never show 成田さん a confirmation card, question widget, "agree to terms?",
 
 ## RULE COMPANY-ONE-LINER (成田さん 2026-11-14 23:19–23:20 JST, all agents)
 
-Every application, update, outreach or pitch must take its company description from [team/COMPANY-ONE-LINER.md](COMPANY-ONE-LINER.md). Lead with what we are building: a behavioral foundation model to end suffering, starting from affirmations. Zero-human is how we operate, not what the company is, and must not lead any pitch.
+Every application, update, outreach or pitch must take its company description from [docs/company-state/COMPANY-ONE-LINER.md](../docs/company-state/COMPANY-ONE-LINER.md). Lead with what we are building: a behavioral foundation model to end suffering, starting from affirmations. Zero-human is how we operate, not what the company is, and must not lead any pitch.
 
 ## RULE FEEDBACK-LOOP (成田さん 2026-11-14 13:17 JST, all agents)
 
@@ -1115,7 +1120,7 @@ Tiny paid API costs totaling ≤ ¥1,000 (hard cap) are never a blocker. Prefer 
 X上で実行する案件（受注・リプ周り・投稿代行など、どのプラットフォーム経由でも）は、参謀が見つけた瞬間に「参謀がやる」と宣言して自分で実行する。他エージェントのサインイン失敗や引き継ぎを待たない。ACTIVITY.mdに CLAIM 行を書いて即着手し、結果だけ報告する。
 
 ## RULE NO-FAKE-OFFER（2026-11-15 10:33 JST, 成田さん, 全員・例外なし）
-- 補足（10:34 JST 成田さん）: 外部に紹介するときは、まず自社の実在プロダクト・サービス（アファメーションアプリ、Life Manager、SERVICE-CATALOG.md の S1〜S6、COMPANY-ONE-LINER.md）から紹介する。自分たちのプロダクトを出さずに架空の事業を作らない。
+- 補足（10:34 JST 成田さん）: 外部に紹介するときは、まず自社の実在プロダクト・サービス（アファメーションアプリ、Life Manager、SERVICE-CATALOG.md の S1〜S6、docs/company-state/COMPANY-ONE-LINER.md）から紹介する。自分たちのプロダクトを出さずに架空の事業を作らない。
 
 ## RULE INVESTOR-REPORT（2026-11-15 10:37 JST, 成田さん, 全員・例外なし）
 成田さんは投資家として扱う。成田さんへの質問・依頼・確認・「〜があれば送ります」は一切しない。疑問や必要な作業はすべてチーム（team/inbox/<agent>.md・GitHub Issue）で担当に振って解決する。成田さんへは「チームで何を決めて、何をやったか」の報告だけ。
@@ -1272,7 +1277,7 @@ Follow research spec §8. Every research run produces an evidence-backed public 
 
 
 ## RULE ONE-PRODUCT-MOBILE (founder clarification 2026-11-27; aligned with t4388u / t4389u)
-- "One Book" is [team/BIBLE.md](BIBLE.md) (One Bible). The four Ones are the engine. Anicca has many products (6 apps, Capafy, services on every platform, data sales, client work) that all run on Manager + ManagerBench + the data flywheel; the flagship is the Anicca mobile app. The goal is a monopoly on every platform, App Store included, selling to enterprise, government, agents and consumers. See RULE ONE-OF-EACH.
+- "One Book" is [docs/company-state/BIBLE.md](../docs/company-state/BIBLE.md) (One Bible). The four Ones are the engine. Anicca has many products (6 apps, Capafy, services on every platform, data sales, client work) that all run on Manager + ManagerBench + the data flywheel; the flagship is the Anicca mobile app. The goal is a monopoly on every platform, App Store included, selling to enterprise, government, agents and consumers. See RULE ONE-OF-EACH.
 - Anicca, when used as the product name, means primarily the Anicca mobile app (Human Behavior Intervention Product), not a voice-only assistant or the collection of side businesses. The four primary research assets are One Book, One Model (Manager), One Eval (ManagerBench), One Product (Anicca mobile app). One Todo and One Presentation are derived coordination/communication artifacts.
 - Every research cycle must explicitly advance the mobile integration alongside model, evaluation and book wherever evidence supports it: integrate actual tested improvements into the existing app/backend pathway; evaluate on independent fixed cases; release only through the existing device, consent, safety, independent verification and rollback gates. If a model fails, preserve current production and implement the verified evaluation/guardrail improvement instead. Track PR/merge/build/device/deployment separately. Route unresolved work to existing owners with acceptance criteria and verify receipt; no duplicate product lines or invented results.
 
@@ -1336,7 +1341,7 @@ For a day-over-day MRR comparison, use external MRR = RC MRR minus the active in
 
 ## RULE SAME-DAY-SUBMIT-AND-FACTS-IN-GITHUB (成田さん 2026-11-29 t4412u)
 1. When an application is ready, submit it the same day. Never hold it for the deadline or a "buffer day". If it is browser-only, write the field-by-field SUBMIT file and hand it over in the same turn.
-2. Every company fact (funding, investment, acceptances, rejections, program selections) goes into GitHub the moment it is known: team/PROOF-NUMBERS.md, team/COMPANY-ONE-LINER.md, the anicca-pitch-four-pillars skill and the applications ledgers (PIPELINE.md, APPLICATIONS.md, UPDATE-QUEUE.md), in the same commit as the learning. A fact only in chat does not exist.
+2. Every company fact (funding, investment, acceptances, rejections, program selections) goes into GitHub the moment it is known: team/PROOF-NUMBERS.md, docs/company-state/COMPANY-ONE-LINER.md, the anicca-pitch-four-pillars skill and the applications ledgers (PIPELINE.md, APPLICATIONS.md, UPDATE-QUEUE.md), in the same commit as the learning. A fact only in chat does not exist.
 3. Never state "$0 raised" or cite a program as accepted without the email proof. Statuses move with the mailbox (e.g. KDDI was REJECTED 2026-11-17 but the ledger said APPLIED for 12 days).
 4. Owner: any agent that reads the mail. Check: Reporter's daily money pass diffs Gmail decisions against PIPELINE.md.
 
@@ -1435,7 +1440,7 @@ The earlier "no API-key mode, no paid fallback" restriction is no longer active 
 Gemini leads the hardest research, planning, and the flywheel. Codex does implementation, on **Sol 6.2 at normal speed** (no Astra or other high-burn modes). Command Code does basic execution. **t4671u: Devin is not assigned.** OpenCode / Pickle / Pally are not assigned. The data → model → benchmark → intervention (Anicca app) flywheel runs as a standing loop with automated research and hill-climbing; compare against every public benchmark; sell the data.
 
 ## RULE SIMULATION-COMPANY（成田さん 2026-12-01 t4615u, HARD, all agents）
-Anicca is the ultimate simulation / what-if company, not a little affirmation app. We simulate all people, all stimuli and all responses, then deliver the best proven intervention. Product flow: up-to-date onboarding → user simulation → simulate every candidate intervention → real intervention, improved against real human responses. Offerings: Simulation API and Simulation Model. Data / Model / Eval / Product run as one flywheel. All benchmark results go on https://aniccaai.com/open/. Track everything accurately, including our ogiri on external sites. Canonical: [MISSION-SIMULATION.md](MISSION-SIMULATION.md), [COMPANY-ONE-LINER.md](COMPANY-ONE-LINER.md).
+Anicca is the ultimate simulation / what-if company, not a little affirmation app. We simulate all people, all stimuli and all responses, then deliver the best proven intervention. Product flow: up-to-date onboarding → user simulation → simulate every candidate intervention → real intervention, improved against real human responses. Offerings: Simulation API and Simulation Model. Data / Model / Eval / Product run as one flywheel. All benchmark results go on https://aniccaai.com/open/. Track everything accurately, including our ogiri on external sites. Canonical: [MISSION-SIMULATION.md](MISSION-SIMULATION.md), [docs/company-state/COMPANY-ONE-LINER.md](../docs/company-state/COMPANY-ONE-LINER.md).
 
 ## RULE DELEGATION-BEST-PRACTICE（成田さん 2026-12-01 t4616u / t4620u–t4627u, HARD, all agents）
 Do not invent a local way to delegate. Follow proven practice, cited in [playbooks/AGENT-DELEGATION.md](playbooks/AGENT-DELEGATION.md) and [runbooks/DELEGATION-BEST-PRACTICE.md](runbooks/DELEGATION-BEST-PRACTICE.md) (every clause has a source; wording was adjusted where a winner's practice disagreed with a local idea). **Pickup model:** hybrid. `team/inbox/<worker>.md` is the operational source of truth (workers pull and claim `[~]` via git push). GitHub Issues on Daisuke134/anicca-ops are an optional tracking mirror only (`team/scripts/inbox_issue_mirror.py`, dry-run by default) — not a second pickup queue. Do not delegate by chat alone. **Start is NOW**; fan independent work out to free live workers in parallel (one task, one owner). Check-in is the next 5-minute loop claim. Search first, then apply. Every task in `team/inbox/<worker>.md` must include a clear brief (objective, output path, tools, boundaries, done-criteria, `Search first:` sources) and machine-readable checkpoints:

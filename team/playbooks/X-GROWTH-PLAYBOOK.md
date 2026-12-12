@@ -347,3 +347,8 @@ Do not post, reply or quote about the backend layer until it launches: no model,
 - Under a round milestone, connects state the count read that run and the gap (「2,000人まで、あと<N>人」 / "<N> away from 2,000"); J47 @toratora_sns, @PanosGiannouli.
 - JA outbound: 3+ per daytime run under reader-pain posts found by post search on the reader's words (J46 @aimin_bkh; agrees with 12-05 AM rule).
 
+## 2026-12-12 evening rule update (owner t208u questions; 2+ sources agree; marketing/X-GROWTH-SOURCES.md R146-R154, J48, O39; X-LIVE-TACTICS 2026-12-12 19:2x)
+- Connect posts are TEXT-ONLY, JA and EN (JA top-24: 23 text, median 1,248 views vs 149 with media, J48 @th19930828 7,933; EN top replies all text, R153 @teki_builds 2,570 / 98 replies; own photo connects 47-60 views, O39). RETIRED: CONNECT-MEDIA=1 (J44). JA identity line: 「しんどい日や眠れない夜に、自分のことを少しずつ覚えて寄り添ってくれるセルフケアアプリ「アニッチャ」」; never 「布団から出るのは…」, never "Anicca" in Japanese.
+- Outbound replies: 100+ a day floor, 300+ target, under fresh posts of bigger niche accounts, the same 30-50 accounts daily (R146 @LinaLops0 1,500 replies -> 2,900 in 15 days; R147 @webcheatsheet 300-400/day -> 3,850 in 30 days; R148; R149 100+/day 58 -> 3,499).
+- Quotes are not a growth lever under 2k: the newest ranker push makes a quote and its original compete for one feed slot (R150, R151; unverified in code); quote only 10k+ parents and only with our own media or number. Reposts: relationship signal only (OON retweet filter), after the outbound block.
+- Spacing 2-3 h confirmed (R152 @Jinh42322).

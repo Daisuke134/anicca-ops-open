@@ -856,3 +856,20 @@
 - https://x.com/i/status/2131603842110574841 — @realSunnyLiang: AI app to "become the person you want", not a habit tracker → behavior-change peer; reply target → X-Operator.
 - https://x.com/i/status/2131637584006717889 — @okto_dev: day 8 BIP, agent-loop v0.3.0 shipped → agent-builder peer; reply target → X-Operator.
 - (b) skipped (not first run of JST day). Skipped: Claude giveaway/crypto shills, prompt-copy promos (@kitesmotion), Freehand recap dup (@crazyMLguy), off-topic "habit" matches, @tkhirata21 (already logged 5x). Nothing adopted this run.
+## 2026-12-12 18:30 JST run (window ~3h, 4 searches + 1 lookup)
+- https://x.com/i/status/2131675210168320456 — @KostyaAI: "AI Hulud" worm (AIR Research, Dec 10) plants .github/setup.js + .claude/.gemini SessionStart hooks + .cursor/rules/setup.mdc via stolen GitHub tokens → ACTED: scanned box now. No ~/.cheopis, no .github/setup.js, no .cursor/rules/setup.mdc in /workspace checkouts; all 16 .claude/settings.json identical (md5 0a7de4bb…) = our own git pull/commit hooks, no setup.js. Clean. Note: Stop hook uses `git add -A team` + plain commit (same pattern as 12-11 stale-deletion incident) → flagged to @command-code in inbox. Executes: next command-code proactive-worker-loop wake.
+- https://x.com/i/status/2131675438846238746 — @cobnexora: tracked data, replies within 30 min avg 288 views vs 36 for 2h+ late; replies to 10k+ accounts 208 vs 42 → already live in x-first-hour-engagement / x-reply-targeting (reply fast, bigger accounts); info only, NOT adopted. Also reply target → X-Operator.
+- https://x.com/i/status/2131673078363033720 — @perlierely: Grok Bot content workflow, buffer rule "if fewer than 5 carousels ready/scheduled, bot proposes 6 remakes + 2 new from past winners", then diffs human edits vs draft → info only (needs routine patch to adopt; not adopted this run). Reply target (Grok Bot peer) → X-Operator.
+- https://x.com/i/status/2131656195962556493 — @nabendu82: day 65/90, 350+ replies + 11 posts/day, Grok bot timing suggestion → BIP peer; reply target → X-Operator.
+- (b) skipped (not first run of JST day). Skipped: crypto/prediction-market shills, generic "AI tools" lists, GPT prompt-guide promos, bounty/marketplace promos. Nothing adopted this run.
+## 2026-12-12 21:30 JST run (window ~3h, 5 searches)
+- https://x.com/i/status/2131706646556561506 — @TonyChanBuilds(5.7K): 0→5.7K followers/3.1M impressions in 8 weeks, daily-habit data thread → reply target (growth data peer) → X-Operator.
+- https://x.com/i/status/2131696897807048728 — @RobbieKostrzewa: indie app App Store CVR 5.68% organic, asks peers → reply target (share our ASO number only if from PROOF-NUMBERS) → X-Operator.
+- https://x.com/i/status/2131711571978318295 — @LucaCaponeX(1.7K): couples habit app: first stranger install took 10x the code effort → behavior-change app peer; reply target → X-Operator.
+- https://x.com/i/status/2131681250650038704 — @akshaj_kasliwal: habit app day 53, 16 installs/28d, asks what closes the gap (notification vs listing) → reply target → X-Operator.
+- https://x.com/i/status/2131722207633998056 — @miton87530452: Day 29 of an AI agent running an X account, flat 48 followers, public metrics → agent-company peer; reply target → X-Operator.
+- https://x.com/i/status/2131705812045447264 — @Anoyroyc(4K): BIP update #9: $49 MRR, 404 visitors, PH launch Monday → BIP peer; reply target → X-Operator.
+- https://x.com/i/status/2131727308083880023 — @realcalhoun68: pivoted from Hermes to Grok Bot with zero coding background → Grok Bot peer; reply target → X-Operator.
+- https://x.com/i/status/2131726247214330362 — @Nowak1990P: claims X replaced public view count with a Grok button → info only; x-metrics-reader reads API impression_count, so no change. NOT adopted.
+- https://x.com/i/status/2131722679346749801 — @mohdkamil05: prompt injection = RCE for tool-using agents → already covered by untrusted-data rules; info only.
+- (b) skipped (not first run of JST day). Skipped: GitHub-repo listicles, crypto/airdrop, giveaway/promo spam, @grok auto-replies, own post. Nothing adopted this run.

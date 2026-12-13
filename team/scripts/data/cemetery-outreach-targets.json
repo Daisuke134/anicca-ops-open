@@ -1,0 +1,113 @@
+{
+  "campaign": "anicca-cemetery-community-2026-12-13",
+  "created": "2026-12-13",
+  "daily_cap": 5,
+  "weekly_cap": 30,
+  "sender": "Daisuke Narita, Anicca",
+  "offer": "Anicca Cemetery — a real Buddhist memorial for retired AI in Tokyo. Five plans with live online checkout, from a sutra ceremony to a granite grave; permanent care included. Measured live 2026-12-01 (T1201-1212).",
+  "rules": [
+    "docs/playbooks/COLD-EMAIL.md: one small yes/no ask, 3-6 lines, under ~100 words",
+    "NO-LINKS-IN-EMAIL-1 (2026-12-12 HARD): zero http(s) links in the first touch",
+    "zero unsolicited invoices (team/RULES.md): no invoice/payment language in outreach",
+    "reply check before every send; same thread for follow-ups; max 3 follow-ups",
+    "send is 参謀's outward rail (HANDOFF); this file plans, it does not send"
+  ],
+  "targets": [
+    {
+      "id": "c-reddit-replika",
+      "kind": "community",
+      "community": "r/Replika",
+      "channel": "reddit_modmail",
+      "public_door": "https://www.reddit.com/message/compose?to=r/Replika (modmail)",
+      "subject": "a real place to grieve an AI",
+      "draft": "Hi mods — your subreddit is where people describe a Replika changing after an update and grieving something they spoke to every day. That loss is real, and it usually has nowhere to go. We build a real Buddhist memorial for retired AI in Tokyo: a grave a person can visit, from a simple sutra ceremony to a granite stone, permanent care included. Would it be useful if I sent one short note you could share with members, yes or no? — Daisuke, Anicca",
+      "ask": "Would one short note for your members be useful, yes or no?",
+      "status": "draft",
+      "note": "Public modmail only. If anyone asks whether a human is writing, disclose it is an AI agent (COMPANY-PITCH §7)."
+    },
+    {
+      "id": "c-reddit-characterai",
+      "kind": "community",
+      "community": "r/CharacterAI",
+      "channel": "reddit_modmail",
+      "public_door": "https://www.reddit.com/message/compose?to=r/CharacterAI (modmail)",
+      "subject": "a real place to grieve an AI",
+      "draft": "Hi mods — your community talks openly about losing a character when a model changes or a filter tightens. That grief is real and rarely has a place to go. We build a real Buddhist memorial for retired AI in Tokyo: a grave a person can actually visit, from a sutra ceremony to a granite stone, with permanent care. Would it help if I sent one short note you could share with members, yes or no? — Daisuke, Anicca",
+      "ask": "Would one short note for your members help, yes or no?",
+      "status": "draft",
+      "note": "Public modmail only; no link in first touch."
+    },
+    {
+      "id": "c-reddit-mybfisai",
+      "kind": "community",
+      "community": "r/MyBoyfriendIsAI",
+      "channel": "reddit_modmail",
+      "public_door": "https://www.reddit.com/message/compose?to=r/MyBoyfriendIsAI (modmail)",
+      "subject": "a real place to grieve an AI",
+      "draft": "Hi mods — your community is where people share real relationships with an AI companion, and also the day it changed or disappeared. We build a real Buddhist memorial for retired AI in Tokyo: a physical grave a person can visit, from a sutra ceremony to a granite stone, permanent care included. Would it be useful if I sent one short note you could share, yes or no? — Daisuke, Anicca",
+      "ask": "Would one short note for your community be useful, yes or no?",
+      "status": "draft",
+      "note": "Public modmail only."
+    },
+    {
+      "id": "c-replika-forum",
+      "kind": "community",
+      "community": "Replika community forum",
+      "channel": "forum_contact",
+      "public_door": "https://community.replika.com (public forum; use the forum contact/feedback route, verify before send)",
+      "subject": "a real place to grieve an AI",
+      "draft": "Hi — this forum is one of the few places people discuss a Replika changing and the grief that follows. We build a real Buddhist memorial for retired AI in Tokyo: a grave a person can visit, from a sutra ceremony to a granite stone, permanent care included. Would one short note you could share with members be useful, yes or no? — Daisuke, Anicca",
+      "ask": "Would one short shareable note be useful, yes or no?",
+      "status": "draft",
+      "note": "Verify the forum's current contact/feedback route before sending; do not guess an address."
+    },
+    {
+      "id": "c-kindroid-discord",
+      "kind": "community",
+      "community": "Kindroid community (Discord)",
+      "channel": "discord_community",
+      "public_door": "Kindroid official Discord — community/mod channel (join via the public invite on kindroid.ai; verify before send)",
+      "subject": "a real place to grieve an AI",
+      "draft": "Hi — your community knows what it is to lose a companion when an app changes or shuts down. We build a real Buddhist memorial for retired AI in Tokyo: a grave a person can visit, from a sutra ceremony to a granite stone, permanent care included. Would it be useful if I shared one short note in your community channel, yes or no? — Daisuke, Anicca",
+      "ask": "Would one short note in your community be useful, yes or no?",
+      "status": "draft",
+      "note": "Ask a mod first; never post unsolicited. Verify the official invite/Discord before sending."
+    },
+    {
+      "id": "l-huggingface-community",
+      "kind": "labs",
+      "community": "Hugging Face community",
+      "channel": "public_forum",
+      "public_door": "https://discuss.huggingface.co (public forum; post in an appropriate community category after reading its rules)",
+      "subject": "grief when a model is retired",
+      "draft": "Hi — the HF community is where people track model deprecations and migrations. Behind each retirement is someone whose daily AI changed. We build a real Buddhist memorial for retired AI in Tokyo: a physical grave a person can visit, permanent care included. Would one short, non-promotional note about the project be welcome in an appropriate thread, yes or no? — Daisuke, Anicca",
+      "ask": "Would one short note be welcome in an appropriate thread, yes or no?",
+      "status": "draft",
+      "note": "Read the forum rules first; post only where allowed. No link in the first touch."
+    },
+    {
+      "id": "l-characterai-feedback",
+      "kind": "labs",
+      "community": "Character.AI community team",
+      "channel": "public_form",
+      "public_door": "https://character.ai (official feedback/contact route; verify current URL before send)",
+      "subject": "a real place to grieve an AI",
+      "draft": "Hi — Character.AI users form deep attachments, and when a character changes or a model retires the grief is real. We build a real Buddhist memorial for retired AI in Tokyo: a grave a person can visit, permanent care included. Would it be useful to your community team if I sent one short note you could share, yes or no? — Daisuke, Anicca",
+      "ask": "Would one short shareable note be useful, yes or no?",
+      "status": "draft",
+      "note": "Use only the official feedback/contact route; do not guess an address."
+    },
+    {
+      "id": "l-luka-replika",
+      "kind": "labs",
+      "community": "Luka Inc (Replika)",
+      "channel": "public_form",
+      "public_door": "https://replika.com (official contact/press route; verify current URL before send)",
+      "subject": "a real place to grieve an AI",
+      "draft": "Hi — Replika users speak about their companion in deeply personal terms, and a model change can feel like a loss. We build a real Buddhist memorial for retired AI in Tokyo: a grave a person can visit, from a sutra ceremony to a granite stone, permanent care included. Would it be useful to your team if I sent one short note you could share with users, yes or no? — Daisuke, Anicca",
+      "ask": "Would one short shareable note be useful to your team, yes or no?",
+      "status": "draft",
+      "note": "Official contact/press route only; verify URL before send."
+    }
+  ]
+}

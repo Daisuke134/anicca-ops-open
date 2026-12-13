@@ -45,4 +45,13 @@ else
   echo "refresh_open_data.py: could not fetch live data.json; publishing metrics only" >&2
 fi
 rm -f "$PUB/live-data.json"
+# T1213-1615: add the real, consented suffering-reduction counts (strictly excluding
+# is_synthetic=true, aggregated server-side by /api/manager/decision-records/summary, #9906).
+# Fail-soft: if the endpoint is not deployed/unreachable the section is written as
+# "unavailable" with counts=null — never a fabricated number — so this never blocks the publish.
+if [ -f "$PUB/data.json" ]; then
+  python3 "$D/refresh_open_decision_records.py" --data "$PUB/data.json" --out "$PUB/data.json.dr" \
+    && mv -f "$PUB/data.json.dr" "$PUB/data.json" \
+    || { echo "refresh_open_decision_records.py skipped (non-fatal)" >&2; rm -f "$PUB/data.json.dr"; }
+fi
 bash $D/publish_open_repo.sh $PUB/metrics.json   # publishes metrics.json (+ refreshed data.json when present); products repo owns the public UI (Netlify deploy action)

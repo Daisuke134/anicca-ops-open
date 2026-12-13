@@ -18,7 +18,8 @@ Record JSON fields:
   action_id, action_type, alternatives[{id,description}], chosen_id,
   twin_reactions[{segment,likes,dislikes,reason}],
   prediction{metric,range,probability}, registered_at (ISO8601),
-  intervention_id (optional)
+  intervention_id (required, Issue #1953 FAIL-CLOSED: no intervention_id
+  or no prediction probability in [0,1] = FAIL, never publish/reserve)
 Exit 0 = PASS, 2 = FAIL with reasons on stdout.
 """
 import json, os, sys
@@ -31,7 +32,8 @@ def parse_ts(s):
 def check(rec, execute_at=None):
     errs = []
     for f in ("action_id", "action_type", "alternatives", "chosen_id",
-              "twin_reactions", "prediction", "registered_at"):
+              "twin_reactions", "prediction", "registered_at",
+              "intervention_id"):
         if not rec.get(f):
             errs.append(f"missing:{f}")
     alts = rec.get("alternatives") or []
@@ -44,6 +46,12 @@ def check(rec, execute_at=None):
     pred = rec.get("prediction") or {}
     if not pred.get("metric") or not pred.get("range"):
         errs.append("prediction_incomplete")
+    if "probability" not in pred:
+        errs.append("prediction_probability_missing")
+    elif (isinstance(pred["probability"], bool)
+          or not isinstance(pred["probability"], (int, float))
+          or not 0 <= pred["probability"] <= 1):
+        errs.append("prediction_probability_invalid")
     try:
         reg = parse_ts(rec["registered_at"])
         if execute_at and reg >= parse_ts(execute_at):

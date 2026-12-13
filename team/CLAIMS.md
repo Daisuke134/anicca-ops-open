@@ -2619,3 +2619,17 @@ POST-RELEASE | 2026-12-11 22:5x JST | x-operator | x:@diceai0 | batch 1211-2221 
 - POST-RELEASE | 2026-12-13 10:38 JST | x-operator | x:@diceai0 | b1213-1022 done
 - POST-CLAIM | 2026-12-13 11:16 JST | x-operator | x:@diceai0 | create | https://x.com/i/status/2131915058259386489 | b1213-1115 6 replies + 1 repost
 - POST-RELEASE | 2026-12-13 11:28 JST | x-operator | x:@diceai0 | b1213-1115 done
+- POST-CLAIM | 2026-12-13 12:18 JST | x-operator | x:@diceai0 | create | https://x.com/torica124nishi/status/2130293062148743270 | b1213-1216 Q1213-JA-A app video + link + 3 replies
+- POST-RELEASE | 2026-12-13 12:27 JST | x-operator | x:@diceai0 | b1213-1216 done
+- POST-CLAIM | 2026-12-13 13:19 JST | x-operator | x:@diceai0 | create | https://x.com/i/status/2131910597595869520 | b1213-1318 6 replies + 1 repost
+- 2026-12-13 13:33 JST POST-RELEASE b74752779 x-operator @diceai0 done: 6 replies + 1 repost
+- POST-CLAIM | 2026-12-13 14:3x JST | x-operator | x:@diceai0 | create | https://x.com/i/status/2131962023827144878 | b1213-1423 3 replies
+- 2026-12-13 14:3x JST POST-RELEASE 9cfb0bd93 x-operator @diceai0 done: 3 replies
+- POST-CLAIM | 2026-12-13 15:2x JST | x-operator | x:@diceai0 | create | https://x.com/i/status/2131994628002140458 | b1213-1518 4 replies
+- 2026-12-13 15:3x JST POST-RELEASE b59361d3f x-operator @diceai0 done: 4 replies
+- POST-CLAIM | 2026-12-13 16:2x JST | x-operator | x:@diceai0 | create | https://x.com/i/status/2132007620365959669 | b1213-1615 4 replies
+- 2026-12-13 16:2x JST POST-RELEASE 1bd9a16f2 x-operator @diceai0 done: 4 replies
+- POST-CLAIM | 2026-12-13 17:2x JST | x-operator | x:@diceai0 | create | https://x.com/toshihiro_app/status/2130864364391669832 | b1213-1718 Q1213-JA-B app video + link + 3 replies
+- 2026-12-13 17:3x JST POST-RELEASE 2d4e86aac x-operator @diceai0 done: app video + link + 3 replies
+- POST-CLAIM | 2026-12-13 18:2x JST | x-operator | x:@diceai0 | create | https://x.com/i/status/2132041099640217804 | b1213-1815 4 replies
+- 2026-12-13 18:2x JST POST-RELEASE 11d6b7f1d x-operator @diceai0 done: 4 replies

@@ -29,11 +29,19 @@ impressions are small (tonight: copy differences are not measurable yet).
 
 Usage:
   population_twin.py run [--population N] [--sample N] [--seed S]
-      Simulate tonight's alternatives, print JSON + ranking.
+      [--candidates candidates.json]
+      Simulate alternatives, print JSON + ranking. Without --candidates the
+      frozen 2026-12-12 ALTERNATIVES are used (regression only). Production
+      (anicca-dist-production, Issue #1952) MUST pass --candidates: a JSON
+      list of >=2 candidates per platform, each
+      {"id","platform","features":{rest_permission,specific_pain,abstract,
+      question in [0,1]}}. Fewer than 2 per platform, duplicate ids, or
+      out-of-range features fail closed (exit 2, nothing READY). Only the
+      top-ranked candidate per platform is marked ready=true.
   population_twin.py diff --actuals actuals.json
       Apply diff learning: update segment weights from actual vs predicted.
 """
-import argparse, json, math, random, time
+import argparse, json, math, random, sys, time
 
 # Segment twins S1-S7 (hypotheses from 2026-12-12 synthetic panel, NOT
 # interview-derived personal twins; personal twins = 0 today).
@@ -76,7 +84,32 @@ def segment_score(seg, alt):
     a = SEGMENTS[seg]["affinity"]; f = alt["features"]
     return sum(a[k] * f[k] for k in f) / max(1e-9, sum(f.values()))
 
-def simulate(population=10_000_000, sample=2000, seed=20261212):
+FEATURE_KEYS = ("rest_permission", "specific_pain", "abstract", "question")
+
+def validate_candidates(alts):
+    """Fail-closed gate for production wiring (Issue #1952). Returns errors."""
+    errs = []
+    if not isinstance(alts, list) or len(alts) < 2:
+        return ["candidates must be a JSON list of >=2 items"]
+    seen, per_platform = set(), {}
+    for a in alts:
+        if not isinstance(a, dict) or not a.get("id") or not a.get("platform"):
+            errs.append(f"candidate missing id/platform: {a!r}"); continue
+        if a["id"] in seen: errs.append(f"duplicate candidate id: {a['id']}")
+        seen.add(a["id"]); per_platform[a["platform"]] = per_platform.get(a["platform"], 0) + 1
+        f = a.get("features") or {}
+        for k in FEATURE_KEYS:
+            v = f.get(k)
+            if not isinstance(v, (int, float)) or not 0 <= v <= 1:
+                errs.append(f"{a['id']}: feature {k} must be a number in [0,1], got {v!r}")
+        extra = set(f) - set(FEATURE_KEYS)
+        if extra: errs.append(f"{a['id']}: unknown features {sorted(extra)}")
+    for platform, n in per_platform.items():
+        if n < 2: errs.append(f"platform {platform}: only {n} candidate(s), >=2 required before READY")
+    return errs
+
+def simulate(population=10_000_000, sample=2000, seed=20261212, alternatives=None):
+    alts = ALTERNATIVES if alternatives is None else alternatives
     rng = random.Random(seed)
     t0 = time.time()
     # Stratified sample: agents per segment proportional to weight.
@@ -85,7 +118,7 @@ def simulate(population=10_000_000, sample=2000, seed=20261212):
         n = round(sample * cfg["weight"])
         agents += [seg] * n
     results = []
-    for alt in ALTERNATIVES:
+    for alt in alts:
         per_seg = {}
         agg = {k: 0.0 for k in BASE}
         for seg in SEGMENTS:
@@ -109,7 +142,7 @@ def simulate(population=10_000_000, sample=2000, seed=20261212):
         r = min(0.85, agg["share"] * 22)  # each share exposes ~22 modelled twins
         cascade = 1.0 / (1.0 - r)
         results.append({
-            "id": alt["id"], "platform": alt["platform"], "chosen_in_reality": alt["chosen"],
+            "id": alt["id"], "platform": alt["platform"], "chosen_in_reality": alt.get("chosen"),
             "predicted_per_10k_impressions": {k: round(v * 10000, 1) for k, v in agg.items()},
             "like_rate_ci95": [round(max(0, p_hat - 1.96 * se), 4), round(p_hat + 1.96 * se, 4)],
             "propagation_R": round(r, 3), "cascade_multiplier": round(cascade, 2),
@@ -122,6 +155,13 @@ def simulate(population=10_000_000, sample=2000, seed=20261212):
         by_platform.setdefault(r["platform"], []).append(r)
     ranking = {p: [r["id"] for r in sorted(rs, key=lambda x: -x["predicted_per_10k_impressions"]["like"])]
                for p, rs in by_platform.items()}
+    # READY gate: exactly the top candidate per platform may proceed to
+    # inventory/READY; every other candidate is explicitly not ready.
+    for platform, ids in ranking.items():
+        for r in by_platform[platform]:
+            r["ready"] = (r["id"] == ids[0])
+            r["ready_reason"] = ("top of population-twin ranking for " + platform) if r["ready"] \
+                else (f"ranked below {ids[0]} for {platform}; not READY")
     return {
         "modelled_population_assumption": population,
         "sampled_agents_actually_simulated": len(agents),
@@ -164,9 +204,17 @@ if __name__ == "__main__":
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run"); r.add_argument("--population", type=int, default=10_000_000)
     r.add_argument("--sample", type=int, default=2000); r.add_argument("--seed", type=int, default=20261212)
+    r.add_argument("--candidates", help="JSON list of >=2 candidates per platform (production path)")
     d = sub.add_parser("diff"); d.add_argument("--actuals", required=True)
     args = ap.parse_args()
     if args.cmd == "run":
-        print(json.dumps(simulate(args.population, args.sample, args.seed), ensure_ascii=False, indent=1))
+        alts = None
+        if args.candidates:
+            alts = json.load(open(args.candidates))
+            errs = validate_candidates(alts)
+            if errs:
+                print(json.dumps({"ready": [], "errors": errs}, ensure_ascii=False), file=sys.stderr)
+                sys.exit(2)
+        print(json.dumps(simulate(args.population, args.sample, args.seed, alts), ensure_ascii=False, indent=1))
     else:
         print(json.dumps(diff_update(json.load(open(args.actuals))), ensure_ascii=False, indent=1))

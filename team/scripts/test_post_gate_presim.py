@@ -2,7 +2,7 @@
 
 Covers presim_logged() and the main() gate: an X create with --text-file and no
 --in-reply-to needs a team/metrics/presim-log.csv row (sha1[:10] of the text,
-ts_jst within 180 min of --now) unless POST_GATE_PRESIM_SKIP is set.
+ts_jst within 180 min of --now) POST_GATE_PRESIM_SKIP no longer bypasses (Issue #1953).
 """
 import datetime as dt
 import hashlib
@@ -47,7 +47,7 @@ def gate_ok(monkeypatch):
 @pytest.fixture
 def log_path(tmp_path, monkeypatch):
     p = tmp_path / "presim-log.csv"
-    monkeypatch.setattr(post_gate, "PRESIM_LOG", str(p))
+    monkeypatch.setenv("POST_GATE_PRESIM_LOG", str(p))
     return p
 
 
@@ -96,9 +96,19 @@ def test_main_reply_is_exempt(gate_ok, log_path, tmp_path, capsys):
     assert "presim" not in capsys.readouterr().out
 
 
-def test_main_skip_env_passes(gate_ok, log_path, tmp_path, monkeypatch, capsys):
+def test_main_skip_env_no_longer_bypasses(gate_ok, log_path, tmp_path, monkeypatch, capsys):
+    # Issue #1953 FAIL-CLOSED: POST_GATE_PRESIM_SKIP must not bypass registration.
     monkeypatch.setenv("POST_GATE_PRESIM_SKIP", "ops override for launch")
     rc = post_gate.main(presim_args(tmp_path))  # no log file
     out = capsys.readouterr().out
-    assert rc == 0
-    assert "presim skipped: ops override for launch" in out
+    assert rc == 2
+    assert "presim missing" in out
+
+
+def test_main_schedule_non_x_also_requires_presim(gate_ok, log_path, tmp_path, capsys):
+    args = presim_args(tmp_path)
+    args[args.index("x")] = "tiktok"
+    args[args.index("create")] = "schedule"
+    rc = post_gate.main(args)  # no log file
+    assert rc == 2
+    assert "presim missing" in capsys.readouterr().out

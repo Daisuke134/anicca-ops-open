@@ -1,0 +1,56 @@
+{
+ "generated_at": "2026-12-13T15:56:55+0900",
+ "source": "team/metrics/*CLONE*.md + team/metrics/postiz-posts.jsonl",
+ "metric": "views,likes per clone post (Postiz /public/v1/analytics/post/{id})",
+ "count": 6,
+ "posts": [
+  {
+   "id": "cmxjt3zfg0vkxmx07pybag407",
+   "channel": "tiktok @anicca_slideshow",
+   "age_h": 24.9,
+   "views": 232,
+   "likes": 0,
+   "read_at": "2026-12-13 15:56 JST"
+  },
+  {
+   "id": "cmxjt46hb0vldmx07v21sbz7x",
+   "channel": "tiktok @anicca_slideshow",
+   "age_h": 18.9,
+   "views": 308,
+   "likes": 8,
+   "read_at": "2026-12-13 15:56 JST"
+  },
+  {
+   "id": "cmxk25em90zwxmx07s8krxm6z",
+   "channel": "instagram @ani.cca1234",
+   "age_h": 24.1,
+   "views": 0,
+   "likes": 0,
+   "read_at": "2026-12-13 15:56 JST"
+  },
+  {
+   "id": "cmxk25ypf0ymkqr06odkxxgt8",
+   "channel": "instagram @anicca.jp1",
+   "age_h": 24.1,
+   "views": 2,
+   "likes": 0,
+   "read_at": "2026-12-13 15:56 JST"
+  },
+  {
+   "id": "cmxkfuvde15w5qr0623uwebay",
+   "channel": "youtube @anicca-ai",
+   "age_h": 16.4,
+   "views": null,
+   "likes": null,
+   "read_at": "2026-12-13 15:56 JST"
+  },
+  {
+   "id": "cmxkfv7cw15x7qr06ttggrfoz",
+   "channel": "youtube @anicca-ai",
+   "age_h": 15.4,
+   "views": null,
+   "likes": null,
+   "read_at": "2026-12-13 15:56 JST"
+  }
+ ]
+}

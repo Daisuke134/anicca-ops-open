@@ -9,6 +9,13 @@ import pytest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import post_gate
 
+@pytest.fixture(autouse=True)
+def _presim_registered(monkeypatch):
+    # Issue #1953: check() now FAIL-CLOSED on missing presim registration;
+    # these suites test other gates, presim itself is covered in test_post_gate_presim.py.
+    monkeypatch.setattr(post_gate, "presim_logged", lambda *a, **k: True)
+
+
 
 def _write_repo(root):
     (root / "team" / "distribution" / "shortform").mkdir(parents=True)

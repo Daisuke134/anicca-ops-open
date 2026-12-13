@@ -24,3 +24,8 @@ Re-post of the top-2 TikTok hooks (TIKTOK-CLONE-1211: obou 836 / jp4 898 views) 
 - hook A (cmxk25em90zwxmx07s8krxm6z @ani.cca1234): views 0, reach 0, likes 0, saves 0
 - hook B (cmxk25ypf0ymkqr06odkxxgt8 @anicca.jp1): views 0, reach 0, likes 0, saves 0
 Interim zeros are weak evidence (75 min old, IG delivery lag, sparse n=1 channels); +24h re-measure stands (12/13 after 16:00 JST).
+
+## Re-measure (+24h, 2026-12-13 15:38 JST, 参謀 four-pillar via Postiz /public/v1/analytics/post)
+- hook A cmxk25em90zwxmx07s8krxm6z @ani.cca1234: views 0, reach 0, likes 0
+- hook B cmxk25ypf0ymkqr06odkxxgt8 @anicca.jp1: views 2, reach 1, likes 0
+- vs baseline 13 / 65 → REVERT. Same read for TikTok re-clones: cmxjt3zfg 232, cmxjt46hb 306 (lane 189) → KEEP.

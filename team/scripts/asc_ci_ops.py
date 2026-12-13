@@ -9,7 +9,7 @@ Modes:
                             expected_old, then reads back. Never touches versions/submissions/PPO.
 Env: ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY (PEM text).
 """
-import argparse, json, os, sys, time, urllib.request, urllib.error
+import argparse, http.client, json, os, sys, time, urllib.request, urllib.error
 import jwt  # PyJWT
 
 API = "https://api.appstoreconnect.apple.com/v1"
@@ -35,15 +35,26 @@ def call(method, path, body=None):
                                  data=json.dumps(body).encode() if body else None,
                                  headers={"Authorization": "Bearer " + token(),
                                           "Content-Type": "application/json"})
+    last = None
     for attempt in range(4):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
-                return json.load(r)
+                raw = r.read()
+            return json.loads(raw)
         except urllib.error.HTTPError as e:
             msg = e.read().decode()[:800]
             if e.code >= 500 and attempt < 3:
                 time.sleep(3); continue
             raise SystemExit(f"{method} {path} -> HTTP {e.code}: {msg}")
+        except (http.client.HTTPException, urllib.error.URLError, ConnectionError, TimeoutError) as e:
+            # A JSON body arrives as one chunked response. Apple/box-egress proxies can
+            # truncate that stream (http.client.IncompleteRead) or drop the connection
+            # mid-read; GET/PATCH here are idempotent, so retry the whole request.
+            last = e
+            if attempt < 3:
+                time.sleep(3); continue
+            raise SystemExit(f"{method} {path} -> {type(e).__name__}: {e}")
+    raise SystemExit(f"{method} {path} -> retries exhausted: {last}")
 
 
 def read(apps):
@@ -89,14 +100,40 @@ def apply(ops):
     return res
 
 
+
+
+def reviews(apps):
+    out = {}
+    for app in apps:
+        items = []
+        next_url = f"/apps/{app}/customerReviews?limit=200&sort=-createdDate"
+        while next_url and len(items) < 500:
+            res = call("GET", next_url)
+            for row in res.get("data", []):
+                at = row.get("attributes", {})
+                items.append({
+                    "id": row.get("id"),
+                    "rating": at.get("rating"),
+                    "title": at.get("title"),
+                    "body": at.get("body"),
+                    "reviewerNickname": at.get("reviewerNickname"),
+                    "territory": at.get("territory"),
+                    "createdDate": at.get("createdDate"),
+                })
+            next_url = (res.get("links") or {}).get("next")
+        out[app] = {"count": len(items), "reviews": items}
+    return out
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("mode", choices=["read", "apply"])
+    p.add_argument("mode", choices=["read", "apply", "reviews"])
     p.add_argument("--apps", default="")
     p.add_argument("--ops", default="")
     p.add_argument("--out", default="asc-ci-out.json")
     a = p.parse_args()
-    data = read([x for x in a.apps.split(",") if x]) if a.mode == "read" else apply(json.load(open(a.ops)))
+    apps_list = [x for x in a.apps.split(",") if x]
+    data = read(apps_list) if a.mode == "read" else (reviews(apps_list) if a.mode == "reviews" else apply(json.load(open(a.ops))))
     json.dump(data, open(a.out, "w"), ensure_ascii=False, indent=1)
     print(json.dumps(data, ensure_ascii=False)[:60000])
     if a.mode == "apply" and any(r["result"] != "MATCH" for r in data):

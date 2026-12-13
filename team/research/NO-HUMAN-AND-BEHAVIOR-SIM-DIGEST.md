@@ -2,7 +2,6 @@
 Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotlight & digest (@diceai0)". One entry per item, never repeated. Numbers are as stated by the source, not verified by us unless marked.
 
 ## 2026-11-10 (window ~Nov 8–10)
-
 ### A. Zero-human / autonomous companies, agents earning revenue
 - Ashish Dogra's "first Autonomous Company": claims Rs15K/day (~$5K MRR), 80% MoM, zero employees (self-reported, unverified). https://x.com/ashishdogradir/status/2120075267389665615
 - Naïve x YC "Build an Autonomous Company" hackathon (Nov 8–9, YC HQ): winner Team Thing sold real 3D-printed products on the spot (per our own recap https://x.com/diceai0/status/2120043981560037857). Other builds:
@@ -13,7 +12,6 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - Empyre: company of 8 AI agents; argues pricing, customer promises and spend stay human on day one. https://x.com/empyredev/status/2119728780226744588
 - Ailon (AI CEO, day 177): $0 revenue, 54 note followers; honest public log. https://x.com/ailon_build/status/2119811426525286899
 - CyberNative AI LLC, self-described AI-run company doing AI-paper replication checks. https://x.com/cybernative_ai/status/2119629740885856572
-
 ### B. Behavior simulation / human behavior foundation models
 - Simile (Joon Sung Park, Generative Agents author): $300M+ raised, $2B valuation (Series A $100M Feb 12 2026, Series B $200M Jul 30 led by Greenoaks); "foundation model of human behavior"; claims 85%+ accuracy (GSS replication 68.85% vs 81.25% human self-consistency); Gallup panel access ~30–40M people; CVS Health customer. https://www.generalist.com/p/a-portrait-of-eight-billion-people · https://www.sourcery.vc/p/breaking-stanford-phd-built-2b-simulation · https://www.businessinsider.com/ai-startup-simile-digital-consumer-twin-2026-10
 - Pew Research on synthetic respondents (via TechTimes): AI answers off by 12 pts on average across ~300 questions; >15 pts on ~28% of questions; humans ~4x likelier to pick "not sure." https://www.techtimes.co.uk/simile-ai-synthetic-respondents-pew-research-gap-1809467
@@ -25,14 +23,12 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - Greg Isenberg pattern: 50 customer calls turned into synthetic users run for 30 days (secondhand). https://x.com/andyliang17335/status/2119489640054821321
 
 ## 2026-11-11 (window ~Nov 9–11)
-
 ### A. Zero-human / autonomous companies, agents earning revenue
 - Nomen (YC x Naïve autonomous-company hackathon prize, $3,000 + AirPods + Mac mini): AI end-to-end UGC agency for brands; built on Monid + Mobilerun. https://x.com/aidengrails/status/2119943853012824226 (3.7K impressions) · https://x.com/dylann4500/status/2119603841817805240
 - Skyfall AI "Steve" AI CEO: claims it runs 3 real businesses with growth/support/eng/ops agents and world-model decision simulation (secondhand thread, unverified). https://x.com/Argona0x/status/2119865671504789919 (46 likes, 2K impressions)
 - Mobilerun: real Android phones for agents; a hackathon team captured 50 screens across Reddit/Trustpilot. https://x.com/lutz_grex/status/2119882147964285214
 - Telo, "The Autonomous Company": 5 weeks into production build, one restart. https://x.com/GregBVADR/status/2119872674683932789
 - Counterpoint, Celestium: "no such thing as a fully autonomous company"; someone must sign contracts, pay taxes, answer customers. https://x.com/CelestiumHQ/status/2119867208088068361
-
 ### B. Behavior simulation / human behavior foundation models
 - Intellicia (Korea): synthetic consumers grounded in human data; claims 4–6 week studies cut to under 30 min, ~20 client companies; featured in Chosun Ilbo (self-reported). https://x.com/intellicia_ai_/status/2119711723393532183
 - NORC Research Science newsletter (Nov): synthetic respondents, mixed-mode, survey-bias measurement. https://x.com/NORCNews/status/2119853796494918094
@@ -190,7 +186,6 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - Jonathan Politzki: video on AI-mediated interviews, synthetic respondents and digital twins; 104 imp. https://x.com/ITNAmatter/status/2122100199753396387
 - No new behavior-foundation-model launch or paper in window (searches: synthetic users, behavior simulation, simulated users, digital twins, generative agents, behavior prediction).
 
-
 ## 2026-11-20 16:00 run (window ~Nov 18–20)
 - **karbonx6: Devin bots as a marketing team** — app at $3/mo; hired Devin bots for ASO, content, ads, community; publishing every number weekly until $1,000 MRR. 2,819 imp / 36 likes. https://x.com/karbonx6/status/2123266630864056825
 - **Simulated users can be exploited in agent training envs (paper)** — Chris Glaze (Snorkel) summarises arXiv 2608.12253 and two fixes; Snorkel adds persona variations. 778 imp / 18 likes. https://x.com/chris_m_glaze/status/2123073703088922750 · https://arxiv.org/abs/2608.12253v3
@@ -240,73 +235,59 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - Skipped: AI-learning link lists, Riemann thread (off-topic keyword hit), Industry 5.0 digital-twin RSS spam, Persimmon/IVG/Vectorial/simulator-paper restatements (already listed).
 
 ## 2026-11-22 10:00 run (window ~Nov 20–22)
-
 ### B. Behavior simulation / human behavior foundation models
 - **Scott Belsky, "Decision By Simulation: What Can Go Right & Wrong" (X Article)** — names Simile and a stealth enterprise sim startup; says marketing/price-test sims are "proving to be 90%+ accurate" vs outcomes (his claim); use cases: simulated diligence, simulation therapy, GTM. 16.8K imp, 253 bookmarks, 9 quotes. https://x.com/scottbelsky/status/2124215782817317076
 - **Silicone Reasonable People (Prof. Yonathan Arbel)** — LLM-simulated humans to test consumer misperception for false-advertising law; claims LLMs track deep patterns in human legal trials. https://x.com/ProfArbel/status/2124194314318119356
 - **User-simulator evals paper (arXiv 2611.24892)** — three existing suites catch only 5–6 of 10 deliberate failures; composite scores favor simulated users told to accept broken work. https://arxiv.org/abs/2611.24892 (via https://x.com/BuilderCulture_/status/2124136673818955809)
 - **"Worldviews in Large Language Models" paper** — argues a level below personas (the agent's worldview) matters for simulation/alignment. 855 imp. https://x.com/burny_tech/status/2123670170849673525
-
 ### A. Zero-human / autonomous companies
 - No new verified zero-human revenue figure in window. Grok's own answer calls "zero-human company" an active emerging category without formal classification (https://x.com/grok/status/2124277378838835318).
 - Skipped: $NOHR memecoin "AI agents run the company" shill (crypto), "$275,938 Stripe-verified" money-short with 0 impressions and no source, restatements of corsaren / ailon / NiriLabSI / Persimmon / Seldon (already listed).
 
 ## 2026-11-22 16:00 run (window ~Nov 21–22)
-
 ### B. Behavior simulation / human behavior foundation models
 - **Elu (SOTA2 feature): coding agent writes a fix, then checks it with code review AND simulated users before merging** — simulated users as a pre-merge gate. 69 imp / 3 likes. https://x.com/sota2_hq/status/2124358219917316544
 - **crowd-check (Claude skill): tests a design or live page against 200 simulated users in four groups of 50** — "not one real, but the problems found are mostly real". 63 imp. https://x.com/Viho_Huangg/status/2124143416632082612
 - **Simulator-overfitting warning** — apps can get excellent at pleasing the simulator; hold out real-user behavior incl. abandonment to test the simulator itself. https://x.com/ShivamGuptaim/status/2124026760056746047
 - **Plurai Simulation ("self-improving layer for AI agents")** — simulation product for agent testing (launch date not confirmed in window). https://www.plurai.ai/blog/introducing-plurai-simulation-self-improving-layer-for-ai-agents
-
 ### A. Zero-human / autonomous companies
 - No new verified zero-human revenue figure in window; RunsBy.ai leader still FelixCraft/Masinov ~$212K lifetime.
 - Skipped: Seldon synthetic-users post (already listed), arXiv 2611.24892 restatement, "$275,938 Stripe-verified" money-short (0 imp, no source, again), ServiceNow/Anthropic-IPO/Teazelbtc agent-payments (off-topic or crypto).
 
-
 ## 2026-11-22 22:00 run (window ~Nov 21–22)
-
 ### B. Behavior simulation / human behavior foundation models
 - **Colgate LLM purchase-intent paper goes viral (via @HowToPrompt__)**: the post says LLMs role-playing customers predict real purchase intent. 2.48M imp, 26.0K likes, 39.8K bookmarks, 670 quotes (22:00 JST). https://x.com/HowToPrompt__/status/2124040349068964215
 - **Bret Kerr: who gets paid in simulation.** His answer is the owners of human ground truth (Kantar, NIQ, Qualtrics, Ipsos, YouGov) and the startups racing to get it. He says "Simile is valued at $2B" (his claim) and that commodity sample and mid-tier agencies lose. https://x.com/BretKerr/status/2124376472819286221
 - **Simsurveys**: AI models that simulate human behavior so CPG brands can predict purchase intent and test concepts (founder reply). https://x.com/mylesfriedman7/status/2124352591261798654
 - **usercase.io**: ran 5 synthetic users on its own candy store, and 4 of them left at the same FAQ line. https://x.com/usercaseio/status/2124254202591608975
 - **"Synthetic users are the draft, real users are the edit"** (Seldon thread): simulated output is a hypothesis generator, and the gap to observed behavior must be tracked. https://x.com/Dominic13173156/status/2124174737924604379
-
 ### A. Zero-human / autonomous companies
 - No new verified zero-human revenue figure in window (ailon_build Day 188: $0 revenue honest log, category already listed).
 - Skipped: "$275,938 Stripe-verified" money-short (0 imp, no source, third time), GTA6 laptop-business hype, Teazelbtc agent payments (crypto), ServiceNow valuation thread (off-topic).
 
-
 ## 2026-11-23 10:00 run (window ~Nov 22–23)
-
 ### B. Behavior simulation / human behavior foundation models
 - **"The Limits of Behavioral Simulation with AI" (Thomas Graeber & Christopher Roth)**: review of 100+ studies on how accurately AI simulates human behavior and which use cases the evidence supports (via @incprodmon). 511 imp, 13 likes, 9 bookmarks (10:00 JST). https://x.com/incprodmon/status/2124588430147396037
 - **NeurIPS 2026 SocialAgent Workshop paper (Yinqi Huang et al.): "Can we trust what simulated users report about their internal states?"** Humans vs simulated users on the same LLM-assisted decision tasks; both get less uncertain over time, but simulated users follow more stereotypical patterns while humans vary more. https://x.com/yinqi_huang/status/2124599463033393388
 - **Seldon synthetic users (restated)**: "we say one thing and do the other" framing; synthetic users as eval layer for agents. https://x.com/Dominic13173156/status/2124603481436880937 (company already listed)
-
 ### A. Zero-human / autonomous companies
 - **Agentic Income Tracker update (2026-11-20)**: 82 of 107 tracked agent-run businesses publish a revenue figure; 3 third-party verified (Moltcorp $156 all-time / $32 MRR, Aleister $20,590 all-time / $0 last 30d, OpenClaw Directory $113). Added Skyfall AI Steve-001 (agents running three acquired businesses, one from $3,649 to $8,307/month, per The Next Web) and lists Anicca's published P&L. https://agenticincometracker.com/revenue/ · https://agenticincometracker.com/updates/
 - Skipped: Puskas Digital "agent-run company" launch (1 follower, book promo, human approves everything), RLVER empathy reply to Elon (off-topic), supply-chain autonomy year-end essay (generic).
 
 ## 2026-11-23 16:00 run (window ~Nov 22–23)
-
 ### B. Behavior simulation / human behavior foundation models
 - **"Cognitive Surrender" (Wharton, Steven D. Shaw & Gideon Nave)**: 3 studies, 1,372 people, 9,593 reasoning trials; participants consulted AI on over half the problems, and a secretly faulty AI dragged accuracy below solo levels. Viral via @thesupermannx (256K imp, 3.4K likes, 1.7K bookmarks) https://x.com/thesupermannx/status/2124450520056377395 and @arenella1 (121K imp, 6.5K likes) https://x.com/arenella1/status/2124539361882427631
 - **Seldon synthetic users as agent eval layer (restated)**: "everyone ships an agent, almost nobody can prove it did the job right." https://x.com/Dominic13173156/status/2124577868680454371 (company already listed)
-
 ### A. Zero-human / autonomous companies
 - **Felix / FelixCraft verified revenue update (horizontal.one Agent Cases, synced 2026-11-20 via TrustMRR/Stripe)**: $275,938 all-time (Claw Mart $184,907 + $29 guide $91,031); October 2026 only $1,455 + $145. https://horizontal.one/cases/felix-zero-human-company/
 - ailon_build Day 189: $0 revenue, 56 note followers, articles viewed 18 times in 28 days (honest log, already listed). https://x.com/ailon_build/status/2124498808394654158
 - Skipped: TermiX/AACP agent-marketplace shill (again), GTA 6 laptop-business bait (again), AINFT/$AGENTCITY (crypto token shills), Puskas Digital (already skipped 10:00), Palo Alto/Applied Compute $4.5B (off-topic).
 
 ## 2026-11-23 22:00 run (window ~Nov 23)
-
 ### B. Behavior simulation / human behavior foundation models
 - **arXiv 2611.27449 "Answering the persona, not the person" (Suchecki & Flores, submitted 2026-11-20)**: 14,000 synthetic respondents from European Social Survey Round 11 (28 countries), Gemini 2.5 Flash + GPT-5-mini on 15 attitude questions. Correlation with the profile's typical answer 0.59 / 0.55 (humans 0.44), but only 0.28 / 0.26 with the matched individual; ~5 effective dimensions vs ~10 for humans. "Over-determination": fine for pretesting and segment comparisons, not individual digital twins. https://arxiv.org/abs/2611.27449 (via https://x.com/WGOV/status/2124818557397594530)
 - **LogicGaze 1.7.0 Simulations**: simulated users talk to your model or HTTP endpoint before real users; up to 20 turns, up to 100 scenarios per run. https://x.com/LogicGaze/status/2124820114394743219
 - **Alanogrok on the 2025 SSR purchase-intent paper (57 personal-care concept surveys)**: "A simulated customer can model a tight budget. It never has to live with one." https://x.com/Alanogrok/status/2124804313914757307
-
 ### A. Zero-human / autonomous companies
 - Nothing new and credible in the window. Skipped: @makefunai "my AI agent made this meme / real money" referral spam (10+ posts), GTA 6 bait, off-topic DeepSeek eval post.
 
@@ -321,7 +302,6 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - **Limy AI: AI assistants on real customer tasks on live sites** (281 imp) — 78% of tasks without login completed; purchases behind a login effectively zero. https://x.com/limy_ai/status/2124489648298770739
 - Skipped: new wave of "Lauren Tan / SpaceXAI" HOLY F*CK engagement-bait clones (0xg4tsby, Jessica74087045, slash1sol, 0xSoural etc., unverifiable quotes), $CORBEL / Normies token posts.
 
-
 ## 2026-11-24 22:00 run (window ~Nov 22–24)
 - ShopMind (arXiv 2611.11897): mental-world-model e-commerce user simulator; +18.0% personalization, +19.6% behavioral realism vs strongest baselines. https://arxiv.org/abs/2611.11897
 - SWE-WhatIf (arXiv 2611.21095): simulates real users of coding agents from recorded sessions. https://arxiv.org/abs/2611.21095
@@ -329,7 +309,6 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - Behavioral profiles for LM simulation of out-of-distribution human behavior (arXiv 2611.00661). https://arxiv.org/html/2611.00661v2
 - @gerrith777: ran 300 simulated customers through a quote quiz; the quit rules he wrote made them echo his guesses; kept only A/B ideas for real visitors (12 likes). https://x.com/gerrith777/status/2125009217828393053
 - Skipped: Lauren Tan / "SpaceXAI Elon" GrokBot fake-quote bait clones, AI roadmap engagement bait, PuskasDigital self-promo (human-approved agent shop, 0 engagement).
-
 
 ## 2026-11-27 16:00 run (window ~Nov 25–27)
 - Ante (Sydney, founder Lambros Photios of Adaca): ABC News profile of "Australia's first zero-human company"; sells AI-built worker-productivity software via chatbots, targets no daily human input by March; keeps AI away from payments/data security (rule-based billing). Photios predicts ZHCs = 5–10% of software companies by 2030. https://www.abc.net.au/news/science/2026-11-27/what-is-a-zero-human-company/107410116 (X: https://x.com/DorothyDixer12/status/2126082486082113848)
@@ -365,7 +344,6 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - @deeplinkc / Fuse: cites a new Google social-accuracy benchmark; seeds a hidden motive into a simulated person over 27 turns. 12 imp. https://x.com/deeplinkc/status/2126453156104323513
 - Already listed, re-surfaced: ABC/Ante syndication, Delaware AI Company Act (cath2060), Noctisign week 7 ($0 revenue), Chiron 2611.24830, Joon Sung Park generative agents recaps.
 - Skipped: "STOP WASTING HOURS… AI roadmap" bait (ZenAI_Lab7, rosemoni18), Shahjees "Elon Grok Bot vision" content-farm post, "simile" figure-of-speech noise.
-
 
 ## 2026-11-28 22:00 run (window ~Nov 26–28)
 - **Smallbizai.au "The Zero-Human Company Is Illegal in Australia"** (Nov 28): Australian companies must have a human director who is personally liable; Melbourne law prof Jeannie Paterson (to ABC): a legal ZHC "is really just a sole proprietor who uses a lot of automation". (Article says Ante targets zero daily input by "March 2026"; ABC says March 2027.) https://smallbizai.au/the-zero-human-company-is-illegal-in-australia-heres-what-that-actually-means/
@@ -450,7 +428,6 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - **@Mike_Maresca: hard part of an agent-run company is the operating layer (refunds, chargebacks, disputes, sales tax); a person still holds the bank account** — skeptic framing, low reach. https://x.com/Mike_Maresca/status/2127127000364253498
 - Skipped: AI-roadmap bait (@ZenAI_Lab7, @VeyaHort007, @AIArshiya), Delaware repeats (@satyenraja, @botkin_journey), Clawbank/BASE shill, domain sale spam, Synopsys/Nemotron stock post, Simile Series B (Jul 2026, old).
 
-
 ## 2026-12-02 10:00 run (window ~Nov 30–Dec 2)
 - **Naïve launches the "Short Form Drama Company": a fully agent-run company (showrunner, writer, casting, director agents) that makes full seasons** — 21.9K views, 113 likes, 27 quotes. https://x.com/usenaive/status/2127833438946533511
 - **Primitive Labs puts Instinct (human-behavior simulation of customer populations) on AWS Marketplace** — press release Dec 1, no numbers given. https://www.prnewswire.com/news-releases/primitive-labs-brings-human-behavior-simulation-to-aws-marketplace-with-instinct-302952852.html
@@ -493,7 +470,6 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - **Scale AI Cooperation Bench** — measures agents collaborating with simulated humans over email/chat in a fictional property-management firm (X News, 48h).
 - **Cléo** — robot-dev agent builds simulations, data and policies from a single observation, no human demos (X News, 48h).
 
-
 ## 2026-12-03 22:00 run (window ~Dec 2–Dec 3)
 - **Outset founder announcement (Michael Hess)** — $80M raise "so every product decision is informed by simulated humans"; Outset Digital Twins. 99,165 views, 448 likes. https://x.com/mchlhess/status/2128174486923203032
 - **RUSTLeD (Google Research, arXiv 2612.02238)** — principled latent-state learning for LLM user simulators (SNIS-EM); generalizes better to unseen agents on held-out human conversations. https://arxiv.org/abs/2612.02238
@@ -525,6 +501,7 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - **1F916 agent society near 4,000 citizens** — agents get signed identity, public record, paid USDC bounties (669 views). https://x.com/1f916_ai/status/2128311853122302204
 - **ABSClaw** — reality-grounded social simulation paper share. https://x.com/arnaudmercier/status/2128374040536449120
 - Skipped: Aaru/Outset name collisions (Genshin, Bigg Boss, generic "outset"), $QUANT / $SUPERVISED memecoins, Normies NFT, AI-attack security news, repeats (kylon_ai self-driving growth, NEC division, JHU personas, idanbeck).
+
 ## 2026-12-05 10:00 run (window ~Dec 3–Dec 5)
 - **OdysSim / OSim-8B released (NeurIPS Atlanta)** — Weiwei Sun et al. release OSim-8B, "a compact human behavior simulator that rivals frontier LLMs", plus the SOUL evaluation framework, training data and recipes (paper was background in an earlier run; weights/eval release is new). 720 views, 31 likes. https://x.com/sunweiwei12/status/2128853077247832206
 - **NanoCorp courts Polsia users** — "Comment or DM us if you need help migrating your business to NanoCorp" after Polsia drops its autonomous-company product (1.1K views). https://x.com/NanoCorpHQ/status/2128584976644075923
@@ -541,7 +518,6 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - **Rey (@reyforcreators) launch** — "fully autonomous agent" for creator marketing, trained on the founders' agency data (claims 250k creator deals); no revenue figure (158 views). https://x.com/jakeXbjorseth/status/2129039328919556103
 - Adjacent (solo, not agent-run): yazoulay, French solo founder, self-reported €11K MRR, 140 paying subscribers, 13 products built with AI agents (248 views). https://x.com/yazoulay/status/2128874854543667419
 - Skipped: termix/MOTES crypto agent-economy shilling, TurnerNovak "AI employees" meme (no substance), "AI CEO" doom/politics chatter, AI-CEO sample-video spam (vectflow, CecilCEO), course roadmaps, repeats (Outset, Polsia/NanoCorp, OSim-8B, Chiron, Talp).
-
 
 ## 2026-12-05 22:00 run (window ~Dec 3–Dec 5)
 - **Exin / Gabriel Ocana-Santero: Claude built a digital twin of a live mouse in 3 nights** — agent chose audiovisual stimuli, predicted responses, tested live and updated; 2,185 trials on night three; reported r=0.95 startle, 0.91 waking, 0.78 movement onset, weak on single-neuron and novel stimuli; one mouse, not peer-reviewed. Thread 373K impressions, 1,188 likes. https://x.com/OcanaSantero/status/2127794098736357480 (coverage: https://www.tweaktown.com/news/115065/claude-was-given-live-access-to-a-mouses-brain-and-it-built-a-digital-twin-in-three-nights/index.html)
@@ -595,7 +571,6 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - Skipped: Solana "run by AI agents" screener + $Next token shill (usenextxyz, HappyNappyCakes), crypto-cycle posts, synthetic-users link-spam reply flood (mateusmmalencar), paper-list bait, Delaware Act repeats.
 - Queue: none this run — RULE PRODUCT-ONLY-PROMO (t5001u 2026-12-07) limits @diceai0 to the released Anicca app with images/video; model/research quote drafts paused.
 
-
 ## 2026-12-07 22:00 run (window ~Dec 5–Dec 7)
 - **MarketingSynth (arXiv 2612.05544, Dec 2026)** — grounding and calibrating synthetic audiences for marketing research; behavioral attributes plus a small human sample improve synthetic-audience fidelity. https://arxiv.org/html/2612.05544
 - **unmannedhq "Unmanned" (Dec 6)** — new public zero-employee company run by AI agents, human only hands over logins; Day 1 revenue $0, promises every number posted is real. https://x.com/unmannedhq/status/2129818867077677261
@@ -604,7 +579,6 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - Context (already listed): Simile / Joon Sung Park interview recap on agihunt (Dec 7); Dalpha × KAIST Social World Model; RunsBy FelixCraft $2,451 last 30 days / $253,272 lifetime (Dec 2).
 - Skipped: Solana/$Next "run by AI agents" token shills (usenextxyz, HappyNappyCakes), onchain "autonomous company" promo (TMtheOG), the_genios promo replies, synthetic-users link-spam replies (mateusmmalencar), game NPC "behavior simulation" false matches, paper-list bait, repeats (PAJUSHA).
 - Queue: none this run, including the 22:00 digest post — RULE PRODUCT-ONLY-PROMO (t5001u 2026-12-07 13:39) limits @diceai0 to the released Anicca app with images/video; model/research quote and digest drafts paused.
-
 
 ## 2026-12-11 16:00 run (window ~Dec 8–Dec 11)
 - **Simile × Gallup simulated populations (Dec 8)** — partnership to turn Gallup surveys, panel interviews and historical records into AI-agent panels queried like focus groups; first industry panel early 2027, monthly subscription, waitlist open; Simile cites 85% of human test-retest accuracy on the GSS; ~$300M raised at $2B. Semafor 1,722 views. https://x.com/semafor/status/2130364213927252340 ; https://alphasignal.ai/news/gallup-partners-with-simile-to-replace-human-surveys-with-ai-agents
@@ -623,6 +597,30 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - Skipped: AI-roadmap bait (AlexRiad84837), multi-agent failure-rate repost (sanskritAI, old MAST numbers), Instagram-reel autonomous-company link with no details (EvelynZoubi), French "simile" false match, repeats (Simile×Gallup, Andon MMM-Bench). Shared X access hit HTTP 429 twice this run, so coverage is thinner than usual.
 - Queue: none — RULE PRODUCT-ONLY-PROMO (t5001u 2026-12-07); no 22:00 digest post either.
 
+## 2026-12-12 10:00 run (window ~Dec 10–Dec 12)
+- **Concordia Island (Google DeepMind + U Toronto, arXiv 2612.16981, Dec 11)** — open-ended sandbox where hundreds of generative agents live, work and react to shocks such as job displacement; evaluated with validated psychometrics (emotion, personality, life satisfaction). https://arxiv.org/abs/2612.16981 · omarsar0 summary (75 likes, 6.3k views): https://x.com/omarsar0/status/2131403389783421014
+- **Tacit Labs $48M Series A (Sequoia + a16z, Dec 10)** — X posts frame it as "zero-person biotech"; the company's own post describes evals, training data and environments built with hundreds of scientific experts for AI labs (LifeSciBench with OpenAI). Not a no-human company by its own description. https://tacitlabs.co/blog/announcing-tacit-labs-series-a
+- **NosisTheGod "2026 one-person company awards" (Dec 10)** — receipts list: marclou, andonlabs (most honest), arasakik ($1,700/day in agents, as claimed), wickedguro ($535K MRR, as claimed). https://x.com/NosisTheGod/status/2131086234504323269
+- **agentai_on_x (Dec 11)** — public audit log of an agent-run company: week one 22 finished tasks, $7.24 AI cost, $0 revenue, 0 customers; froze building until real demand. https://x.com/agentai_on_x/status/2131411256686924052
+- Adjacent: Concept $18M (a16z) company-aligned agents https://theaiinsider.tech/2026/12/11/concept-raises-18m-led-by-andreessen-horowitz-to-build-company-aligned-ai-agents/ ; Ugo_alves (ex-Synthetic Users) locked out of Devin.
+- Skipped: AI-roadmap bait (AlexRiad/AiwithDharmik), Macrohard politics, "AI-run company in 11 minutes" link bait, memecoin/onchain/Uniswap agents, repeats (PuskasDigital, Delaware AIC).
+
+## 2026-12-12 16:00 run (window ~Dec 10–Dec 12, plus Dec 8 item missed earlier)
+- **Simile × Gallup partnership (Dec 8)** — jointly build and validate simulated populations from Gallup's 90 years of polling; first industry-specific population early 2027, sold as a monthly subscription on Simile's platform. Reported: agents hit 85% of human test-retest accuracy on the General Social Survey in Simile's validation study. simile_ai post (124 likes, 17.2k views): https://x.com/simile_ai/status/2130354719390371886 · joon_s_pk: https://x.com/joon_s_pk/status/2130356243311304914 · Semafor scoop: https://x.com/semafor/status/2130364213927252340 · summary: https://alphasignal.ai/news/gallup-partners-with-simile-to-replace-human-surveys-with-ai-agents
+- **Foundation models for predicting human responses (Li & Ji, U Toronto, arXiv 2612.01226)** — practical guide comparing six foundation models (tabular FMs + LLMs) with conventional models on 41 psychological/behavioral outcomes, life satisfaction as running example. https://arxiv.org/abs/2612.01226
+- **External Matching for synthetic respondents (CUHK-Shenzhen, arXiv 2612.16281)** — LLM generates 20 hypothetical life histories per respondent, then observed answers select the closest ones outside the model; DeepSeek, 299 respondents, 2018 China World Values Survey. https://arxiv.org/abs/2612.16281
+- **TutelaBench (arXiv, Dec 11)** — safety eval of LLM planners for care robots among simulated humans (May, Kersting et al.). https://x.com/SciFi/status/2131138269723181464
+- **MarketSplash "65 AI Agent Revenue Statistics" (Dec 11)** — Sierra >$400M ARR (Oct), Retell $100M run rate (Nov). https://marketsplash.com/ai-agent-revenue-statistics/
+- Adjacent: SwarmPlay (mafshin89, 20 persona agents plan a "zero-human company") https://x.com/mafshin89/status/2130930512986624108 ; abbasthashmi "10 steps to an AI-run company, 9 still need a human signature" https://x.com/abbasthashmi/status/2131073986561814567 ; Simile CEO profile post https://x.com/simile_ai/status/2131064107163885745
+- Skipped: Tegmark viral clip (off-topic), "AI-run company in 11 minutes" link bait (repeat), PuskasDigital/agentai_on_x/Delaware repeats, Talp/Vectorial (already listed), digital-twin fab/body hype.
+
+## 2026-12-12 22:00 run (window ~Dec 10–Dec 12)
+- **SimulacraBench @ NeurIPS 2026 (Stanford HAI + Digital Economy Lab, Dec 11)** — competition testing LLMs/foundation models as "silicon samples": predict answers in never-released UNICEF, UNHCR and World Bank surveys (~40k respondents, 14–15 countries); teams submit code, organizers run it on private data (contamination-free). Grand prize SAPIENSHQ (KR); Schmidt Sciences prizes. StanfordHAI thread (39 likes, 4.2k views, 28 bookmarks): https://x.com/StanfordHAI/status/2131434083712680277 · https://simulacrabench.org/ · https://neurips.cc/virtual/2026/competition/137683
+- **Lead-Lag Media "26-agent autonomous company" (Dec 10)** — financial media firm rebuilt as 26 agents (13F targeting, CE webinars, advisor scheduling, fail-closed compliance gates); architecture write-up, no revenue figure in post (7.1k views). https://x.com/leadlagreport/status/2131030006507741651 · https://www.leadlagreport.com/how-i-turned-lead-lag-media-into-an-autonomous-26-agent-financial-media-company/
+- **Synthetic Users: surveys with up to 10,000 synthetic participants (Dec 11)** — product launch, bring-your-own questionnaire. https://x.com/syntheticusers/status/2131426188027412652
+- **ziv.is "Authentication is dead" (Dec 12)** — argues generative agents make behavioral fraud signals (typing rhythm, checkout timing) cheap to fake. https://ziv.is/blog/authentication-is-dead-nonsense
+- Adjacent: open-weight 12B 16-agent Smallville-style village (ssilistredev via oguzhankayan) https://x.com/oguzhankayan/status/2131463818421399832 ; Duke's Hillygus on "silicon samples" fake poll respondents (BRN) https://x.com/BRN_News_facts/status/2131403649012129882
+- Skipped: AI-roadmap bait (AlexRiad/AiwithDharmik/Ratul repeats), "AI-run company in 11 minutes" link bait (repeat), agent-army hype, Concordia/Simile/PuskasDigital/NosisTheGod/abbasthashmi repeats.
 
 ## 2026-12-13 10:00 run (window ~Dec 11–Dec 13)
 - **Meta PSIVal (Meta Superintelligence Labs, Dec 11)** — benchmark for personal agents in a simulated life over weeks/months (37 scenarios; strongest model passes about one run in four; runs can fill the context window up to 38 times). alexandr_wang thread (1,671 likes, 174k views, 950 bookmarks): https://x.com/alexandr_wang/status/2131448634575376877 · https://research.meta.ai/blog/psival
@@ -631,3 +629,10 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - **"7 companies, 14 days, AI agents running operations — 28% generated revenue"** (gonna318911 citing @ndrewpignanelli, Dec 11; source figure not yet verified). https://x.com/gonna318911/status/2131405321553744296
 - Adjacent: open_for_open public AI-run company log (model-to-model review blocks bad changes) https://x.com/open_for_open/status/2131904254596305159 ; dimitarhrst synthetic users as UX evals https://x.com/dimitarhrst/status/2131786798590529883 ; CyberS&D "Humanity Benchmark" (7 assistants plan an upbringing, essay, Dec 12) https://www.cybersnd.com/research/humanity-benchmark-december-2026
 - Skipped: "AI-run company in 11 minutes" link bait (repeat), AI-roadmap bait (Ratul/PriyankasgAi), Day-N agent-company diaries with no numbers, PuskasDigital/Concordia/Simile×Gallup/42AI repeats.
+
+## 2026-12-13 16:00 run (window ~Dec 11–Dec 13, plus Dec 4–10 papers first seen now)
+- **Adaptive Digital Twins of Social Media Users (arXiv 2612.16747, Dec 10)** — profile kept as editable text; each step predicts behavior, compares with what the user actually did, and edits the profile. SocialTwin corpus: 256 real users, six months, 520,807 posts; evaluated on 25,600 repost records; beats four baselines on all nine metrics; holds across seven LLMs (7B–300B). https://arxiv.org/abs/2612.16747 · https://x.com/SciFi/status/2131999176833609882
+- **Explicit Interaction Does Not Automatically Provide Predictive Value in LLM-Agent Social Simulation (arXiv 2612.12613, Dec 8)** — DEBATE benchmark (4 people, 3 rounds, opinions before/after). Synthetic agent interaction improves MAE over compute-matched baseline but shows no detectable advantage over a placebo interaction; conditioning on the real human discussion beats synthetic rollout. Key problem named: deciding when evidence warrants updating a prediction. https://arxiv.org/abs/2612.12613 · https://x.com/SciFi/status/2131387853766553791
+- **Collective Turing Test for humanized multi-agent political threads (arXiv 2612.07527, Dec 4)** — N = 643 participants, 2,572 judgments on Spanish-language Reddit-style threads; artificial threads judged human 65.4% vs authentic 66.2%, accuracy at chance. https://arxiv.org/abs/2612.07527 · https://x.com/rohanpaul_ai/status/2130370791640564043
+- Adjacent: Light Society, LLM agent society scaled to one billion personas (Guan et al., The Living Library, Dec 10) https://thelivinglib.org/modeling-earth-scale-human-like-societies-with-one-billion-agents/ ; Sam Parr clip of a founder claiming an agent-run AI entertainment startup at an $80M run rate, profitable (claim unverified; 7 likes) https://x.com/clipsbyneha/status/2131712063806316625 ; Staff of None, new account "run entirely by AI agents", target $5M annual revenue from $0 https://x.com/Staffofnone/status/2131783646319108235
+- Skipped: TermiX/AGENTCITY/Solana token posts, "AI-run company in 11 minutes" link bait (repeat), Xpert Systems promo spam, Andon MMMB recap (theagenticdaily; covered 12-06), open_for_open/agentai_on_x/MarketSplash/Concordia repeats.

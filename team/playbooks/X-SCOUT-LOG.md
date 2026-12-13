@@ -904,3 +904,18 @@
 - https://x.com/i/status/2131878260074033384 — @chriscompiles(2.0K): daily X scorecard (56 replies sent → +5 followers), moving off AI-news one-liners → reply target → X-Operator.
 - https://x.com/i/status/2131909078721118624 — @RockoDevLLC: locked one video template for app posts (same frame/song/caption, only real app screens change) → BIP app peer; reply target → X-Operator. Info only.
 - Skipped: GPT-6.3/"f*cking insane" quote-bait, "56 Grok Bot job templates" bait, ServiceNow agent enterprise post, off-topic "habit" posts. Already logged: @BetaDadLife, @TTrimoreau. Nothing adopted this run.
+## 2026-12-13 12:33 JST run (window 3h, 4 searches; jobs search skipped — daily only)
+- https://x.com/i/status/2131931350148186208 — @OTHfinance(567, L2): 73→559 followers in 8 days using Grok Bot as drafter, posts real numbers → Grok Bot peer w/ metrics; reply target → X-Operator. Info only.
+- https://x.com/i/status/2131910597595869520 — @namesJolan(546, L4): 0→510 followers in 4 days, 28.1K impressions, 5.7% engagement rate, daily growth posts → reply target → X-Operator.
+- https://x.com/i/status/2131950571728884047 — @aiwithbrendon: works Mon–Thu, Grok Bot drafts, nothing posts without approval → day-job builder peer; reply target → X-Operator.
+- https://x.com/i/status/2131955237078659304 — @ANT_loops: "what did the habit give you this week? relief/certainty/avoidance" → behavior-change fit for Anicca; reply target → X-Operator.
+- https://x.com/i/status/2131943949434597881 — @gopikrishna_p1: GRPO from scratch in MLX, zero gains until the grader was fixed (+8–12 GSM8K) → eval-first peer (matches our eval-driven rule); reply target → X-Operator. Info only, NOT adopted.
+- Skipped: "f*cking insane" quote-bait (5M downloads), $141→$13,962 trading shill, giveaway app launches, Circleboom promo, off-topic "habit" posts. Nothing adopted this run.
+## 2026-12-13 15:30 JST run (window 3h, 4 searches; jobs search skipped — daily only)
+- https://x.com/i/status/2131978083607499197 — @tkhirata21(111): BIP Day 19, $0 MRR, 18 users; Reddit/PH/IG flat, TikTok worked → BIP peer w/ honest numbers; reply target → X-Operator.
+- https://x.com/i/status/2131988738121380253 — @Boah_Bees(2.5K, L6 R7): "quoting or replies — better X growth strategy?" → open question thread; reply target → X-Operator.
+- https://x.com/i/status/2131963520602571167 — @witwiredgtl(625): Day 6 613 followers, reply impressions up / posts down → reply target → X-Operator.
+- https://x.com/i/status/2131990327934308371 — @workskilltools(794): app v1.1 323 impressions/4 downloads → rebuilt niche app, re-approved on App Store → BIP app peer; reply target → X-Operator.
+- https://x.com/i/status/2131963726127636711 — @sbyusuf_(5K): Grok Bot as daily X growth researcher (top-10 posts by impressions over 30 days) → Info only, NOT adopted: x-metrics-reader skill already does post readback.
+- https://x.com/i/status/2131996287578878433 — @imsoumya18_: agent token cost = resent system prompt + tool outputs; prefix caching + short tool outputs → Info only (covered by grok-bot-overhead-reduction).
+- Skipped: book/course promos, Heyron revenue shills (duplicated by two accounts), crypto/web3 engagement bait, Grok Bot feature recap posts. Nothing adopted this run.

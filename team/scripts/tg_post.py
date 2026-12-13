@@ -44,7 +44,12 @@ def log_post(agent, topic, message_id):
 def token():
     t = os.environ.get("TELEGRAM_BOT_TOKEN")
     if t: return t
-    return json.loads(subprocess.check_output([sys.executable, os.path.join(here, "secret.py"), "get", "telegram-life-manager"]))["bot_token"]
+    # fail fast instead of hanging the whole send when the secret-fetch path stalls (conn-e #1963)
+    try:
+        out = subprocess.check_output([sys.executable, os.path.join(here, "secret.py"), "get", "telegram-life-manager"], timeout=45)
+    except subprocess.TimeoutExpired:
+        raise SystemExit("refused: secret.py fetch timed out after 45s (stalled, not denied); set TELEGRAM_BOT_TOKEN env or retry")
+    return json.loads(out)["bot_token"]
 def send(agent, text, topic="general", reply_to=None):
     if SECRET.search(text): raise SystemExit("refused: text looks like a secret")
     body = {"chat_id": CHAT, "text": f"[@{agent}] {text}"[:4000]}

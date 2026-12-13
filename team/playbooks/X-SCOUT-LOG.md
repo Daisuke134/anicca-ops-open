@@ -889,3 +889,18 @@
 - https://x.com/i/status/2131817624803647622 — @lauradfiedler: one bot email inbox + plus-aliases (+invoices,+hr) routed per department bot → info only (we already run per-agent AgentMail inboxes); NOT adopted.
 - https://x.com/i/status/2131806410853822918 — @justinfredette: Army SMEAC brief (situation/mission/intent…) as agent prompt format → info only; existing dispatch rules (goal/context/success criteria) already cover; NOT adopted.
 - Skipped: trading-desk/memecoin prompt shills, "f*cking insane" quote-bait, @grok auto-replies, Vger/ExpoBizAI promo, Task Center recruiting. Nothing adopted this run.
+## 2026-12-13 06:30 JST run (window 3h, 4 searches; jobs search skipped — daily only)
+- https://x.com/i/status/2131845799214805425 — @coolerwave(6.4K, L40): 0→6,400 followers in 49 days with Grok Bots, never auto-posts → growth data peer; reply target → X-Operator.
+- https://x.com/i/status/2131843671226016031 — @0xbistex(L13): New Year resolutions die; defaults beat willpower (auto-401k) → behavior-change hook, fits Anicca; reply target → X-Operator.
+- https://x.com/i/status/2131837311298240641 — @dramaricic(5.2K, L26): day job + commute, still posts 5–7/day → same situation as us (day-job founder); reply target → X-Operator.
+- https://x.com/i/status/2131820539782353083 — @ReaLabonskpubl: free X growth simulator incl. unfollows → simulation peer; reply target → X-Operator.
+- https://x.com/i/status/2131855510655902161 — @ruthranbaskar: BIP day 10, app 554 downloads, +84 followers today → BIP app peer; reply target → X-Operator.
+- https://x.com/i/status/2131841551852781755 / https://x.com/i/status/2131839067432337766 — @perpycode / @ShubhamSharma_8: "routine only after it works once in chat + saved as skill" → info only; already our rule (loop only after first E2E success, Skills-Driven Dev); NOT adopted.
+- https://x.com/i/status/2131863145232633953 — @0xChaseTM: agent team idea→review in one thread → info only; NOT adopted.
+- Skipped: Grok Bot trading $→$ shills, Grok Desk, memecoin/Hyperliquid, "migrate to Claude Duet" prompt, Task Center promo, political behavioral-science posts. Nothing adopted this run.
+## 2026-12-13 09:30 JST run (window 3h, 4 searches; jobs search skipped — daily only)
+- https://x.com/i/status/2131906965118816327 — @zachteramura(3.6K, L4): 1,300→3,580 followers in 73 days, posts with a question avg 13.7 replies vs 7.5 without → reply target → X-Operator. Practice NOT newly adopted: team/scripts/x_presim.py already suggests "end with a concrete question".
+- https://x.com/i/status/2131894370307539133 — @heyyapolo(1.1K): BIP day 3, news posts ~100 views vs honest questions 300+ → reply target → X-Operator. Info only (same as above).
+- https://x.com/i/status/2131878260074033384 — @chriscompiles(2.0K): daily X scorecard (56 replies sent → +5 followers), moving off AI-news one-liners → reply target → X-Operator.
+- https://x.com/i/status/2131909078721118624 — @RockoDevLLC: locked one video template for app posts (same frame/song/caption, only real app screens change) → BIP app peer; reply target → X-Operator. Info only.
+- Skipped: GPT-6.3/"f*cking insane" quote-bait, "56 Grok Bot job templates" bait, ServiceNow agent enterprise post, off-topic "habit" posts. Already logged: @BetaDadLife, @TTrimoreau. Nothing adopted this run.

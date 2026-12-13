@@ -1,0 +1,7 @@
+{
+  "source": "RevenueCat API v2 (project-level /metrics/overview + app-scoped charts via team/scripts/attribution-daily.py --pull-revenuecat)",
+  "observed_at_jst": "2026-12-13T10:27+09:00",
+  "overview_project_level": {"active_trials": 1, "active_subscriptions": 4, "mrr_usd": 12.341, "revenue_28d_usd": 0, "new_customers_28d": 329, "active_users_28d": 400, "note": "app_id filter is ignored by /metrics/overview; values are project-wide (Anicca project), Honne is a separate project (MRR $4.13 per Fucker 2026-12-13 09:21 JST)"},
+  "charts_app_scoped_anicca": {"window_pt": "2026-12-05..2026-12-11", "http": {"trials_new": 200, "actives_new": 200, "revenue": 200}, "trial_starts_per_pt_day": 0, "first_paid_purchases_per_pt_day": 0, "revenue_usd_per_pt_day": 0, "rule": "zero only where both overlapping UTC buckets are complete explicit zeros"},
+  "issue": "https://github.com/Daisuke134/anicca-ops/issues/1849"
+}

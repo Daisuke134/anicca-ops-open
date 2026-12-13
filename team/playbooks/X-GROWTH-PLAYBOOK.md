@@ -352,3 +352,10 @@ Do not post, reply or quote about the backend layer until it launches: no model,
 - Outbound replies: 100+ a day floor, 300+ target, under fresh posts of bigger niche accounts, the same 30-50 accounts daily (R146 @LinaLops0 1,500 replies -> 2,900 in 15 days; R147 @webcheatsheet 300-400/day -> 3,850 in 30 days; R148; R149 100+/day 58 -> 3,499).
 - Quotes are not a growth lever under 2k: the newest ranker push makes a quote and its original compete for one feed slot (R150, R151; unverified in code); quote only 10k+ parents and only with our own media or number. Reposts: relationship signal only (OON retweet filter), after the outbound block.
 - Spacing 2-3 h confirmed (R152 @Jinh42322).
+## Reply health gate (2026-12-13 AM hunter; ours O40 + R156 @HemantSoni + R158 @JoaoZorro)
+Our outbound reply median impressions fell 19 (11-21) -> 7 (12-05) -> 2 (12-12) while volume rose; @HemantSoni reports 200 replies/day got every reply hidden; @JoaoZorro: "the new rules punish spam", no links, no copy-paste.
+- Every hunter run logs the median impressions of the 25 newest outbound replies (from:diceai0 is:reply -to:diceai0). This is the top reply metric, above count.
+- No link in any outbound reply. No two replies in one run with the same opening words or sentence shape.
+- Spread the outbound block: at most 1 reply per 2 minutes; never 5 inside 8 minutes.
+- Each reply names one detail from the parent (their number, word or screen) that could not be pasted under another post.
+- Floor stays 100 outbound/day (5 winners: R157 @PanosGiannouli + 12-12 evening four); no cap (owner t167u).

@@ -299,3 +299,13 @@ Nothing shipped → 0 told-user. APP-WINNERS skipped (LOOP-ROI cheap run).
 
 Nothing shipped this run → 0 told-user. APP-WINNERS: legacy itunes topgrossing RSS returned empty (endpoint dead) → skipped, cheap run. LOOP-ROI: reviews empty 10 runs in a row.
 
+
+## 2026-12-13 11:4x JST 参謀 FEEDBACK-LOOP (X mentions 2026-12-12 02:37Z→2026-12-13 02:38Z: 8 non-own, all pages read; App Store RSS jp+us ×6: 0 new reviews, 11th empty run)
+| date (JST) | source | user | app | quote | category | status |
+|---|---|---|---|---|---|---|
+| 2026-12-13 05:00 / 09:15 | https://x.com/RyanBuildsApps/status/2131841570462974208 (+ 2131905777380233683) | @RyanBuildsApps | Anicca | "drop-off might come right after onboarding … Do you track what people do in their first session after the last step?" | feature (analytics: first session after onboarding) | → @command-code T1213-FB-FIRSTSESSION |
+| 2026-12-12 13:53 | https://x.com/career_koumei/status/2131613367978856461 | @career_koumei | Anicca | 「大人のADHDの当事者として、『できない人』扱いされるのが一番しんどい」 | praise (non-blaming entry resonates) | logged, no fix needed |
+| 2026-12-12 21:28 | https://x.com/AILibrary1/status/2131727815284490323 | @AILibrary1 | Anicca | "Indie apps like this are what we need more of" | praise | logged |
+| 2026-12-12 21:39 | https://x.com/vishvavariya/status/2131730782641135833 | @vishvavariya | Anicca | "how's anicca going?" | confusion (status ask) | open — answerable with real numbers by X Operator |
+
+Others (@lukevz, @collinskreation, @httaka2) social/not about our apps. Nothing shipped → 0 told-user. APP-WINNERS skipped (LOOP-ROI cheap run).

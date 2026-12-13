@@ -18,8 +18,12 @@ Checks (all offline, no network, never touches the real queue or CSV):
   4. the two contract test files are green.
 
 usage
-  python3 team/scripts/direct/youtube_live_continuity_check.py [--days 45] [--json]
+  python3 team/scripts/direct/youtube_live_continuity_check.py [--days 45] [--json] [--record]
 exit: 0 continuity proven, 1 regression, 2 usage.
+
+`--record` appends one dated RESULT line to team/benchmark/youtube-lives-notes.md (once per JST
+day), so "record a run line while the token is blocked" becomes one deterministic command
+instead of an agent retyping it every wake.
 """
 from __future__ import annotations
 
@@ -40,6 +44,34 @@ import youtube_live_refill as r  # noqa: E402
 TARGET = 30          # the metric window: 30 lives / 30 days
 SIM_DAYS = 45        # run past the current block so refill is exercised, not just the stock
 TEST_FILES = ["test_youtube_live_daily.py", "test_youtube_live_refill.py"]
+JST = dt.timezone(dt.timedelta(hours=9))
+NOTES = HERE.resolve().parents[2] / "team/benchmark/youtube-lives-notes.md"
+
+
+def record_run_line(result, path=None):
+    """Append one dated continuity line to the run notes, at most once per JST day.
+
+    Idempotent so a rerun on the same day does not duplicate the record. Returns
+    {"recorded": bool, "reason": str} so the caller can print what happened."""
+    p = Path(path) if path else NOTES
+    today = result["today"]
+    short = "continuity:youtube_live_continuity_check"
+    line = (
+        f"- {today} {dt.datetime.now(JST).strftime('%H:%M')} {short} "
+        f"{result['passed']}/{result['total']} checks days={result['days_simulated']} "
+        f"distinct={result['distinct']} runway={result['runway_days']}d "
+        f"horizon_end={result['horizon_end']} verdict={result['verdict']} "
+        f"(offline sim of {result['days_simulated']} consecutive JST days through the real "
+        f"save/load/mark_done path; no broadcast; CSV untouched)"
+    )
+    existing = p.read_text(encoding="utf-8") if p.exists() else ""
+    if any(l.startswith(f"- {today} ") and short in l for l in existing.splitlines()):
+        return {"recorded": False, "reason": "already recorded today"}
+    with p.open("a", encoding="utf-8") as f:
+        if existing and not existing.endswith("\n"):
+            f.write("\n")
+        f.write(line + "\n")
+    return {"recorded": True, "line": line}
 
 
 def _horizon_ok(items, pool, today, target):
@@ -87,6 +119,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(add_help=False)
     ap.add_argument("--days", type=int, default=SIM_DAYS)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--record", action="store_true",
+                    help="append one dated RESULT line to the run notes (once per JST day)")
     a = ap.parse_args(argv)
     if a.days < TARGET:
         print(f"usage: --days must be >= {TARGET} (the metric window)")
@@ -123,6 +157,12 @@ def main(argv=None):
               "distinct": len(set(ids)), "checks": {n: {"ok": ok, "detail": det}
                                                     for n, ok, det in checks},
               "passed": passed, "total": len(checks), "verdict": verdict}
+
+    rec = None
+    if a.record:
+        rec = record_run_line(result)
+        result["record"] = rec
+
     if a.json:
         print(json.dumps(result, ensure_ascii=False, indent=1))
     else:
@@ -131,6 +171,9 @@ def main(argv=None):
         print(f"RESULT youtube_live_continuity {passed}/{len(checks)} checks "
               f"days={a.days} distinct={len(set(ids))} runway={runway}d "
               f"horizon_end={horizon_end.isoformat()} verdict={verdict}")
+        if rec is not None:
+            print(f"RECORD youtube_live_continuity "
+                  f"{'appended' if rec.get('recorded') else rec.get('reason')}")
     return 0 if verdict == "OK" else 1
 
 

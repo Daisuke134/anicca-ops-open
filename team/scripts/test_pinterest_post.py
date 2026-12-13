@@ -72,8 +72,8 @@ def test_build_payload_rejects_bad_input():
 
 
 def test_missing_live_names_field_only():
-    assert pp.missing_live({"username": "u", "password": "p"}) == ["access_token"]
-    assert pp.missing_live({"access_token": "tok"}) == []
+    assert pp.missing_live({"username": "u", "password": "p"}, pp.REQUIRED_LIVE) == ["access_token"]
+    assert pp.missing_live({"access_token": "tok"}, pp.REQUIRED_LIVE) == []
 
 
 def test_dry_run_makes_no_network_and_names_missing():

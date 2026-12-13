@@ -63,14 +63,32 @@ def test_pending_activation_clears_the_weed():
 
 
 def test_no_poster_platform_is_reported_not_failed():
-    # facebook has no poster: it must not be a weed (that is a build task, not a built-but-idle rail).
+    # A platform with no poster and no off-box rail is a build task, not a built-but-idle weed.
+    # No such platform remains in PLATFORMS (facebook now has a poster), so pin the blocker logic
+    # directly plus the off-box case that still has no poster.
+    synthetic = {"live_scheduled": False, "off_box": "", "poster_exists": False,
+                 "browser_free": False, "credential_headless": False, "snapshot": "absent",
+                 "declared_pending": False}
+    assert "build it" in ppr.blocker(synthetic)
     with tempfile.TemporaryDirectory() as d:
         snap = _snapshot(d, [])
         rows = ppr.build_rows("", snap)
-        assert "facebook" not in ppr.unscheduled_posters(rows)
+        assert "instagram" not in ppr.unscheduled_posters(rows)  # off-box rail, no poster here
+        ig = next(r for r in rows if r["platform"] == "instagram")
+        assert ig["poster_exists"] is False and "off-box" in ig["blocker"]
+
+
+def test_facebook_poster_built_advances_to_credential_blocker():
+    # T1213-0747-CC-PRO: facebook now has a headless Meta Graph poster, so "no headless poster" is
+    # gone and the next named blocker is the missing Page token (a credential handoff), not a build.
+    with tempfile.TemporaryDirectory() as d:
+        snap = _snapshot(d, [])
+        rows = ppr.build_rows("", snap)
         fb = next(r for r in rows if r["platform"] == "facebook")
-        assert fb["poster_exists"] is False
-        assert "build it" in fb["blocker"]
+        assert fb["poster_exists"] is True
+        assert fb["browser_free"] is True
+        assert "credential is not headless-capable" in fb["blocker"]
+        assert "facebook" not in ppr.unscheduled_posters(rows)  # no token yet -> not a weed
 
 
 def test_always_null_snapshot_is_named_as_measurement_gap():

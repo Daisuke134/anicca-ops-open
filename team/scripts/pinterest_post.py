@@ -29,16 +29,22 @@ USAGE
 from __future__ import annotations
 
 import argparse
+import functools
+import importlib.util
 import json
 import os
-import subprocess
 import sys
 import urllib.parse
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
-SECRET_PY = os.path.join(HERE, "secret.py")
+_pc_spec = importlib.util.spec_from_file_location("poster_creds", os.path.join(HERE, "poster_creds.py"))
+poster_creds = importlib.util.module_from_spec(_pc_spec)
+_pc_spec.loader.exec_module(poster_creds)
+parse_kv = poster_creds.parse_kv
+missing_live = poster_creds.missing_live
+
 SECRET_NAME = "anicca-pinterest"
 API_BASE = "https://api.pinterest.com/v5"
 
@@ -50,43 +56,7 @@ TITLE_MAX = 100
 DESC_MAX = 500
 LINK_MAX = 2048
 
-
-def parse_kv(text: str) -> dict:
-    """Parse the store's `key=value` block (or a JSON object) into a dict. Never logs values."""
-    text = (text or "").strip()
-    if not text:
-        return {}
-    if text.startswith("{"):
-        try:
-            d = json.loads(text)
-            return {str(k): ("" if v is None else str(v)) for k, v in d.items()}
-        except ValueError:
-            return {}
-    out = {}
-    for line in text.splitlines():
-        line = line.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        k, v = line.split("=", 1)
-        out[k.strip()] = v.strip()
-    return out
-
-
-def load_creds() -> dict:
-    """Read the pinterest credential through secret.py. Returns present fields (values never printed)."""
-    try:
-        p = subprocess.run([sys.executable, SECRET_PY, "get", SECRET_NAME],
-                           capture_output=True, text=True, timeout=90)
-    except (OSError, subprocess.SubprocessError):
-        return {}
-    if p.returncode != 0:
-        return {}
-    return parse_kv(p.stdout)
-
-
-def missing_live(creds: dict) -> list:
-    """The REQUIRED_LIVE fields absent from the store (names only)."""
-    return [f for f in REQUIRED_LIVE if not (creds.get(f) or "").strip()]
+load_creds = functools.partial(poster_creds.load_creds, SECRET_NAME)
 
 
 def build_pin_payload(board_id: str, title: str, description: str = "", link: str = "",
@@ -179,7 +149,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
 
     creds = load_creds()
-    absent = missing_live(creds)
+    absent = missing_live(creds, REQUIRED_LIVE)
 
     if a.boards:
         if absent:

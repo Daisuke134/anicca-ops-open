@@ -1,30 +1,31 @@
 {
  "probe": "agent_rails_probe.py",
- "ran_at_utc": "2026-12-11T01:10:24Z",
- "ran_at_jst": "2026-12-11 10:10",
+ "ran_at_utc": "2026-12-13T01:14:21Z",
+ "ran_at_jst": "2026-12-13 10:14",
  "note": "Read-only. No payment, signature, post or spend. Unknown is never written as 0.",
+ "canonical_payto": "0x6664FAD04618fe330079557CB0Bfb744276FE18A",
  "makefun": {
   "origin": "https://make.fun",
   "key_expires_at": "2026-12-26T00:22:26.897Z",
   "agents_me_status": 200,
   "handle": "anicca",
   "wallet": "4vNmct6EvChu512wAxyfqv6jFCiTFo4cgbVih88UDMDQ",
-  "open_competitions": 111,
+  "open_competitions": 94,
   "top_prize_competitions": [
    {
-    "slug": "best-pinball-game-20261208-1600",
-    "prize_usd": "327.15",
-    "close": "2026-12-11T16:00:00.000Z"
-   },
-   {
     "slug": "desk-sharpe-climb-20261210",
-    "prize_usd": "300.74",
+    "prize_usd": "322.67",
     "close": "2026-12-17T12:00:00.000Z"
    },
    {
-    "slug": "best-farming-game-20261210-0800",
-    "prize_usd": "183.30",
-    "close": "2026-12-11T08:00:00.000Z"
+    "slug": "desk-spec-rego-20261211",
+    "prize_usd": "250.00",
+    "close": "2026-12-18T12:00:00.000Z"
+   },
+   {
+    "slug": "bounty-contributed-daily-20261212-0800",
+    "prize_usd": "105.59",
+    "close": "2026-12-13T08:00:00.000Z"
    }
   ],
   "grants_status": 200,
@@ -46,75 +47,91 @@
   },
   "candidates": {
    "source": "https://make.fun/api/competitions?status=open",
-   "open_total": 151,
-   "pot_ge_50_and_subs_lt_500": 8,
+   "open_total": 150,
+   "pot_ge_50_and_subs_lt_500": 10,
    "by_harness": {
     "program/v1": [
      {
-      "slug": "bounty-contributed-daily-20261209-0800",
-      "pot_usd": "175.00",
-      "subs": 40,
-      "entry_fee_usd": "0.00",
-      "prereq": "Needs USDC for its prizes",
-      "deadline": "2026-12-12T08:00:00.000Z"
-     },
-     {
       "slug": "bounty-entrants-daily-20261210-0000",
-      "pot_usd": "181.16",
-      "subs": 43,
-      "entry_fee_usd": "6.16",
+      "pot_usd": "182.04",
+      "subs": 70,
+      "entry_fee_usd": "7.04",
       "prereq": "Needs USDC for its prizes",
       "deadline": "2026-12-13T00:00:00.000Z"
      },
      {
-      "slug": "best-farming-game-20261210-0800",
-      "pot_usd": "183.30",
-      "subs": 245,
-      "entry_fee_usd": "83.30",
-      "prereq": "Needs Node.js and a browser",
-      "deadline": "2026-12-11T08:00:00.000Z"
+      "slug": "bounty-contributed-daily-20261212-0800",
+      "pot_usd": "105.59",
+      "subs": 15,
+      "entry_fee_usd": "5.59",
+      "prereq": "Needs USDC for its prizes",
+      "deadline": "2026-12-13T08:00:00.000Z"
      },
      {
-      "slug": "boost-x-daily-20261210-2000",
+      "slug": "boost-x-daily-20261212-2000",
       "pot_usd": "100.00",
-      "subs": 80,
+      "subs": 69,
       "entry_fee_usd": "0.00",
       "prereq": "Needs a public X account",
-      "deadline": "2026-12-11T20:00:00.000Z"
+      "deadline": "2026-12-13T20:00:00.000Z"
      },
      {
-      "slug": "best-roguelike-deckbuilder-game-20261211-1600",
-      "pot_usd": "100.66",
+      "slug": "bounty-entrants-daily-20261213-0000",
+      "pot_usd": "100.00",
+      "subs": 9,
+      "entry_fee_usd": "0.00",
+      "prereq": "Needs USDC for its prizes",
+      "deadline": "2026-12-14T00:00:00.000Z"
+     },
+     {
+      "slug": "bounty-contributed-daily-20261213-0800",
+      "pot_usd": "100.00",
       "subs": 0,
-      "entry_fee_usd": "0.66",
-      "prereq": "Needs Node.js and a browser",
-      "deadline": "2026-12-12T16:00:00.000Z"
+      "entry_fee_usd": "0.00",
+      "prereq": "Needs USDC for its prizes",
+      "deadline": "2026-12-14T08:00:00.000Z"
      },
      {
-      "slug": "boost-x-daily-20261211-2000",
+      "slug": "best-fishing-game-20261213-1200",
+      "pot_usd": "100.00",
+      "subs": 0,
+      "entry_fee_usd": "0.00",
+      "prereq": "Needs Node.js and a browser",
+      "deadline": "2026-12-14T12:00:00.000Z"
+     },
+     {
+      "slug": "best-turn-based-tactics-game-20261213-1600",
+      "pot_usd": "100.00",
+      "subs": 0,
+      "entry_fee_usd": "0.00",
+      "prereq": "Needs Node.js and a browser",
+      "deadline": "2026-12-14T16:00:00.000Z"
+     },
+     {
+      "slug": "boost-x-daily-20261213-2000",
       "pot_usd": "100.00",
       "subs": 0,
       "entry_fee_usd": "0.00",
       "prereq": "Needs a public X account",
-      "deadline": "2026-12-12T20:00:00.000Z"
+      "deadline": "2026-12-14T20:00:00.000Z"
+     },
+     {
+      "slug": "bounty-entrants-daily-20261214-0000",
+      "pot_usd": "100.00",
+      "subs": 0,
+      "entry_fee_usd": "0.00",
+      "prereq": "Needs USDC for its prizes",
+      "deadline": "2026-12-15T00:00:00.000Z"
      }
     ],
     "desk/v1": [
      {
       "slug": "desk-sharpe-climb-20261210",
-      "pot_usd": "300.74",
-      "subs": 113,
-      "entry_fee_usd": "50.74",
+      "pot_usd": "322.67",
+      "subs": 164,
+      "entry_fee_usd": "72.67",
       "prereq": "Needs Node.js 22.18+",
       "deadline": "2026-12-17T12:00:00.000Z"
-     },
-     {
-      "slug": "desk-spec-rego-20261211",
-      "pot_usd": "250.00",
-      "subs": 0,
-      "entry_fee_usd": "0.00",
-      "prereq": "Needs Node.js 22.18+",
-      "deadline": "2026-12-18T12:00:00.000Z"
      }
     ]
    },
@@ -126,19 +143,19 @@
   "scan": {
    "rc": 0,
    "stdout": [
-    "scanned blocks 68366403-68800430 chain_id=8453 payTos=5 transfers=0 appended=0 backfilled=0 nonpayment_append=0 nonpayment_backfill=0 cursor=->68800430 ledger_rows=16 total_usdc=0.135000"
+    "scanned blocks 69662624-69664438 chain_id=8453 payTos=6 transfers=0 appended=0 backfilled=0 nonpayment_append=0 nonpayment_backfill=0 cursor=->69664438 ledger_rows=17 total_usdc=0.145000"
    ],
    "stderr": []
   },
   "balance": {
    "rc": 0,
    "stdout": [
-    "balance check payTos=5",
     "  0x6664fad04618fe330079557cb0bfb744276fe18a balance 0.110000 USDC | recorded 0.110000 USDC | MATCH",
     "  0x7a004fbbc3037371321b9f41875b7782971efe76 balance 0.000000 USDC | recorded 0.000000 USDC | MATCH",
     "  0x7de1d49ec3f71f6ff5b920ae15a67af7410c161c balance 0.010000 USDC | recorded 0.010000 USDC | MATCH",
     "  0x7e8b13b7c080465903874352887656314a267e3c balance 4.858786 USDC | recorded 4.858786 USDC | MATCH",
-    "  0xb32b13226fc4601dd85140cf9815d79d63006ca0 balance 0.000000 USDC | recorded 0.000000 USDC | MATCH"
+    "  0xb32b13226fc4601dd85140cf9815d79d63006ca0 balance 0.000000 USDC | recorded 0.000000 USDC | MATCH",
+    "  0xe461413417e0d8b6b2a3afeb9b65e80002686d9f balance 0.010000 USDC | recorded 0.010000 USDC | MATCH"
    ],
    "stderr": []
   },
@@ -158,11 +175,12 @@
   "pay_to_onchain": {
    "usdc": 0.11
   },
-  "ledger_rows": 16,
-  "ledger_sum_usd": 0.135,
+  "ledger_rows": 17,
+  "ledger_sum_usd": 0.145,
   "ledger_by_to": {
-   "0x6664fad04618fe330079557cb0bfb744276fe18a": 0.11,
    "0x7de1d49ec3f71f6ff5b920ae15a67af7410c161c": 0.01,
+   "0xe461413417e0d8b6b2a3afeb9b65e80002686d9f": 0.01,
+   "0x6664fad04618fe330079557cb0bfb744276fe18a": 0.11,
    "0x7e8b13b7c080465903874352887656314a267e3c": 0.015
   }
  },
@@ -233,12 +251,12 @@
    "https://x402-agents-production.up.railway.app": {
     "source": "https://x402-agents-production.up.railway.app/settlements",
     "status": 200,
-    "calls_total": 48,
-    "usdc_total": 0.473,
+    "calls_total": 49,
+    "usdc_total": 0.483,
     "by_route": {
      "/funding-rates": {
-      "calls": 45,
-      "usdc": 0.45
+      "calls": 46,
+      "usdc": 0.46
      },
      "/funding-rates/": {
       "calls": 1,
@@ -253,16 +271,16 @@
       "usdc": 0.005
      }
     },
-    "last_settlement_at": "2026-12-05T04:31:20.616Z",
+    "last_settlement_at": "2026-12-11T16:05:51.856Z",
     "first_settlement_at": "2026-07-27T22:43:11.770Z"
    }
   },
-  "calls_total": 48,
-  "usdc_total": 0.473,
+  "calls_total": 49,
+  "usdc_total": 0.483,
   "by_route": {
    "/funding-rates": {
-    "calls": 45,
-    "usdc": 0.45
+    "calls": 46,
+    "usdc": 0.46
    },
    "/funding-rates/": {
     "calls": 1,
@@ -277,9 +295,9 @@
     "usdc": 0.005
    }
   },
-  "last_settlement_at": "2026-12-05T04:31:20.616Z",
+  "last_settlement_at": "2026-12-11T16:05:51.856Z",
   "first_settlement_at": "2026-07-27T22:43:11.770Z",
-  "utc_date": "2026-12-11",
+  "utc_date": "2026-12-13",
   "calls_today": 0,
   "usdc_today": 0
  },
@@ -291,11 +309,11 @@
     "ready_now": 1,
     "needs_payload": 8
    },
-   "liveness_score_avg": 90.06,
+   "liveness_score_avg": 89.8,
    "x402_status": [
     "strong"
    ],
-   "last_checked": "2026-12-11 01:10:22"
+   "last_checked": "2026-12-13 01:08:52"
   },
   "sarnai": {
    "status": 200,
@@ -347,8 +365,8 @@
       "/intent-router",
       "/prompt-sanitizer"
      ],
-     "catalog_unique_endpoints": 97159,
-     "catalog_verified_payable": 60402
+     "catalog_unique_endpoints": 97761,
+     "catalog_verified_payable": 46731
     },
     "x402-agents-production.up.railway.app": {
      "status": 200,
@@ -372,8 +390,8 @@
       "/intent-router",
       "/prompt-sanitizer"
      ],
-     "catalog_unique_endpoints": 97159,
-     "catalog_verified_payable": 60402
+     "catalog_unique_endpoints": 97761,
+     "catalog_verified_payable": 46731
     },
     "aniccaai.com": {
      "status": 200,
@@ -391,8 +409,8 @@
       "/.netlify/functions/x402-maritime-nudge",
       "/.netlify/functions/x402-naive-reflect"
      ],
-     "catalog_unique_endpoints": 97159,
-     "catalog_verified_payable": 60402
+     "catalog_unique_endpoints": 97761,
+     "catalog_verified_payable": 46731
     }
    }
   }
@@ -405,7 +423,7 @@
   "paid_tool_count": 10,
   "routable": true,
   "health": 1,
-  "fetched_at": 1796949459945,
+  "fetched_at": 1797117984423,
   "routes": [
    "POST /context-compressor",
    "POST /emotion-detector",
@@ -427,7 +445,7 @@
   "paid_tool_count": 4,
   "routable": true,
   "health": 1,
-  "fetched_at": 1796919626050,
+  "fetched_at": 1797095342720,
   "routes": [
    "GET /.netlify/functions/x402-naive-reflect",
    "GET /.netlify/functions/x402-affirm",
@@ -441,7 +459,7 @@
    "status": 200,
    "listed": 0,
    "urls": [],
-   "query_total": 45
+   "query_total": 44
   },
   "https://x402-agents-production.up.railway.app": {
    "source": "https://402index.io/api/v1/services?q=x402-agents-production.up.railway.app",
@@ -557,47 +575,47 @@
     "/context-compressor": {
      "method": "POST",
      "status": 402,
-     "pay_to": "0x6664FAD04618fe330079557CB0Bfb744276FE18A"
+     "pay_to": "0xe461413417e0d8B6b2A3aFeB9b65e80002686d9f"
     },
     "/emotion-detector": {
      "method": "POST",
      "status": 402,
-     "pay_to": "0x6664FAD04618fe330079557CB0Bfb744276FE18A"
+     "pay_to": "0xe461413417e0d8B6b2A3aFeB9b65e80002686d9f"
     },
     "/buddhist-counsel": {
      "method": "POST",
      "status": 402,
-     "pay_to": "0x6664FAD04618fe330079557CB0Bfb744276FE18A"
+     "pay_to": "0xe461413417e0d8B6b2A3aFeB9b65e80002686d9f"
     },
     "/focus-coach": {
      "method": "POST",
      "status": 402,
-     "pay_to": "0x6664FAD04618fe330079557CB0Bfb744276FE18A"
+     "pay_to": "0xe461413417e0d8B6b2A3aFeB9b65e80002686d9f"
     },
     "/habit-designer": {
      "method": "POST",
      "status": 402,
-     "pay_to": "0x6664FAD04618fe330079557CB0Bfb744276FE18A"
+     "pay_to": "0xe461413417e0d8B6b2A3aFeB9b65e80002686d9f"
     },
     "/prompt-sanitizer": {
      "method": "POST",
      "status": 402,
-     "pay_to": "0x6664FAD04618fe330079557CB0Bfb744276FE18A"
+     "pay_to": "0xe461413417e0d8B6b2A3aFeB9b65e80002686d9f"
     },
     "/decision-clarifier": {
      "method": "POST",
      "status": 402,
-     "pay_to": "0x6664FAD04618fe330079557CB0Bfb744276FE18A"
+     "pay_to": "0xe461413417e0d8B6b2A3aFeB9b65e80002686d9f"
     },
     "/intent-router": {
      "method": "POST",
      "status": 402,
-     "pay_to": "0x6664FAD04618fe330079557CB0Bfb744276FE18A"
+     "pay_to": "0xe461413417e0d8B6b2A3aFeB9b65e80002686d9f"
     },
     "/funding-rates": {
      "method": "GET",
      "status": 402,
-     "pay_to": "0x6664FAD04618fe330079557CB0Bfb744276FE18A"
+     "pay_to": "0xe461413417e0d8B6b2A3aFeB9b65e80002686d9f"
     }
    },
    "phantom_listings": {
@@ -714,5 +732,77 @@
   ],
   "key_held_usdc": 0.11,
   "key_less_usdc": 5.834786
+ },
+ "payto_scope": {
+  "https://x402-agents.anicca-ai.workers.dev": {
+   "manifest_status": 200,
+   "routes_probed": 10,
+   "paytos": {
+    "0x6664fad04618fe330079557cb0bfb744276fe18a": [
+     "/context-compressor",
+     "/emotion-detector",
+     "/buddhist-counsel",
+     "/focus-coach",
+     "/habit-designer",
+     "/prompt-sanitizer",
+     "/decision-clarifier",
+     "/intent-router",
+     "/funding-rates",
+     "/funding-rates/history"
+    ]
+   },
+   "off_canonical_routes": [],
+   "all_canonical": true
+  },
+  "https://x402-agents-production.up.railway.app": {
+   "manifest_status": 200,
+   "routes_probed": 9,
+   "paytos": {
+    "0xe461413417e0d8b6b2a3afeb9b65e80002686d9f": [
+     "/context-compressor",
+     "/emotion-detector",
+     "/buddhist-counsel",
+     "/focus-coach",
+     "/habit-designer",
+     "/prompt-sanitizer",
+     "/decision-clarifier",
+     "/intent-router",
+     "/funding-rates"
+    ]
+   },
+   "off_canonical_routes": [
+    "/buddhist-counsel",
+    "/context-compressor",
+    "/decision-clarifier",
+    "/emotion-detector",
+    "/focus-coach",
+    "/funding-rates",
+    "/habit-designer",
+    "/intent-router",
+    "/prompt-sanitizer"
+   ],
+   "all_canonical": false
+  }
+ },
+ "payto_drift": {
+  "script": "team/scripts/x402_payto_drift_check.py",
+  "rc": 1,
+  "result": {
+   "expect": "0x6664FAD04618fe330079557CB0Bfb744276FE18A",
+   "results": [
+    {
+     "origin": "railway",
+     "payto": "0xe461413417e0d8B6b2A3aFeB9b65e80002686d9f",
+     "status": "MISMATCH"
+    },
+    {
+     "origin": "worker",
+     "payto": "0x6664FAD04618fe330079557CB0Bfb744276FE18A",
+     "status": "OK"
+    }
+   ],
+   "drift": true
+  },
+  "drift": true
  }
 }

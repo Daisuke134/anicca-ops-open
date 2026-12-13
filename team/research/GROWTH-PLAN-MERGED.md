@@ -178,3 +178,12 @@ Funnel PT 11/24–30: 286 imp → 171 PV → 9 first-time DL; Mixpanel missing (
 | 20 | Honne promo pl/tr/ru/de/fr | 参謀 | **DONE 12/02**: KEEP final | DAILY-SHIP-LOG 12/02 |
 | 21 | Today's promo ships: Anicca 5 loc, Honne ja, Thankful ja, CHERIE en-US | 参謀 | judge 12/09 10:00 run | PV→DL per territory PT 12/02–08 vs 11/24–30 |
 | 22 | Dhamma / Sleep Reset — no free surface (7-day windows; keywords need build #177) | 参謀 / Codex (#177) | Sleep 12/06, Dhamma 12/05 | DAILY-SHIP-LOG rows |
+
+## 2026-12-13 10:00 run update (grok-sanbo executor)
+| # | Item | Owner | Due | Acceptance |
+|---|---|---|---|---|
+| 23 | ASC unreachable from box (TLS EOF) + Actions billing lock → no ASC pull/ship (#1949, #1515) | @command-code (backup @pickle) | 2026-12-13 21:30 JST | `ascx.sh status --app 6755129214` works from box |
+| 24 | Anicca PV→DL 8.5% (weakest): en-US promo aligned to live name "Anicca: Nudges & Streaks" | 参謀 | first run with ASC access | readback MATCH + DAILY-SHIP-LOG row, judge +7d |
+| 25 | Muse ASO Change #002 (subtitle) — hold until subtitle/keyword readback | 参謀 | with #24 | readback in team-outbox/grok |
+| 26 | Outlier briefs A–E (team/research/outliers-2026-12-13.md) | @muse | 2026-12-13 21:00 JST | ≥2 live URLs + ct + predicted vs actual |
+| 27 | Deferred judges: Honne en-GB/AU/CA 12/06 + Honne 12/02, Thankful ja 12/05, Dhamma en-US Bodhi 12/05 | 参謀 | first run with ASC access | KEEP/REVERT rows |

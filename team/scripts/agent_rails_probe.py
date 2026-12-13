@@ -631,6 +631,30 @@ def probe_inflow_scan():
     return out
 
 
+def probe_payto_scope():
+    """Is the 402 payTo canonical on *every* route of each host, not just /funding-rates?
+
+    Added 2026-12-13: the drift check samples one route per origin (/funding-rates), so the
+    2026-12-12 hijack was reported as a single-route switch. Probing every manifest route on
+    Railway on 12-13 showed /context-compressor, /intent-router and /emotion-detector all
+    advertised the same foreign payTo: the whole service, not one endpoint. The daily pass
+    now measures the scope itself (read-only 402 probes, no payment).
+    """
+    out = {}
+    for origin in [X402_ORIGIN] + X402_LEGACY_ORIGINS:
+        st, routes = live_manifest_routes(origin)
+        rows = {path: _probe(path, method, origin) for path, method in routes}
+        paytos = {}
+        for path, r in rows.items():
+            paytos.setdefault((r.get("pay_to") or "NO_PAYTO").lower(), []).append(path)
+        off = sorted({p for p, r in rows.items()
+                      if (r.get("pay_to") or "").lower() != CANONICAL_PAYTO.lower()})
+        out[origin] = {"manifest_status": st, "routes_probed": len(rows),
+                       "paytos": paytos, "off_canonical_routes": off,
+                       "all_canonical": bool(rows) and not off}
+    return out
+
+
 def probe_payto_drift(run=None):
     """Run the payTo drift ratchet (live 402 vs canonical, read-only) and record its verdict.
 
@@ -659,9 +683,18 @@ def probe_payto_drift(run=None):
     return out
 
 
+CANONICAL_PAYTO = "0x6664FAD04618fe330079557CB0Bfb744276FE18A"
+
+
 def exit_code(report):
-    """Non-zero when the payTo drift check reports drift (or could not run)."""
-    return 1 if (report.get("payto_drift") or {}).get("drift") else 0
+    """Non-zero when the payTo drift check reports drift (or could not run), or when any
+    probed route on any host advertises a payTo other than the canonical one."""
+    if (report.get("payto_drift") or {}).get("drift"):
+        return 1
+    for host in (report.get("payto_scope") or {}).values():
+        if host.get("off_canonical_routes"):
+            return 1
+    return 0
 
 
 def main():
@@ -673,6 +706,7 @@ def main():
         "ran_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "ran_at_jst": time.strftime("%Y-%m-%d %H:%M", time.gmtime(time.time() + 9 * 3600)),
         "note": "Read-only. No payment, signature, post or spend. Unknown is never written as 0.",
+    "canonical_payto": CANONICAL_PAYTO,
         "makefun": probe_makefun(),
         "x402_inflow_scan": probe_inflow_scan(),
         "x402": probe_x402(),
@@ -689,6 +723,7 @@ def main():
     report["directory_coverage"] = probe_directory_coverage()
     report["receipt_custody"] = probe_receipt_custody(report["x402"], report["agent_wallets"])
     report["treasury"] = probe_treasury(report["x402"], report["agent_wallets"])
+    report["payto_scope"] = probe_payto_scope()
     report["payto_drift"] = probe_payto_drift()
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:

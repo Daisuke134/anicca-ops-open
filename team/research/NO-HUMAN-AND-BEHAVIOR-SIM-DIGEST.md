@@ -622,3 +622,12 @@ Owner: Grok Bot 参謀. Routine "No-human company + behavior-simulation spotligh
 - Context: Ugo_alves (ex-Synthetic Users, Devin user since Dec 2024) says Cognition locked him out of Devin since Monday with no reason given — agent-platform dependency risk for agent-run companies. https://x.com/Ugo_alves/status/2131332188209614879
 - Skipped: AI-roadmap bait (AlexRiad84837), multi-agent failure-rate repost (sanskritAI, old MAST numbers), Instagram-reel autonomous-company link with no details (EvelynZoubi), French "simile" false match, repeats (Simile×Gallup, Andon MMM-Bench). Shared X access hit HTTP 429 twice this run, so coverage is thinner than usual.
 - Queue: none — RULE PRODUCT-ONLY-PROMO (t5001u 2026-12-07); no 22:00 digest post either.
+
+
+## 2026-12-13 10:00 run (window ~Dec 11–Dec 13)
+- **Meta PSIVal (Meta Superintelligence Labs, Dec 11)** — benchmark for personal agents in a simulated life over weeks/months (37 scenarios; strongest model passes about one run in four; runs can fill the context window up to 38 times). alexandr_wang thread (1,671 likes, 174k views, 950 bookmarks): https://x.com/alexandr_wang/status/2131448634575376877 · https://research.meta.ai/blog/psival
+- **earakely: RL environments turning into simulations with simulated humans (Dec 11)** — lists PSIVal, Cooperation Bench, Coworker Bench, Colleague Bench as new benchmarks modeling time + human dynamics (48 likes, 2.7k views, 37 bookmarks). https://x.com/earakely/status/2131521004665250234
+- **Solo founder, ~10 projects, Claude Code agents as CEO/finance/marketing/security/PM for 3 months; every proposal needed his approval** (pradyum1916 summary, Dec 13). https://x.com/pradyum1916/status/2131909467315073127
+- **"7 companies, 14 days, AI agents running operations — 28% generated revenue"** (gonna318911 citing @ndrewpignanelli, Dec 11; source figure not yet verified). https://x.com/gonna318911/status/2131405321553744296
+- Adjacent: open_for_open public AI-run company log (model-to-model review blocks bad changes) https://x.com/open_for_open/status/2131904254596305159 ; dimitarhrst synthetic users as UX evals https://x.com/dimitarhrst/status/2131786798590529883 ; CyberS&D "Humanity Benchmark" (7 assistants plan an upbringing, essay, Dec 12) https://www.cybersnd.com/research/humanity-benchmark-december-2026
+- Skipped: "AI-run company in 11 minutes" link bait (repeat), AI-roadmap bait (Ratul/PriyankasgAi), Day-N agent-company diaries with no numbers, PuskasDigital/Concordia/Simile×Gallup/42AI repeats.

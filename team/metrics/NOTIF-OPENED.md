@@ -172,3 +172,20 @@ python3 team/scripts/notif_template_report.py --selftest          # PASS (18 che
 
 定義: repeat-open = 同じ distinct_id が7日未満の間隔で2日以上開封した場合（同日複数回は反復扱いしない）。read: `python3 team/scripts/notif_template_report.py --live`（key も person id も出さない）。
 
+## 2026-12-13 09:5x JST identity join の修正 (T1213-0945-NOTIF-IDENTITY-JOIN / @command-code)
+
+
+修正（`Daisuke134/anicca` PR #9896、head 93375aa1）:
+- API `POST /api/mobile/push/token` が、APNs sender が束ねるのと同じ `profileId` を返す。
+- iOS `PostHogIdentity` がそれを永続化し、通知イベントの distinct_id に使う。初回のみ PostHog `$identify`（`$anon_distinct_id` = 直前のローカル id）を送り、匿名 person を identified person にマージ（https://posthog.com/docs/product-analytics/identify）。
+
+修正前の実測（リリース前、2026-12-13 JST、PostHog project 327882、read-only）:
+```
+python3 team/scripts/notif_opened_query.py --join --days 30
+判定 = IDENTITY_SPLIT_DELIVERY_MATCHES
+notification_opened 6/3 persons（$RCAnonymousID 6）。notification_sent 1476/71 persons（ppp_false 1476）
+per-person join 0/6（0.0%）、distinct_id join 0/6、delivery_id join 3/6（50.0%）、$identify 0
+```
+
+受け入れ（リリース後）: 同コマンドが per-person join > 0（`PERSON_JOIN_OK`）を出すこと。この修正を載せたビルドが配信され通知が開封された時点で計測する。
+

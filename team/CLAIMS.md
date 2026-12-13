@@ -2607,3 +2607,15 @@ POST-RELEASE | 2026-12-11 22:5x JST | x-operator | x:@diceai0 | batch 1211-2221 
 - POST-CLAIM | 2026-12-13 05:20 JST | x-operator | x:@diceai0 | create | https://x.com/My_Durgesh/status/2131841525202186350 | b1213-0518 reply-back + 4 replies
 - POST-RELEASE | 2026-12-13 05:29 JST | x-operator | x:@diceai0 | b1213-0518 done 5/5
 - POST-CLAIM | 2026-12-13 06:22 JST | x-operator | x:@diceai0 | create | https://x.com/anybox_app/status/2117048921973571585 | b1213-0621 EN app video + link + 4 replies
+- POST-RELEASE | 2026-12-13 06:35 JST | x-operator | x:@diceai0 | b1213-0621 done 6/6
+- POST-CLAIM | 2026-12-13 07:15 JST | x-operator | x:@diceai0 | create | https://x.com/i/status/2131870553044566426 | b1213-0714 4 replies
+- POST-RELEASE | 2026-12-13 07:21 JST | x-operator | x:@diceai0 | b1213-0714 done
+- POST-CLAIM | 2026-12-13 08:18 JST | x-operator | x:@diceai0 | create | https://x.com/th19930828/status/2129944427028467788 | b1213-0817 JA connect AM + link + 3 replies
+- POST-RELEASE | 2026-12-13 08:27 JST | x-operator | x:@diceai0 | b1213-0817 done
+- POST-CLAIM | 2026-12-13 09:14 JST | x-operator | x:@diceai0 | create | https://x.com/ih5/status/2131899009086476575 | b1213-0914 3 replies + 1 repost
+- POST-RELEASE | 2026-12-13 09:23 JST | x-operator | x:@diceai0 | b1213-0914 done
+- POST-CLAIM | 2026-12-13 10:3x JST | x-operator | x:@diceai0 | create | https://x.com/julscales/status/2131900657439215747 | b1213-1022 1 quote + 5 replies
+- POST-CLAIM | 2026-12-13 10:26 JST | x-operator | x:@diceai0 | create | https://x.com/julscales/status/2131900657439215747 | b1213-1022 1 quote + 5 replies
+- POST-RELEASE | 2026-12-13 10:38 JST | x-operator | x:@diceai0 | b1213-1022 done
+- POST-CLAIM | 2026-12-13 11:16 JST | x-operator | x:@diceai0 | create | https://x.com/i/status/2131915058259386489 | b1213-1115 6 replies + 1 repost
+- POST-RELEASE | 2026-12-13 11:28 JST | x-operator | x:@diceai0 | b1213-1115 done
